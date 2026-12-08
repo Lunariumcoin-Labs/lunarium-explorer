@@ -56,8 +56,17 @@ export function legacyAddress(a) {
   return b58encodeCheck(Buffer.concat([Buffer.from([P2PKH_LEGACY]), body.subarray(1)]));
 }
 
-/** Address with a valid format and checksum (L, X or P2SH). */
+/** v5.5 post-quantum address ("Lq…" mainnet, "Tq…" testnet): prefix (2 bytes) + algorithm + 32-byte key hash. */
+const PQ_PREFIXES = [[0x1e, 0x5f], [0x29, 0x17]];
+export function isPQAddress(a) {
+  if (!/^[1-9A-HJ-NP-Za-km-z]{45,60}$/.test(a || "")) return false;
+  const body = b58decodeCheck(a);
+  return !!body && body.length === 35 && PQ_PREFIXES.some(([x, y]) => body[0] === x && body[1] === y);
+}
+
+/** Address with a valid format and checksum (L, X, P2SH or post-quantum Lq). */
 export function isValidAddress(a) {
+  if (isPQAddress(a)) return true;
   if (!/^[1-9A-HJ-NP-Za-km-z]{26,35}$/.test(a || "")) return false;
   const body = b58decodeCheck(a);
   return !!body && body.length === 21 && [P2PKH, P2PKH_LEGACY, P2SH].includes(body[0]);

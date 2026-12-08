@@ -43,6 +43,7 @@ export function createIndexer({ db, rpc, batchBlocks = 40, log = console.log }) 
     getOut: db.prepare("SELECT addr_id, value, spent_tx FROM outputs WHERE tx_id = ? AND n = ?"),
     spendOut: db.prepare("UPDATE outputs SET spent_tx = ?, spent_n = ?, spent_height = ? WHERE tx_id = ? AND n = ?"),
     insOut: db.prepare("INSERT INTO outputs (tx_id, n, addr_id, value, type) VALUES (?, ?, ?, ?, ?)"),
+    insCold: db.prepare("INSERT INTO cold_scripts (tx_id, n, script) VALUES (?, ?, ?)"),
     addrId: db.prepare("SELECT id FROM addresses WHERE address = ?"),
     addrIns: db.prepare("INSERT INTO addresses (address, first_height, last_height) VALUES (?, ?, ?)"),
     addrApply: db.prepare(`UPDATE addresses SET balance = balance + ? - ?, received = received + ?, sent = sent + ?, tx_count = tx_count + 1, last_height = ?
@@ -87,7 +88,8 @@ export function createIndexer({ db, rpc, batchBlocks = 40, log = console.log }) 
         const value = toSats(vout.value);
         valueOut += value;
         const addr = outputAddress(vout.scriptPubKey);
-        outsInfo.push({ n: vout.n, value, addr, type: vout.scriptPubKey?.type || null });
+        const type = vout.scriptPubKey?.type || null;
+        outsInfo.push({ n: vout.n, value, addr, type, cold: /coldstake/.test(type || "") ? vout.scriptPubKey?.hex || null : null });
       }
       const opRet = (tx.vout || []).map((v) => opReturnText(v.scriptPubKey)).find((x) => x !== null) ?? null;
       const size = tx.hex ? tx.hex.length / 2 : null;
@@ -117,6 +119,7 @@ export function createIndexer({ db, rpc, batchBlocks = 40, log = console.log }) 
         let addrId = null;
         if (o.addr) { addrId = addressId(o.addr, h); touch(addrId).r += o.value; }
         st.insOut.run(txId, o.n, addrId, o.value, o.type);
+        if (o.cold) st.insCold.run(txId, o.n, o.cold);
       }
 
       outTotal += valueOut;
@@ -156,6 +159,7 @@ export function createIndexer({ db, rpc, batchBlocks = 40, log = console.log }) 
       for (const r of rows) last.run(r.addr_id);
       db.prepare("DELETE FROM addresses WHERE tx_count = 0 AND first_height > ?").run(height);
       db.prepare("UPDATE outputs SET spent_tx = NULL, spent_n = NULL, spent_height = NULL WHERE spent_height > ?").run(height);
+      db.prepare("DELETE FROM cold_scripts WHERE tx_id IN (SELECT id FROM txs WHERE height > ?)").run(height);
       db.prepare("DELETE FROM outputs WHERE tx_id IN (SELECT id FROM txs WHERE height > ?)").run(height);
       db.prepare("DELETE FROM txs WHERE height > ?").run(height);
       db.prepare("DELETE FROM blocks WHERE height > ?").run(height);

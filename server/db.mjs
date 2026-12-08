@@ -78,6 +78,14 @@ CREATE TABLE IF NOT EXISTS outputs (
 CREATE INDEX IF NOT EXISTS outputs_spent ON outputs(spent_tx, spent_n) WHERE spent_tx IS NOT NULL;
 CREATE INDEX IF NOT EXISTS outputs_utxo ON outputs(addr_id) WHERE spent_tx IS NULL;
 
+-- Full scriptPubKey of v5.5 cold staking outputs: a wallet needs it (staker + owner) to spend them.
+CREATE TABLE IF NOT EXISTS cold_scripts (
+  tx_id INTEGER NOT NULL,
+  n INTEGER NOT NULL,
+  script TEXT NOT NULL,
+  PRIMARY KEY (tx_id, n)
+) WITHOUT ROWID;
+
 -- Per-address history, with the balance right after each transaction.
 CREATE TABLE IF NOT EXISTS address_txs (
   addr_id INTEGER NOT NULL,

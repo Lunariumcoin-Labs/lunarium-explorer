@@ -56,7 +56,8 @@ export function createApi({ db, rpc, live, aliases }) {
     addrRank: q("SELECT COUNT(*) + 1 AS r FROM addresses WHERE balance > ?"),
     addrTxs: q(`SELECT at.height, at.received, at.sent, at.balance, t.txid, t.time, t.kind
       FROM address_txs at JOIN txs t ON t.id = at.tx_id WHERE at.addr_id = ? ORDER BY at.height DESC, at.tx_id DESC LIMIT ? OFFSET ?`),
-    addrUtxos: q(`SELECT t.txid, o.n, o.value, t.height, t.kind FROM outputs o JOIN txs t ON t.id = o.tx_id
+    addrUtxos: q(`SELECT t.txid, o.n, o.value, t.height, t.kind, o.type, c.script FROM outputs o JOIN txs t ON t.id = o.tx_id
+      LEFT JOIN cold_scripts c ON c.tx_id = o.tx_id AND c.n = o.n
       WHERE o.addr_id = ? AND o.spent_tx IS NULL ORDER BY t.height DESC`),
     mnRewards: big("SELECT COUNT(*) AS c, COALESCE(SUM(mn_amount), 0) AS s, MAX(height) AS last FROM blocks WHERE mn_payee = ?"),
     stakeRewards: big("SELECT COUNT(*) AS c, COALESCE(SUM(minted - COALESCE(mn_amount, 0)), 0) AS s, MAX(height) AS last FROM blocks WHERE staker = ?"),
@@ -285,7 +286,10 @@ export function createApi({ db, rpc, live, aliases }) {
     return st.addrUtxos.all(r.id).map((u) => {
       const confirmations = tip - u.height + 1;
       const reward = u.kind === "coinstake" || u.kind === "coinbase";
-      return { txid: u.txid, vout: u.n, value: xln(u.value), height: u.height, confirmations, kind: u.kind, spendable: !reward || confirmations > COINBASE_MATURITY };
+      const out = { txid: u.txid, vout: u.n, value: xln(u.value), height: u.height, confirmations, kind: u.kind, spendable: !reward || confirmations > COINBASE_MATURITY };
+      // v5.5 cold staking (delegated) coin: flagged, with its script, so a wallet never treats it as a normal coin.
+      if (/coldstake/.test(u.type || "")) { out.cold = true; out.scriptPubKey = u.script || null; }
+      return out;
     });
   }
 
