@@ -1,5 +1,5 @@
 // LunariumCoin Explorer — site (no framework, no build step). Routes: /, /blocks, /block/:id, /tx/:id,
-// /address/:a, /masternodes, /richlist, /network, /movement, /supply, /charts, /mempool, /api-docs.
+// /address/:a, /masternodes, /stakers, /richlist, /network, /movement, /supply, /charts, /mempool, /api-docs.
 import { startSpace } from "./space.js";
 import { icons } from "./art.js";
 import { t, setLang, lang, intlTag, LANGS, initLang } from "./i18n.js";
@@ -457,6 +457,45 @@ async function pageMasternodes(_, query) {
   </div>`;
 }
 
+// v5.5 official stakers: always-on wallets of the project that anyone can delegate to (cold staking). Every figure
+// comes from the chain (/api/v1/stakers); the staker can stake the coins but never spend them.
+async function pageStakers() {
+  const d = await api("stakers");
+  document.title = `${t("stakers")} — LunariumCoin Explorer`;
+  const list = d.stakers || [];
+  const total = list.reduce((acc, s) => acc + Number(s.delegated || 0), 0);
+  const hours = Math.round((d.stakeMinDepth || 600) / 60);
+  const pill = (st) => `<span class="pill ${st === "active" ? "ok" : "warn"}">${esc(t("stkSt_" + st))}</span>`;
+  app.innerHTML = `<div class="page-enter">
+    ${title(icons.shield, t("stakers"), t("stkSub"))}
+    <div class="stats">
+      <div class="stat"><div class="label">${icons.server}${t("stkCount")}</div><div class="value">${nf(list.length, 0)}</div></div>
+      <div class="stat gold"><div class="label">${icons.coins}${t("stkDelegated")}</div><div class="value">${nf(total, 0)} <span class="unit">XLN</span></div></div>
+      <div class="stat"><div class="label">${icons.pulse}${t("stkShare")}</div><div class="value">${nf(d.network?.officialShare24h ?? 0, 2)}%</div><div class="sub">${t("stkShareSub")}</div></div>
+    </div>
+    <section class="card"><div class="card-head"><h2>${icons.bolt}${t("stkHow")}</h2></div>
+      <ol class="stk-steps"><li>${t("stkHow1")}</li><li>${t("stkHow2")}</li><li>${t("stkHow3")}</li><li>${t("stkHow4", { n: nf(d.stakeMinDepth || 600, 0), h: nf(hours, 0) })}</li></ol>
+      <p class="stk-safe">${icons.shield}<span>${t("stkSafe")}</span></p>
+    </section>
+    ${list.length ? list.map((s) => `<section class="card stk-card" style="margin-top:18px">
+      <div class="card-head"><h2>${icons.server}${esc(s.name || t("stakers"))}</h2><div>${s.location ? `<span class="pill">${esc(s.location)}</span> ` : ""}${pill(s.status)}</div></div>
+      <div class="stk-body">
+        <div class="stk-addr"><div class="soft">${t("stkAddress")}</div><div class="hash stk-hash">${esc(s.address)}</div>
+          <button class="btn btn-sm" data-copy="${esc(s.address)}">${icons.copy} ${t("copy")}</button>
+          <div class="stats stk-stats">
+            <div class="stat"><div class="label">${t("stkDelegated")}</div><div class="value">${amount(s.delegated, { maxDec: 2 })}</div></div>
+            <div class="stat"><div class="label">${t("stkDelegators")}</div><div class="value">${nf(s.delegators, 0)}</div></div>
+            <div class="stat"><div class="label">${t("stkBlocks24")}</div><div class="value">${nf(s.blocks24h, 0)}</div><div class="sub">${nf(s.share24h, 2)}% ${t("stkOfBlocks")}</div></div>
+            <div class="stat"><div class="label">${t("stkLast")}</div><div class="value">${s.lastStake ? `<a href="/block/${s.lastStake.height}" data-link>#${nf(s.lastStake.height, 0)}</a>` : "—"}</div><div class="sub">${s.lastStake ? ago(s.lastStake.time) : ""}</div></div>
+          </div>
+          <div class="soft stk-st">${esc(t("stkStHelp_" + s.status, { h: nf(hours, 0) }))}</div>
+        </div>
+        <div class="qr" title="${esc(s.address)}">${qrSvg(s.address)}</div>
+      </div></section>`).join("") : `<section class="card" style="margin-top:18px"><p class="soft" style="padding:18px">${t("stkNone")}</p></section>`}
+    <p class="soft" style="font-size:12.5px;margin-top:10px">${t("updated")} ${d.updated ? ago(d.updated / 1000) : "—"} · ${t("stkNoFee")}</p>
+  </div>`;
+}
+
 async function pageRichlist() {
   const r = await api("richlist");
   document.title = `${t("richlist")} — LunariumCoin Explorer`;
@@ -665,8 +704,9 @@ const ROUTES = [
   [/^\/blocks\/?$/, pageBlocks, "blocks"],
   [/^\/block\/([^/]+)\/?$/, (m, q) => pageBlock({ id: m[1] }, q), "blocks"],
   [/^\/tx\/([0-9a-fA-F]{64})\/?$/, (m, q) => pageTx({ id: m[1] }, q), ""],
-  [/^\/address\/([1-9A-HJ-NP-Za-km-z]{20,40})\/?$/, (m, q) => pageAddress({ id: m[1] }, q), ""],
+  [/^\/address\/([1-9A-HJ-NP-Za-km-z]{20,60})\/?$/, (m, q) => pageAddress({ id: m[1] }, q), ""],
   [/^\/masternodes\/?$/, pageMasternodes, "masternodes"],
+  [/^\/stakers\/?$/, pageStakers, "stakers"],
   [/^\/richlist\/?$/, pageRichlist, "richlist"],
   [/^\/network\/?$/, pageNetwork, "network"],
   [/^\/movement\/?$/, pageMovement, "movement"],
@@ -676,7 +716,7 @@ const ROUTES = [
   [/^\/(api-docs|info)\/?$/, pageApi, "api"],
   [/^\/claim\/?$/, pageClaim, "claim"],
 ];
-const NAV = [["/blocks", "blocks"], ["/masternodes", "masternodes"], ["/richlist", "richlist"], ["/network", "network"], ["/movement", "movement"], ["/supply", "supply"], ["/charts", "charts"], ["/claim", "claim"], ["/api-docs", "api"]];
+const NAV = [["/blocks", "blocks"], ["/masternodes", "masternodes"], ["/stakers", "stakers"], ["/richlist", "richlist"], ["/network", "network"], ["/movement", "movement"], ["/supply", "supply"], ["/charts", "charts"], ["/claim", "claim"], ["/api-docs", "api"]];
 
 // Tells search engines that every page exists in all site languages (?lang=xx), so each one can be indexed.
 function setAlternates(path) {

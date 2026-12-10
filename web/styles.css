@@ -453,3 +453,15 @@ td img.flag { margin-inline-end: 6px; }
 .seeds p { margin: 0 0 10px; font-size: 13.5px; }
 .seeds .code { white-space: pre; max-height: 260px; overflow: auto; margin-bottom: 10px; }
 .card-head .seg { flex-wrap: wrap; }
+
+/* v5.5 official stakers */
+.stk-steps { margin: 0; padding: 16px 20px 6px 42px; display: grid; gap: 8px; line-height: 1.55; }
+.stk-safe { display: flex; gap: 10px; align-items: flex-start; margin: 6px 20px 18px; padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(91, 237, 145, .3); background: rgba(91, 237, 145, .07); line-height: 1.5; }
+.stk-safe svg { flex: none; width: 20px; height: 20px; color: var(--green); margin-top: 2px; }
+.stk-body { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: start; padding: 20px; }
+.stk-hash { word-break: break-all; font-size: 14px; margin: 4px 0 10px; }
+.stk-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 16px 0 8px; }
+.stk-stats .stat .value { font-size: 18px; }
+.stk-st { font-size: 13px; }
+.stk-card .card-head > div { display: flex; gap: 6px; flex-wrap: wrap; }
+@media (max-width: 760px) { .stk-body { grid-template-columns: 1fr; } .stk-body .qr { justify-self: center; } .stk-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

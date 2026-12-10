@@ -24,6 +24,10 @@ export const config = {
   priceUrl: env.EXPLORER_PRICE_URL || "",
   // Official address labels (JSON {"address": "name"}), re-read every 5 minutes.
   labelsFile: env.EXPLORER_LABELS || "/etc/lunarium-explorer/labels.json",
+  // Official stakers for v5.5 delegation (JSON [{"address":"Lq…","name":"…","location":"…"}]), re-read every 5 minutes.
+  stakersFile: env.EXPLORER_STAKERS || "/etc/lunarium-explorer/stakers.json",
+  // Confirmations before a delegated coin can stake (mainnet consensus.nStakeMinDepthV2 = 600).
+  stakeMinDepth: Number(env.EXPLORER_STAKE_MIN_DEPTH || 600),
   // false = serve the API/site only, without indexing (useful for local tests with a copied database).
   indexer: env.EXPLORER_INDEXER !== "0",
 };

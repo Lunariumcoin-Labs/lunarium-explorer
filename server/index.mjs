@@ -11,6 +11,7 @@ import { createApi, HttpError } from "./api.mjs";
 import { createCompat } from "./compat.mjs";
 import { createVisits } from "./visits.mjs";
 import { createAliases, AliasError } from "./aliases.mjs";
+import { createStakers } from "./stakers.mjs";
 
 const log = (m) => console.log(`[${new Date().toISOString()}] ${m}`);
 
@@ -21,6 +22,7 @@ const aliases = createAliases({ db, rpc, labelsFile: config.labelsFile, log });
 const api = createApi({ db, rpc, live, aliases });
 const compat = createCompat({ db, rpc, live, api, aliases });
 const visits = createVisits({ db, log });
+const stakers = createStakers({ db, file: config.stakersFile, minDepth: config.stakeMinDepth, log });
 
 function readBody(req, max = 2048) {
   return new Promise((resolve) => {
@@ -38,7 +40,7 @@ const MIME = {
   ".css": "text/css; charset=utf-8", ".png": "image/png", ".jpg": "image/jpeg", ".webp": "image/webp", ".svg": "image/svg+xml",
   ".ico": "image/x-icon", ".mp4": "video/mp4", ".json": "application/json; charset=utf-8", ".txt": "text/plain; charset=utf-8", ".woff2": "font/woff2",
 };
-const SPA_ROUTES = /^\/(|claim|blocks|block\/[^/]+|tx\/[^/]+|address\/[^/]+|masternodes|richlist|network|movement|supply|charts|mempool|api-docs|info|search)\/?$/;
+const SPA_ROUTES = /^\/(|claim|blocks|block\/[^/]+|tx\/[^/]+|address\/[^/]+|masternodes|stakers|richlist|network|movement|supply|charts|mempool|api-docs|info|search)\/?$/;
 const indexHtmlPath = path.join(config.webDir, "index.html");
 
 const SECURITY_HEADERS = {
@@ -171,6 +173,7 @@ async function apiV1(req, res, parts, query) {
     case "masternodes": return sendJson(res, 200, api.masternodes(), "public, max-age=30");
     case "peers": return sendJson(res, 200, api.peers(), "public, max-age=60");
     case "mempool": return sendJson(res, 200, await api.mempool(), short);
+    case "stakers": return sendJson(res, 200, stakers.snapshot(), "public, max-age=30");
     case "names": return sendJson(res, 200, { names: aliases.all() }, "public, max-age=30");
     case "stream": {
       res.writeHead(200, { "content-type": "text/event-stream", "cache-control": "no-cache", connection: "keep-alive", "x-accel-buffering": "no" });
