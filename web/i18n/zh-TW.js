@@ -28,7 +28,7 @@ export default {
   totalOut: "總輸出", fee: "手續費", flow: "輸入與輸出",
   address: "地址", balance: "餘額", richRank: "富豪榜排名", masternodeN: "{n} 個主節點", received: "收到", sent: "送出",
   mnRewards: "主節點獎勵", stakeRewards: "質押獎勵", rewardsCount: "{n} 次獎勵", last: "最近一次於區塊",
-  collateral: "抵押", network: "網路", activeTime: "運行時間", lastPaid: "最近付款", history: "歷史", change: "找零",
+  collateral: "抵押", network: "網路", activeTime: "運行時間", lastPaid: "最近付款", nextPay: "下次付款（預計）", nextPaySoon: "隨時", nextPayNote: "下次付款為預計值：上次付款 + 該主節點最近 24 小時的平均間隔。每個區塊付款給哪個主節點由網路決定，因此實際時間會有出入。", history: "歷史", change: "找零",
   legacyForm: "舊格式（區塊 1,280,000 之前）", addrNoTx: "地址有效，尚無交易。", addrInvalid: "地址無效。",
   masternodes: "主節點", mnSub: "XLN 網路主節點即時清單", total: "總計", enabled: "啟用中", mnReward: "獎勵",
   mnRewardSub: "每個區塊的獎勵歸主節點", mnList: "主節點清單", filterMn: "依地址、抵押或狀態篩選",

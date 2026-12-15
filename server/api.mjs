@@ -60,6 +60,9 @@ export function createApi({ db, rpc, live, aliases }) {
       LEFT JOIN cold_scripts c ON c.tx_id = o.tx_id AND c.n = o.n
       WHERE o.addr_id = ? AND o.spent_tx IS NULL ORDER BY t.height DESC`),
     mnRewards: big("SELECT COUNT(*) AS c, COALESCE(SUM(mn_amount), 0) AS s, MAX(height) AS last FROM blocks WHERE mn_payee = ?"),
+    firstSince: q("SELECT COALESCE(MIN(height), 0) AS h FROM blocks WHERE height > ? AND time >= ?"), // bounded by height: no index on time
+    mnPays24h: q("SELECT mn_payee AS a, COUNT(*) AS c FROM blocks WHERE height > ? AND mn_payee IS NOT NULL GROUP BY mn_payee"),
+    mnLastPaid: q("SELECT height, time FROM blocks WHERE mn_payee = ? ORDER BY height DESC LIMIT 1"),
     stakeRewards: big("SELECT COUNT(*) AS c, COALESCE(SUM(minted - COALESCE(mn_amount, 0)), 0) AS s, MAX(height) AS last FROM blocks WHERE staker = ?"),
     rich: q("SELECT address, balance, CAST(received AS TEXT) AS received, CAST(sent AS TEXT) AS sent, tx_count, last_height FROM addresses ORDER BY balance DESC LIMIT ?"),
     utxoSum: big("SELECT COALESCE(SUM(balance), 0) AS s FROM addresses WHERE balance > 0"),
@@ -246,6 +249,18 @@ export function createApi({ db, rpc, live, aliases }) {
     };
   }
 
+  // The node's masternode list sometimes reports lastpaid = 0 (it only knows payments it saw since it started).
+  // The chain index knows every payment: when an address holds a single masternode, its last masternode
+  // payment in the index belongs to that masternode, so the most recent of the two is shown.
+  function mnPaid(m) {
+    const a = canonicalAddress(m.addr);
+    const node = Number(m.lastpaid) || 0;
+    if (live.state.masternodes.filter((x) => canonicalAddress(x.addr) === a).length !== 1) return { lastpaid: node, height: null };
+    const r = st.mnLastPaid.get(a);
+    if (!r || !(Number(r.time) > node)) return { lastpaid: node, height: r && node && Number(r.time) === node ? Number(r.height) : null };
+    return { lastpaid: Number(r.time), height: Number(r.height) };
+  }
+
   function address(a) {
     a = canonicalAddress(a);
     const r = st.addr.get(a);
@@ -253,7 +268,7 @@ export function createApi({ db, rpc, live, aliases }) {
     const mn = st.mnRewards.get(a);
     const stake = st.stakeRewards.get(a);
     const nodes = live.state.masternodes.filter((m) => canonicalAddress(m.addr) === a).map((m) => ({
-      txhash: m.txhash, outidx: m.outidx, status: m.status, network: m.network, version: m.version, activetime: m.activetime, lastpaid: m.lastpaid,
+      txhash: m.txhash, outidx: m.outidx, status: m.status, network: m.network, version: m.version, activetime: m.activetime, lastpaid: mnPaid(m).lastpaid,
     }));
     return {
       address: r.address, legacy: legacyAddress(r.address), alias: aliases?.nameOf(r.address) || null, balance: xln(r.balance), received: xln(r.received), sent: xln(r.sent), txCount: r.tx_count,
@@ -367,15 +382,37 @@ export function createApi({ db, rpc, live, aliases }) {
     throw new HttpError(404, "nada encontrado para essa busca");
   }
 
+  // Next payment estimate: last payment + the masternode's average interval over the last 24 h
+  // (24 h / its payments in that window; the network-wide average when it had fewer than 2).
+  // The network picks the payee each block, so this is only an estimate. Cached for a minute.
+  let payCache = { at: 0, map: new Map(), avg: null };
+  function payIntervals() {
+    if (Date.now() - payCache.at < 60000) return payCache;
+    const tip = st.tip.get();
+    const from = tip ? st.firstSince.get(Number(tip.height) - 5000, Number(tip.time) - 86400).h - 1 : 0;
+    const map = new Map();
+    for (const r of st.mnPays24h.all(from)) map.set(r.a, Number(r.c));
+    const ivs = [...map.values()].filter((c) => c >= 2).map((c) => 86400 / c);
+    payCache = { at: Date.now(), map, avg: ivs.length ? ivs.reduce((x, y) => x + y, 0) / ivs.length : null };
+    return payCache;
+  }
+  function nextPay(address, lastpaid) {
+    if (!lastpaid) return { nextpay: null, payinterval: null };
+    const p = payIntervals();
+    const c = p.map.get(address) || 0;
+    const iv = c >= 2 ? 86400 / c : p.avg;
+    return iv ? { nextpay: Math.round(lastpaid + iv), payinterval: Math.round(iv) } : { nextpay: null, payinterval: null };
+  }
+
   function masternodes() {
     const mnAddrs = live.state.masternodes;
     return {
       count: live.state.mnCount,
       updated: live.state.updated.masternodes || null,
-      list: mnAddrs.map((m) => ({
-        rank: m.rank, network: m.network, txhash: m.txhash, outidx: m.outidx, status: m.status, address: canonicalAddress(m.addr),
-        version: m.version, lastseen: m.lastseen, activetime: m.activetime, lastpaid: m.lastpaid,
-      })),
+      list: mnAddrs.map((m) => { const address = canonicalAddress(m.addr); const lastpaid = mnPaid(m).lastpaid; return {
+        rank: m.rank, network: m.network, txhash: m.txhash, outidx: m.outidx, status: m.status, address,
+        version: m.version, lastseen: m.lastseen, activetime: m.activetime, lastpaid, ...(m.status === "ENABLED" ? nextPay(address, lastpaid) : { nextpay: null, payinterval: null }),
+      }; }),
     };
   }
 
@@ -392,5 +429,5 @@ export function createApi({ db, rpc, live, aliases }) {
     }));
   }
 
-  return { stats, supply, blocks, block, tx, address, addressTxs, addressUtxos, richlist, movement, recentTxs, charts, search, masternodes, peers, mempool, tipInfo, audit };
+  return { stats, supply, blocks, block, tx, address, addressTxs, addressUtxos, richlist, movement, recentTxs, charts, search, masternodes, mnPaid, peers, mempool, tipInfo, audit };
 }

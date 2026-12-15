@@ -28,7 +28,7 @@ export default {
   totalOut: "סך הפלטים", fee: "עמלה", flow: "קלטים ופלטים",
   address: "כתובת", balance: "יתרה", richRank: "ברשימת העשירים", masternodeN: "{n} מאסטרנודים", received: "התקבל", sent: "נשלח",
   mnRewards: "תגמולי מאסטרנוד", stakeRewards: "תגמולי סטייק", rewardsCount: "{n} תגמולים", last: "האחרון בבלוק",
-  collateral: "בטוחה", network: "רשת", activeTime: "זמן פעילות", lastPaid: "תשלום אחרון", history: "היסטוריה", change: "שינוי",
+  collateral: "בטוחה", network: "רשת", activeTime: "זמן פעילות", lastPaid: "תשלום אחרון", nextPay: "התשלום הבא (הערכה)", nextPaySoon: "בכל רגע", nextPayNote: "התשלום הבא הוא הערכה: התשלום האחרון + המרווח הממוצע של המאסטרנוד ב־24 השעות האחרונות. הרשת בוחרת איזה מאסטרנוד מקבל תשלום בכל בלוק, ולכן הזמן בפועל משתנה.", history: "היסטוריה", change: "שינוי",
   legacyForm: "הצורה הישנה (לפני בלוק 1,280,000)", addrNoTx: "כתובת תקינה, עדיין ללא עסקאות.", addrInvalid: "כתובת לא תקינה.",
   masternodes: "מאסטרנודים", mnSub: "רשימה חיה של המאסטרנודים ברשת XLN", total: "סה״כ", enabled: "פעילים", mnReward: "תגמול",
   mnRewardSub: "מכל בלוק הולך למאסטרנוד", mnList: "רשימת מאסטרנודים", filterMn: "סינון לפי כתובת, בטוחה או מצב",

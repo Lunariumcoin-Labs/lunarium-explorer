@@ -28,7 +28,7 @@ export default {
   totalOut: "Teljes kimenet", fee: "Díj", flow: "Bemenetek és kimenetek",
   address: "Cím", balance: "Egyenleg", richRank: "a leggazdagabbak listáján", masternodeN: "{n} masternode", received: "Fogadott", sent: "Küldött",
   mnRewards: "Masternode-jutalmak", stakeRewards: "Stake-jutalmak", rewardsCount: "{n} jutalom", last: "utoljára a blokkban",
-  collateral: "Fedezet", network: "Hálózat", activeTime: "Aktív idő", lastPaid: "Utolsó kifizetés", history: "Előzmények", change: "Visszajáró",
+  collateral: "Fedezet", network: "Hálózat", activeTime: "Aktív idő", lastPaid: "Utolsó kifizetés", nextPay: "Következő kifizetés (becs.)", nextPaySoon: "bármelyik pillanatban", nextPayNote: "A következő kifizetés becslés: utolsó kifizetés + a masternode átlagos időköze az elmúlt 24 órában. A hálózat minden blokkban maga választja ki a kifizetett masternode-ot, ezért a valós idő eltér.", history: "Előzmények", change: "Visszajáró",
   legacyForm: "Régi forma (az 1 280 000. blokk előtt)", addrNoTx: "Érvényes cím, még nincs tranzakció.", addrInvalid: "Érvénytelen cím.",
   masternodes: "Masternode-ok", mnSub: "Az XLN hálózat masternode-jainak élő listája", total: "Összesen", enabled: "Aktív", mnReward: "Jutalom",
   mnRewardSub: "minden blokkból egy masternode-é", mnList: "Masternode-lista", filterMn: "Szűrés cím, fedezet vagy állapot szerint",

@@ -28,7 +28,7 @@ export default {
   totalOut: "Skupni izhod", fee: "Provizija", flow: "Vhodi in izhodi",
   address: "Naslov", balance: "Stanje", richRank: "na seznamu najbogatejših", masternodeN: "{n} masternod(ov)", received: "Prejeto", sent: "Poslano",
   mnRewards: "Nagrade masternoda", stakeRewards: "Nagrade za stake", rewardsCount: "{n} nagrad", last: "zadnja v bloku",
-  collateral: "Zavarovanje", network: "Omrežje", activeTime: "Čas delovanja", lastPaid: "Zadnje plačilo", history: "Zgodovina", change: "Drobiž",
+  collateral: "Zavarovanje", network: "Omrežje", activeTime: "Čas delovanja", lastPaid: "Zadnje plačilo", nextPay: "Naslednje plačilo (ocena)", nextPaySoon: "vsak trenutek", nextPayNote: "Naslednje plačilo je ocena: zadnje plačilo + povprečni razmik tega masternoda v zadnjih 24 urah. Omrežje v vsakem bloku izbere, kateri masternode je plačan, zato se dejanski čas razlikuje.", history: "Zgodovina", change: "Drobiž",
   legacyForm: "Stara oblika (pred blokom 1.280.000)", addrNoTx: "Veljaven naslov, še brez transakcij.", addrInvalid: "Neveljaven naslov.",
   masternodes: "Masternodi", mnSub: "Seznam masternodov omrežja XLN v živo", total: "Skupaj", enabled: "Aktivni", mnReward: "Nagrada",
   mnRewardSub: "vsakega bloka gre masternodu", mnList: "Seznam masternodov", filterMn: "Filtriraj po naslovu, zavarovanju ali stanju",

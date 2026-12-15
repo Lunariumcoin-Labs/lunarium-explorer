@@ -28,7 +28,7 @@ export default {
   totalOut: "إجمالي المخرجات", fee: "الرسوم", flow: "المدخلات والمخرجات",
   address: "عنوان", balance: "الرصيد", richRank: "في قائمة الأغنى", masternodeN: "{n} عقدة رئيسية", received: "المستلم", sent: "المرسل",
   mnRewards: "مكافآت العقدة الرئيسية", stakeRewards: "مكافآت التخزين", rewardsCount: "{n} مكافأة", last: "الأخيرة في الكتلة",
-  collateral: "الضمان", network: "الشبكة", activeTime: "مدة النشاط", lastPaid: "آخر دفعة", history: "السجل", change: "التغيّر",
+  collateral: "الضمان", network: "الشبكة", activeTime: "مدة النشاط", lastPaid: "آخر دفعة", nextPay: "الدفعة التالية (تقديرية)", nextPaySoon: "في أي لحظة", nextPayNote: "الدفعة التالية تقدير: آخر دفعة + متوسط الفاصل لهذا الماسترنود خلال آخر 24 ساعة. الشبكة تختار الماسترنود الذي يُدفع له في كل كتلة، لذلك يختلف الوقت الفعلي.", history: "السجل", change: "التغيّر",
   legacyForm: "الصيغة القديمة (قبل الكتلة 1,280,000)", addrNoTx: "عنوان صالح بلا معاملات بعد.", addrInvalid: "عنوان غير صالح.",
   masternodes: "العُقد الرئيسية", mnSub: "قائمة مباشرة بالعُقد الرئيسية في شبكة XLN", total: "الإجمالي", enabled: "نشطة", mnReward: "المكافأة",
   mnRewardSub: "من كل كتلة تذهب إلى عقدة رئيسية", mnList: "قائمة العُقد الرئيسية", filterMn: "تصفية حسب العنوان أو الضمان أو الحالة",

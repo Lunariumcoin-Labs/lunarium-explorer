@@ -28,7 +28,7 @@ export default {
   totalOut: "총 출력", fee: "수수료", flow: "입력과 출력",
   address: "주소", balance: "잔액", richRank: "부자 순위", masternodeN: "마스터노드 {n}개", received: "받음", sent: "보냄",
   mnRewards: "마스터노드 보상", stakeRewards: "스테이크 보상", rewardsCount: "보상 {n}회", last: "마지막 블록",
-  collateral: "담보", network: "네트워크", activeTime: "활동 시간", lastPaid: "마지막 지급", history: "내역", change: "거스름돈",
+  collateral: "담보", network: "네트워크", activeTime: "활동 시간", lastPaid: "마지막 지급", nextPay: "다음 지급 (예상)", nextPaySoon: "곧", nextPayNote: "다음 지급은 예상치입니다: 마지막 지급 + 최근 24시간 동안 이 마스터노드의 평균 간격. 블록마다 지급할 마스터노드는 네트워크가 정하므로 실제 시각은 달라질 수 있습니다.", history: "내역", change: "거스름돈",
   legacyForm: "이전 형식 (블록 1,280,000 이전)", addrNoTx: "유효한 주소이며 아직 거래가 없습니다.", addrInvalid: "잘못된 주소입니다.",
   masternodes: "마스터노드", mnSub: "XLN 네트워크 마스터노드 실시간 목록", total: "전체", enabled: "활성", mnReward: "보상",
   mnRewardSub: "매 블록의 보상이 마스터노드에게 갑니다", mnList: "마스터노드 목록", filterMn: "주소, 담보 또는 상태로 필터",

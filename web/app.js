@@ -58,6 +58,17 @@ function ago(ts) {
   return rtf.format(-Math.round(s / (86400 * 365.25)), "year");
 }
 const date = (ts) => (ts ? new Date(ts * 1000).toLocaleString(intlTag(), { dateStyle: "medium", timeStyle: "short" }) : "—");
+// masternode last payment: date and time (like the wallet), with how long ago underneath
+// next payment (estimate from the server): the expected time, and "in ~X" underneath; past due = any moment
+function inTime(ts) {
+  const s = Math.max(0, Math.round(ts - Date.now() / 1000));
+  const rtf = new Intl.RelativeTimeFormat(intlTag(), { numeric: "always", style: "short" });
+  if (s < 3600) return rtf.format(Math.max(1, Math.round(s / 60)), "minute");
+  if (s < 86400) return rtf.format(Math.round(s / 3600), "hour");
+  return rtf.format(Math.round(s / 86400), "day");
+}
+const nextCell = (ts) => (!ts ? "—" : ts <= Date.now() / 1000 ? `<span class="soft">${t("nextPaySoon")}</span>` : `<span style="white-space:nowrap">≈ ${date(ts)}</span><div class="soft" style="font-size:12px">~${inTime(ts)}</div>`);
+const paidCell = (ts) => (ts ? `<span style="white-space:nowrap">${date(ts)}</span><div class="soft" style="font-size:12px">${ago(ts)}</div>` : "—");
 const short = (h, n = 10) => (h && h.length > n * 2 + 1 ? `${h.slice(0, n)}…${h.slice(-n)}` : h || "");
 const dur = (sec) => {
   if (!sec) return "—";
@@ -423,7 +434,7 @@ async function pageAddress({ id }, query) {
       <section class="card card-pad"><div class="soft">${icons.star} ${t("stakeRewards")}</div><div style="font-size:20px;margin-top:6px">${amount(a.rewards.stake.total)}</div><div class="soft">${t("rewardsCount", { n: nf(a.rewards.stake.count, 0) })}${a.rewards.stake.last ? ` · ${t("last")} ${blockLink(a.rewards.stake.last)}` : ""}</div></section>
     </div>
     ${mn ? `<section class="card" style="margin-top:18px"><div class="card-head"><h2>${icons.server}${t("masternodes")}</h2></div><div class="table-wrap"><table><thead><tr><th>${t("collateral")}</th><th>${t("status")}</th><th class="hide-sm">${t("network")}</th><th class="num">${t("activeTime")}</th><th class="num hide-sm">${t("lastPaid")}</th></tr></thead><tbody>
-      ${a.masternodes.map((m) => `<tr><td>${txLink(m.txhash, 8)}:${m.outidx}</td><td><span class="pill ${m.status === "ENABLED" ? "ok" : "warn"}">${esc(m.status)}</span></td><td class="hide-sm">${esc(m.network)}</td><td class="num">${dur(m.activetime)}</td><td class="num hide-sm">${m.lastpaid ? ago(m.lastpaid) : "—"}</td></tr>`).join("")}</tbody></table></div></section>` : ""}
+      ${a.masternodes.map((m) => `<tr><td>${txLink(m.txhash, 8)}:${m.outidx}</td><td><span class="pill ${m.status === "ENABLED" ? "ok" : "warn"}">${esc(m.status)}</span></td><td class="hide-sm">${esc(m.network)}</td><td class="num">${dur(m.activetime)}</td><td class="num hide-sm">${paidCell(m.lastpaid)}</td></tr>`).join("")}</tbody></table></div></section>` : ""}
     <section class="card" style="margin-top:18px"><div class="card-head"><h2>${icons.swap}${t("history")}</h2><span class="soft">${nf(h.total, 0)} ${t("txs")}</span></div>
       <div class="table-wrap"><table><thead><tr><th>${t("transaction")}</th><th class="hide-sm">${t("block")}</th><th class="hide-sm">${t("age")}</th><th>${t("type")}</th><th class="num">${t("change")}</th><th class="num hide-sm">${t("balance")}</th></tr></thead><tbody>
       ${h.txs.map((x) => { const pos = !x.delta.startsWith("-"); return `<tr><td>${txLink(x.txid, 8)}</td><td class="hide-sm">${blockLink(x.height)}</td><td class="hide-sm muted">${ago(x.time)}</td><td>${x.kind === "coinstake" ? `<span class="pill stake">${t("kReward")}</span>` : kindPill(x.kind)}</td><td class="num ${pos ? "up" : "down"}">${amount(x.delta, { sign: pos })}</td><td class="num hide-sm">${amount(x.balance)}</td></tr>`; }).join("")}
@@ -450,10 +461,11 @@ async function pageMasternodes(_, query) {
     </div>
     <section class="card"><div class="card-head"><h2>${icons.server}${t("mnList")}</h2>
       <form data-filter><input class="field" name="q" value="${esc(filter)}" placeholder="${esc(t("filterMn"))}"/></form></div>
-      <div class="table-wrap"><table><thead><tr><th>#</th><th>${t("address")}</th><th>${t("status")}</th><th class="hide-sm">${t("network")}</th><th class="hide-sm">${t("collateral")}</th><th class="num">${t("activeTime")}</th><th class="num">${t("lastPaid")}</th></tr></thead><tbody>
-      ${list.map((m, i) => `<tr><td class="soft">${m.rank || i + 1}</td><td>${addrLink(m.address, 10)}</td><td><span class="pill ${m.status === "ENABLED" ? "ok" : "warn"}">${esc(m.status)}</span></td><td class="hide-sm"><span class="pill">${esc(m.network)}</span></td><td class="hide-sm">${txLink(m.txhash, 6)}:${m.outidx}</td><td class="num">${dur(m.activetime)}</td><td class="num muted">${m.lastpaid ? ago(m.lastpaid) : "—"}</td></tr>`).join("") || `<tr><td colspan="7" class="soft">${t("noData")}</td></tr>`}
+      <div class="table-wrap"><table><thead><tr><th>#</th><th>${t("address")}</th><th>${t("status")}</th><th class="hide-sm">${t("network")}</th><th class="hide-sm">${t("collateral")}</th><th class="num">${t("activeTime")}</th><th class="num">${t("lastPaid")}</th><th class="num">${t("nextPay")}</th></tr></thead><tbody>
+      ${list.map((m, i) => `<tr><td class="soft">${m.rank || i + 1}</td><td>${addrLink(m.address, 10)}</td><td><span class="pill ${m.status === "ENABLED" ? "ok" : "warn"}">${esc(m.status)}</span></td><td class="hide-sm"><span class="pill">${esc(m.network)}</span></td><td class="hide-sm">${txLink(m.txhash, 6)}:${m.outidx}</td><td class="num">${dur(m.activetime)}</td><td class="num muted">${paidCell(m.lastpaid)}</td><td class="num muted">${nextCell(m.nextpay)}</td></tr>`).join("") || `<tr><td colspan="8" class="soft">${t("noData")}</td></tr>`}
       </tbody></table></div></section>
-    <p class="soft" style="font-size:12.5px;margin-top:10px">${t("updated")} ${d.updated ? ago(d.updated / 1000) : "—"} · ${t("protocols")}: ${Object.entries(versions).map(([v, n]) => `${esc(v)} (${n})`).join(", ")}</p>
+    <p class="soft" style="font-size:12.5px;margin-top:10px">${t("nextPayNote")}</p>
+    <p class="soft" style="font-size:12.5px;margin-top:4px">${t("updated")} ${d.updated ? ago(d.updated / 1000) : "—"} · ${t("protocols")}: ${Object.entries(versions).map(([v, n]) => `${esc(v)} (${n})`).join(", ")}</p>
   </div>`;
 }
 

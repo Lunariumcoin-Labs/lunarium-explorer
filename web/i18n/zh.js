@@ -28,7 +28,7 @@ export default {
   totalOut: "输出总额", fee: "手续费", flow: "输入与输出",
   address: "地址", balance: "余额", richRank: "富豪榜排名", masternodeN: "{n} 个主节点", received: "收到", sent: "发送",
   mnRewards: "主节点奖励", stakeRewards: "质押奖励", rewardsCount: "{n} 次奖励", last: "最近一次在区块",
-  collateral: "抵押", network: "网络", activeTime: "运行时间", lastPaid: "最近支付", history: "历史记录", change: "变动",
+  collateral: "抵押", network: "网络", activeTime: "运行时间", lastPaid: "最近支付", nextPay: "下次付款（预计）", nextPaySoon: "随时", nextPayNote: "下次付款为预计值：上次付款 + 该主节点最近 24 小时的平均间隔。每个区块付款给哪个主节点由网络决定，因此实际时间会有出入。", history: "历史记录", change: "变动",
   legacyForm: "旧格式（区块 1,280,000 之前）", addrNoTx: "地址有效，但尚无交易。", addrInvalid: "地址无效。",
   masternodes: "主节点", mnSub: "XLN 网络主节点实时列表", total: "总数", enabled: "活跃", mnReward: "奖励",
   mnRewardSub: "每个区块奖励归主节点", mnList: "主节点列表", filterMn: "按地址、抵押或状态筛选",

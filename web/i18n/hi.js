@@ -28,7 +28,7 @@ export default {
   totalOut: "कुल आउटपुट", fee: "शुल्क", flow: "इनपुट और आउटपुट",
   address: "पता", balance: "बैलेंस", richRank: "रिच लिस्ट में", masternodeN: "{n} मास्टरनोड", received: "प्राप्त", sent: "भेजा",
   mnRewards: "मास्टरनोड इनाम", stakeRewards: "स्टेक इनाम", rewardsCount: "{n} इनाम", last: "आखिरी ब्लॉक में",
-  collateral: "कोलैटरल", network: "नेटवर्क", activeTime: "सक्रिय समय", lastPaid: "पिछला भुगतान", history: "इतिहास", change: "बदलाव",
+  collateral: "कोलैटरल", network: "नेटवर्क", activeTime: "सक्रिय समय", lastPaid: "पिछला भुगतान", nextPay: "अगला भुगतान (अनुमान)", nextPaySoon: "किसी भी पल", nextPayNote: "अगला भुगतान एक अनुमान है: पिछला भुगतान + पिछले 24 घंटों में इस मास्टरनोड का औसत अंतराल। हर ब्लॉक में भुगतान पाने वाला मास्टरनोड नेटवर्क चुनता है, इसलिए असली समय बदल सकता है।", history: "इतिहास", change: "बदलाव",
   legacyForm: "पुराना रूप (ब्लॉक 1,280,000 से पहले)", addrNoTx: "मान्य पता, अभी कोई लेन-देन नहीं।", addrInvalid: "अमान्य पता।",
   masternodes: "मास्टरनोड", mnSub: "XLN नेटवर्क के मास्टरनोड की लाइव सूची", total: "कुल", enabled: "सक्रिय", mnReward: "इनाम",
   mnRewardSub: "हर ब्लॉक का हिस्सा एक मास्टरनोड को", mnList: "मास्टरनोड सूची", filterMn: "पते, कोलैटरल या स्थिति से फ़िल्टर करें",

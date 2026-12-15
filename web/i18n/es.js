@@ -28,7 +28,7 @@ export default {
   totalOut: "Total de salidas", fee: "Comisión", flow: "Entradas y salidas",
   address: "Dirección", balance: "Saldo", richRank: "en la rich list", masternodeN: "{n} masternode(s)", received: "Recibido", sent: "Enviado",
   mnRewards: "Recompensas de masternode", stakeRewards: "Recompensas de stake", rewardsCount: "{n} recompensas", last: "última en el bloque",
-  collateral: "Colateral", network: "Red", activeTime: "Tiempo activo", lastPaid: "Último pago", history: "Historial", change: "Variación",
+  collateral: "Colateral", network: "Red", activeTime: "Tiempo activo", lastPaid: "Último pago", nextPay: "Próximo pago (est.)", nextPaySoon: "en cualquier momento", nextPayNote: "El próximo pago es una estimación: último pago + intervalo medio de este masternode en las últimas 24 h. La red elige el masternode que cobra en cada bloque, así que la hora real varía.", history: "Historial", change: "Variación",
   legacyForm: "Forma antigua (antes del bloque 1.280.000)", addrNoTx: "Dirección válida, todavía sin transacciones.", addrInvalid: "Dirección inválida.",
   masternodes: "Masternodes", mnSub: "Lista en vivo de los masternodes de la red XLN", total: "Total", enabled: "Activos", mnReward: "Recompensa",
   mnRewardSub: "de cada bloque va a un masternode", mnList: "Lista de masternodes", filterMn: "Filtrar por dirección, colateral o estado",

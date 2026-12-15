@@ -28,7 +28,7 @@ export default {
   totalOut: "Celkový výstup", fee: "Poplatek", flow: "Vstupy a výstupy",
   address: "Adresa", balance: "Zůstatek", richRank: "v žebříčku nejbohatších", masternodeN: "{n} masternode(ů)", received: "Přijato", sent: "Odesláno",
   mnRewards: "Odměny masternodu", stakeRewards: "Odměny za stake", rewardsCount: "{n} odměn", last: "poslední v bloku",
-  collateral: "Kolaterál", network: "Síť", activeTime: "Doba aktivity", lastPaid: "Naposledy vyplaceno", history: "Historie", change: "Vrácené mince",
+  collateral: "Kolaterál", network: "Síť", activeTime: "Doba aktivity", lastPaid: "Naposledy vyplaceno", nextPay: "Další výplata (odhad)", nextPaySoon: "každou chvíli", nextPayNote: "Další výplata je odhad: poslední výplata + průměrný interval tohoto masternodu za posledních 24 h. Síť v každém bloku vybírá, který masternode dostane výplatu, takže skutečný čas se liší.", history: "Historie", change: "Vrácené mince",
   legacyForm: "Stará forma (před blokem 1 280 000)", addrNoTx: "Platná adresa, zatím bez transakcí.", addrInvalid: "Neplatná adresa.",
   masternodes: "Masternody", mnSub: "Živý seznam masternodů sítě XLN", total: "Celkem", enabled: "Aktivní", mnReward: "Odměna",
   mnRewardSub: "z každého bloku jde masternodu", mnList: "Seznam masternodů", filterMn: "Filtrovat podle adresy, kolaterálu nebo stavu",

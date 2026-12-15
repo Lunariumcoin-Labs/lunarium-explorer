@@ -28,7 +28,7 @@ export default {
   totalOut: "Toplam çıktı", fee: "Ücret", flow: "Girdiler ve çıktılar",
   address: "Adres", balance: "Bakiye", richRank: "zenginler listesinde", masternodeN: "{n} masternode", received: "Alınan", sent: "Gönderilen",
   mnRewards: "Masternode ödülleri", stakeRewards: "Stake ödülleri", rewardsCount: "{n} ödül", last: "son ödül bloğu",
-  collateral: "Teminat", network: "Ağ", activeTime: "Aktif süre", lastPaid: "Son ödeme", history: "Geçmiş", change: "Para üstü",
+  collateral: "Teminat", network: "Ağ", activeTime: "Aktif süre", lastPaid: "Son ödeme", nextPay: "Sonraki ödeme (tahmini)", nextPaySoon: "her an", nextPayNote: "Sonraki ödeme bir tahmindir: son ödeme + bu masternode'un son 24 saatteki ortalama aralığı. Her blokta ödenecek masternode'u ağ seçer, bu yüzden gerçek zaman değişir.", history: "Geçmiş", change: "Para üstü",
   legacyForm: "Eski biçim (1.280.000 numaralı bloktan önce)", addrNoTx: "Geçerli adres, henüz işlem yok.", addrInvalid: "Geçersiz adres.",
   masternodes: "Masternode'lar", mnSub: "XLN ağındaki masternode'ların canlı listesi", total: "Toplam", enabled: "Etkin", mnReward: "Ödül",
   mnRewardSub: "her bloğun ödülü bir masternode'a gider", mnList: "Masternode listesi", filterMn: "Adres, teminat veya duruma göre filtrele",

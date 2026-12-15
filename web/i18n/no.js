@@ -28,7 +28,7 @@ export default {
   totalOut: "Total utdata", fee: "Gebyr", flow: "Inndata og utdata",
   address: "Adresse", balance: "Saldo", richRank: "på rikeste liste", masternodeN: "{n} masternode(r)", received: "Mottatt", sent: "Sendt",
   mnRewards: "Masternode-belønninger", stakeRewards: "Stake-belønninger", rewardsCount: "{n} belønninger", last: "sist i blokk",
-  collateral: "Sikkerhet", network: "Nettverk", activeTime: "Aktiv tid", lastPaid: "Sist betalt", history: "Historikk", change: "Vekslepenger",
+  collateral: "Sikkerhet", network: "Nettverk", activeTime: "Aktiv tid", lastPaid: "Sist betalt", nextPay: "Neste betaling (est.)", nextPaySoon: "når som helst", nextPayNote: "Neste betaling er et anslag: siste betaling + denne masternodens gjennomsnittlige intervall de siste 24 t. Nettverket velger hvilken masternode som betales i hver blokk, så det faktiske tidspunktet varierer.", history: "Historikk", change: "Vekslepenger",
   legacyForm: "Gammel form (før blokk 1 280 000)", addrNoTx: "Gyldig adresse, ingen transaksjoner ennå.", addrInvalid: "Ugyldig adresse.",
   masternodes: "Masternoder", mnSub: "Live-liste over masternodene i XLN-nettverket", total: "Totalt", enabled: "Aktive", mnReward: "Belønning",
   mnRewardSub: "av hver blokk går til en masternode", mnList: "Liste over masternoder", filterMn: "Filtrer etter adresse, sikkerhet eller status",

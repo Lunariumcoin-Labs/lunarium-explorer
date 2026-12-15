@@ -28,7 +28,7 @@ export default {
   totalOut: "Σύνολο εξόδων", fee: "Τέλος", flow: "Είσοδοι και έξοδοι",
   address: "Διεύθυνση", balance: "Υπόλοιπο", richRank: "στη λίστα των πλουσιότερων", masternodeN: "{n} masternode", received: "Ελήφθησαν", sent: "Στάλθηκαν",
   mnRewards: "Ανταμοιβές masternode", stakeRewards: "Ανταμοιβές stake", rewardsCount: "{n} ανταμοιβές", last: "τελευταία στο μπλοκ",
-  collateral: "Εγγύηση", network: "Δίκτυο", activeTime: "Χρόνος λειτουργίας", lastPaid: "Τελευταία πληρωμή", history: "Ιστορικό", change: "Ρέστα",
+  collateral: "Εγγύηση", network: "Δίκτυο", activeTime: "Χρόνος λειτουργίας", lastPaid: "Τελευταία πληρωμή", nextPay: "Επόμενη πληρωμή (εκτ.)", nextPaySoon: "από στιγμή σε στιγμή", nextPayNote: "Η επόμενη πληρωμή είναι εκτίμηση: τελευταία πληρωμή + μέσο διάστημα αυτού του masternode τις τελευταίες 24 ώρες. Το δίκτυο επιλέγει ποιο masternode πληρώνεται σε κάθε μπλοκ, οπότε η πραγματική ώρα διαφέρει.", history: "Ιστορικό", change: "Ρέστα",
   legacyForm: "Παλιά μορφή (πριν από το μπλοκ 1.280.000)", addrNoTx: "Έγκυρη διεύθυνση, χωρίς συναλλαγές ακόμα.", addrInvalid: "Μη έγκυρη διεύθυνση.",
   masternodes: "Masternodes", mnSub: "Ζωντανή λίστα των masternodes του δικτύου XLN", total: "Σύνολο", enabled: "Ενεργά", mnReward: "Ανταμοιβή",
   mnRewardSub: "κάθε μπλοκ πηγαίνει σε ένα masternode", mnList: "Λίστα masternodes", filterMn: "Φιλτράρισμα κατά διεύθυνση, εγγύηση ή κατάσταση",

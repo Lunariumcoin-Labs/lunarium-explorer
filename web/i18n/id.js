@@ -28,7 +28,7 @@ export default {
   totalOut: "Total output", fee: "Biaya", flow: "Input dan output",
   address: "Alamat", balance: "Saldo", richRank: "di daftar terkaya", masternodeN: "{n} masternode", received: "Diterima", sent: "Dikirim",
   mnRewards: "Hadiah masternode", stakeRewards: "Hadiah stake", rewardsCount: "{n} hadiah", last: "terakhir di blok",
-  collateral: "Jaminan", network: "Jaringan", activeTime: "Waktu aktif", lastPaid: "Terakhir dibayar", history: "Riwayat", change: "Kembalian",
+  collateral: "Jaminan", network: "Jaringan", activeTime: "Waktu aktif", lastPaid: "Terakhir dibayar", nextPay: "Pembayaran berikut (perk.)", nextPaySoon: "kapan saja", nextPayNote: "Pembayaran berikutnya adalah perkiraan: pembayaran terakhir + interval rata-rata masternode ini dalam 24 jam terakhir. Jaringan memilih masternode yang dibayar di setiap blok, jadi waktu sebenarnya bervariasi.", history: "Riwayat", change: "Kembalian",
   legacyForm: "Bentuk lama (sebelum blok 1.280.000)", addrNoTx: "Alamat valid, belum ada transaksi.", addrInvalid: "Alamat tidak valid.",
   masternodes: "Masternode", mnSub: "Daftar langsung masternode jaringan XLN", total: "Total", enabled: "Aktif", mnReward: "Hadiah",
   mnRewardSub: "dari setiap blok diberikan ke masternode", mnList: "Daftar masternode", filterMn: "Saring berdasarkan alamat, jaminan, atau status",

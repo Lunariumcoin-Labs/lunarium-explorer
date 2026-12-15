@@ -28,7 +28,7 @@ export default {
   totalOut: "Totale output", fee: "Kosten", flow: "Inputs en outputs",
   address: "Adres", balance: "Saldo", richRank: "op de rijkenlijst", masternodeN: "{n} masternode(s)", received: "Ontvangen", sent: "Verzonden",
   mnRewards: "Masternodebeloningen", stakeRewards: "Stakebeloningen", rewardsCount: "{n} beloningen", last: "laatste in blok",
-  collateral: "Onderpand", network: "Netwerk", activeTime: "Actieve tijd", lastPaid: "Laatst betaald", history: "Geschiedenis", change: "Wisselgeld",
+  collateral: "Onderpand", network: "Netwerk", activeTime: "Actieve tijd", lastPaid: "Laatst betaald", nextPay: "Volgende betaling (schatting)", nextPaySoon: "elk moment", nextPayNote: "De volgende betaling is een schatting: laatste betaling + gemiddelde interval van deze masternode in de afgelopen 24 uur. Het netwerk kiest per blok welke masternode wordt betaald, dus het echte tijdstip varieert.", history: "Geschiedenis", change: "Wisselgeld",
   legacyForm: "Oude vorm (vóór blok 1.280.000)", addrNoTx: "Geldig adres, nog geen transacties.", addrInvalid: "Ongeldig adres.",
   masternodes: "Masternodes", mnSub: "Live lijst van de masternodes van het XLN-netwerk", total: "Totaal", enabled: "Actief", mnReward: "Beloning",
   mnRewardSub: "van elk blok gaat naar een masternode", mnList: "Lijst van masternodes", filterMn: "Filter op adres, onderpand of status",

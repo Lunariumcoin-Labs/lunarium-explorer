@@ -28,7 +28,7 @@ export default {
   totalOut: "Gesamtausgabe", fee: "Gebühr", flow: "Eingänge und Ausgänge",
   address: "Adresse", balance: "Guthaben", richRank: "in der Reichenliste", masternodeN: "{n} Masternode(s)", received: "Empfangen", sent: "Gesendet",
   mnRewards: "Masternode-Belohnungen", stakeRewards: "Stake-Belohnungen", rewardsCount: "{n} Belohnungen", last: "zuletzt in Block",
-  collateral: "Sicherheit", network: "Netzwerk", activeTime: "Aktive Zeit", lastPaid: "Zuletzt bezahlt", history: "Verlauf", change: "Wechselgeld",
+  collateral: "Sicherheit", network: "Netzwerk", activeTime: "Aktive Zeit", lastPaid: "Zuletzt bezahlt", nextPay: "Nächste Zahlung (gesch.)", nextPaySoon: "jeden Moment", nextPayNote: "Die nächste Zahlung ist eine Schätzung: letzte Zahlung + durchschnittlicher Abstand dieses Masternodes in den letzten 24 h. Das Netzwerk wählt in jedem Block den bezahlten Masternode, daher schwankt die tatsächliche Zeit.", history: "Verlauf", change: "Wechselgeld",
   legacyForm: "Alte Form (vor Block 1.280.000)", addrNoTx: "Gültige Adresse, noch keine Transaktionen.", addrInvalid: "Ungültige Adresse.",
   masternodes: "Masternodes", mnSub: "Live-Liste der Masternodes des XLN-Netzwerks", total: "Gesamt", enabled: "Aktiviert", mnReward: "Belohnung",
   mnRewardSub: "jedes Blocks geht an einen Masternode", mnList: "Masternode-Liste", filterMn: "Nach Adresse, Sicherheit oder Status filtern",

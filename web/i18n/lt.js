@@ -28,7 +28,7 @@ export default {
   totalOut: "Iš viso išvesčių", fee: "Mokestis", flow: "Įvestys ir išvestys",
   address: "Adresas", balance: "Likutis", richRank: "turtingiausiųjų sąraše", masternodeN: "{n} masternod.", received: "Gauta", sent: "Išsiųsta",
   mnRewards: "Masternodų atlygiai", stakeRewards: "Stake atlygiai", rewardsCount: "{n} atlyg.", last: "paskutinis bloke",
-  collateral: "Užstatas", network: "Tinklas", activeTime: "Veikimo laikas", lastPaid: "Paskutinis mokėjimas", history: "Istorija", change: "Grąža",
+  collateral: "Užstatas", network: "Tinklas", activeTime: "Veikimo laikas", lastPaid: "Paskutinis mokėjimas", nextPay: "Kitas mokėjimas (sp.)", nextPaySoon: "bet kuriuo metu", nextPayNote: "Kitas mokėjimas yra spėjimas: paskutinis mokėjimas + vidutinis šio masternode intervalas per paskutines 24 val. Tinklas kiekviename bloke pats renkasi, kuriam masternode mokėti, todėl tikrasis laikas skiriasi.", history: "Istorija", change: "Grąža",
   legacyForm: "Sena forma (iki bloko 1 280 000)", addrNoTx: "Galiojantis adresas, operacijų dar nėra.", addrInvalid: "Neteisingas adresas.",
   masternodes: "Masternodai", mnSub: "Tiesioginis XLN tinklo masternodų sąrašas", total: "Iš viso", enabled: "Įjungti", mnReward: "Atlygis",
   mnRewardSub: "iš kiekvieno bloko atitenka masternodui", mnList: "Masternodų sąrašas", filterMn: "Filtruoti pagal adresą, užstatą arba būseną",

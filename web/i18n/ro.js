@@ -28,7 +28,7 @@ export default {
   totalOut: "Total ieșiri", fee: "Comision", flow: "Intrări și ieșiri",
   address: "Adresă", balance: "Sold", richRank: "în clasamentul celor bogați", masternodeN: "{n} masternod(uri)", received: "Primit", sent: "Trimis",
   mnRewards: "Recompense de masternod", stakeRewards: "Recompense de stake", rewardsCount: "{n} recompense", last: "ultima în blocul",
-  collateral: "Garanție", network: "Rețea", activeTime: "Timp activ", lastPaid: "Ultima plată", history: "Istoric", change: "Rest",
+  collateral: "Garanție", network: "Rețea", activeTime: "Timp activ", lastPaid: "Ultima plată", nextPay: "Următoarea plată (est.)", nextPaySoon: "în orice moment", nextPayNote: "Următoarea plată este o estimare: ultima plată + intervalul mediu al acestui masternode în ultimele 24 h. Rețeaua alege masternode-ul plătit în fiecare bloc, așa că ora reală variază.", history: "Istoric", change: "Rest",
   legacyForm: "Formă veche (înainte de blocul 1.280.000)", addrNoTx: "Adresă validă, încă fără tranzacții.", addrInvalid: "Adresă invalidă.",
   masternodes: "Masternoduri", mnSub: "Lista în direct a masternodurilor rețelei XLN", total: "Total", enabled: "Active", mnReward: "Recompensă",
   mnRewardSub: "din fiecare bloc merge la un masternod", mnList: "Lista masternodurilor", filterMn: "Filtrează după adresă, garanție sau stare",

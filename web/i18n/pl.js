@@ -28,7 +28,7 @@ export default {
   totalOut: "Suma wyjść", fee: "Opłata", flow: "Wejścia i wyjścia",
   address: "Adres", balance: "Saldo", richRank: "na liście najbogatszych", masternodeN: "{n} masternode(ów)", received: "Otrzymano", sent: "Wysłano",
   mnRewards: "Nagrody masternode", stakeRewards: "Nagrody za stake", rewardsCount: "{n} nagród", last: "ostatnia w bloku",
-  collateral: "Zabezpieczenie", network: "Sieć", activeTime: "Czas aktywności", lastPaid: "Ostatnia wypłata", history: "Historia", change: "Reszta",
+  collateral: "Zabezpieczenie", network: "Sieć", activeTime: "Czas aktywności", lastPaid: "Ostatnia wypłata", nextPay: "Następna wypłata (szac.)", nextPaySoon: "lada chwila", nextPayNote: "Następna wypłata to szacunek: ostatnia wypłata + średni odstęp tego masternode'a z ostatnich 24 h. Sieć sama wybiera masternode do wypłaty w każdym bloku, więc rzeczywisty czas się różni.", history: "Historia", change: "Reszta",
   legacyForm: "Stara forma (przed blokiem 1 280 000)", addrNoTx: "Prawidłowy adres, jeszcze bez transakcji.", addrInvalid: "Nieprawidłowy adres.",
   masternodes: "Masternody", mnSub: "Lista masternodów sieci XLN na żywo", total: "Łącznie", enabled: "Aktywne", mnReward: "Nagroda",
   mnRewardSub: "z każdego bloku trafia do masternode", mnList: "Lista masternodów", filterMn: "Filtruj po adresie, zabezpieczeniu lub statusie",

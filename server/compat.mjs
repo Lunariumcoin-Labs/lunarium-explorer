@@ -137,10 +137,10 @@ export function createCompat({ db, rpc, live, api, aliases }) {
   }
 
   function mnList() {
-    return live.state.masternodes.map((m) => ({
+    return live.state.masternodes.map((m) => { const paid = api.mnPaid(m); return {
       rank: 0, network: m.network, txhash: m.txhash, outidx: m.outidx, status: m.status, addr: canonicalAddress(m.addr), version: m.version,
-      lastseen: m.lastseen, activetime: m.activetime, lastpaid: m.lastpaid, claim_name: aliases?.nameOf(canonicalAddress(m.addr))?.name || "", ip_address: "", last_paid_block: 0,
-    }));
+      lastseen: m.lastseen, activetime: m.activetime, lastpaid: paid.lastpaid, claim_name: aliases?.nameOf(canonicalAddress(m.addr))?.name || "", ip_address: "", last_paid_block: paid.height || 0,
+    }; });
   }
 
   function mnCount() {

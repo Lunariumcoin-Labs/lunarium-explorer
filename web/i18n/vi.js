@@ -28,7 +28,7 @@ export default {
   totalOut: "Tổng đầu ra", fee: "Phí", flow: "Đầu vào và đầu ra",
   address: "Địa chỉ", balance: "Số dư", richRank: "trong danh sách giàu nhất", masternodeN: "{n} masternode", received: "Đã nhận", sent: "Đã gửi",
   mnRewards: "Phần thưởng masternode", stakeRewards: "Phần thưởng stake", rewardsCount: "{n} phần thưởng", last: "gần nhất ở khối",
-  collateral: "Tài sản thế chấp", network: "Mạng lưới", activeTime: "Thời gian hoạt động", lastPaid: "Lần trả gần nhất", history: "Lịch sử", change: "Tiền thối",
+  collateral: "Tài sản thế chấp", network: "Mạng lưới", activeTime: "Thời gian hoạt động", lastPaid: "Lần trả gần nhất", nextPay: "Lần trả tiếp (ước tính)", nextPaySoon: "bất cứ lúc nào", nextPayNote: "Lần trả tiếp theo là ước tính: lần trả gần nhất + khoảng cách trung bình của masternode này trong 24 giờ qua. Mạng tự chọn masternode được trả ở mỗi khối nên thời gian thực tế sẽ khác.", history: "Lịch sử", change: "Tiền thối",
   legacyForm: "Dạng cũ (trước khối 1.280.000)", addrNoTx: "Địa chỉ hợp lệ, chưa có giao dịch.", addrInvalid: "Địa chỉ không hợp lệ.",
   masternodes: "Masternode", mnSub: "Danh sách trực tiếp các masternode của mạng XLN", total: "Tổng", enabled: "Đang bật", mnReward: "Phần thưởng",
   mnRewardSub: "của mỗi khối thuộc về một masternode", mnList: "Danh sách masternode", filterMn: "Lọc theo địa chỉ, tài sản thế chấp hoặc trạng thái",

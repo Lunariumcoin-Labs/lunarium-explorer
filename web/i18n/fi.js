@@ -28,7 +28,7 @@ export default {
   totalOut: "Ulostulot yhteensä", fee: "Maksu", flow: "Syötteet ja ulostulot",
   address: "Osoite", balance: "Saldo", richRank: "rikkaimpien listalla", masternodeN: "{n} masternodea", received: "Vastaanotettu", sent: "Lähetetty",
   mnRewards: "Masternode-palkkiot", stakeRewards: "Stake-palkkiot", rewardsCount: "{n} palkkiota", last: "viimeisin lohkossa",
-  collateral: "Vakuus", network: "Verkko", activeTime: "Aktiivinen aika", lastPaid: "Viimeksi maksettu", history: "Historia", change: "Vaihtoraha",
+  collateral: "Vakuus", network: "Verkko", activeTime: "Aktiivinen aika", lastPaid: "Viimeksi maksettu", nextPay: "Seuraava maksu (arvio)", nextPaySoon: "minä hetkenä tahansa", nextPayNote: "Seuraava maksu on arvio: viimeisin maksu + tämän masternoden keskimääräinen väli viimeisen 24 tunnin ajalta. Verkko valitsee maksettavan masternoden jokaisessa lohkossa, joten todellinen aika vaihtelee.", history: "Historia", change: "Vaihtoraha",
   legacyForm: "Vanha muoto (ennen lohkoa 1 280 000)", addrNoTx: "Kelvollinen osoite, ei vielä tapahtumia.", addrInvalid: "Virheellinen osoite.",
   masternodes: "Masternodet", mnSub: "XLN-verkon masternodejen reaaliaikainen luettelo", total: "Yhteensä", enabled: "Käytössä", mnReward: "Palkkio",
   mnRewardSub: "jokaisesta lohkosta menee masternodelle", mnList: "Masternodeluettelo", filterMn: "Suodata osoitteen, vakuuden tai tilan mukaan",

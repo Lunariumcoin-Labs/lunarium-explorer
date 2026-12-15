@@ -28,7 +28,7 @@ export default {
   totalOut: "出力合計", fee: "手数料", flow: "入力と出力",
   address: "アドレス", balance: "残高", richRank: "保有者ランキング", masternodeN: "マスターノード {n} 台", received: "受取", sent: "送金",
   mnRewards: "マスターノード報酬", stakeRewards: "ステーク報酬", rewardsCount: "{n} 回", last: "最後はブロック",
-  collateral: "担保", network: "ネットワーク", activeTime: "稼働時間", lastPaid: "最終支払い", history: "履歴", change: "増減",
+  collateral: "担保", network: "ネットワーク", activeTime: "稼働時間", lastPaid: "最終支払い", nextPay: "次回支払い（予測）", nextPaySoon: "まもなく", nextPayNote: "次回支払いは予測です：最終支払い＋このマスターノードの直近24時間の平均間隔。各ブロックで支払うマスターノードはネットワークが選ぶため、実際の時刻は前後します。", history: "履歴", change: "増減",
   legacyForm: "旧形式（ブロック 1,280,000 以前）", addrNoTx: "有効なアドレスですが、まだ取引はありません。", addrInvalid: "無効なアドレスです。",
   masternodes: "マスターノード", mnSub: "XLN ネットワークのマスターノード一覧（ライブ）", total: "合計", enabled: "稼働中", mnReward: "報酬",
   mnRewardSub: "各ブロックの報酬はマスターノードへ", mnList: "マスターノード一覧", filterMn: "アドレス・担保・状態で絞り込み",
