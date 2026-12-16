@@ -11,7 +11,7 @@ export default {
   sHeight: "Höjd", lastBlock: "Senaste block", sSupply: "Utbud", sAudited: "Summerat utdata för utdata och granskat", sPrice: "Pris",
   mcap: "Börsvärde", noPrice: "Pris saknas", sMasternodes: "Masternoder", sDifficulty: "Svårighet", sHashrate: "Hashrate",
   sBlockTime: "Blocktid", sTarget: "Snitt för de senaste 100 · mål 60 s", sTx24h: "Transaktioner 24 h", volume: "Volym", sAddresses: "Adresser med saldo",
-  sConnections: "Anslutningar", mempool: "Mempool",
+  sConnections: "Anslutningar", netConnSub: "{v} listade nedan · {h} Lunarium-servrar", mempool: "Mempool",
   auditOkTitle: "Utgivning 100 % inom kodens regel", auditBadTitle: "{n} block över utgivningsregeln",
   auditOkText: "Varje block upp till #{h} har kontrollerats mot kärnans GetBlockValue.", seeAudit: "Visa granskning",
   latestBlocks: "Senaste blocken", latestTxs: "Senaste transaktionerna", seeAll: "Visa alla", bigMoves: "Stora rörelser",

@@ -11,7 +11,7 @@ export default {
   sHeight: "ความสูง", lastBlock: "บล็อกล่าสุด", sSupply: "อุปทาน", sAudited: "รวมทีละเอาต์พุตและผ่านการตรวจสอบ", sPrice: "ราคา",
   mcap: "มูลค่าตลาด", noPrice: "ไม่มีข้อมูลราคา", sMasternodes: "มาสเตอร์โหนด", sDifficulty: "ความยาก", sHashrate: "แฮชเรต",
   sBlockTime: "เวลาบล็อก", sTarget: "ค่าเฉลี่ย 100 บล็อกล่าสุด · เป้าหมาย 60 วินาที", sTx24h: "ธุรกรรม 24 ชม.", volume: "ปริมาณ", sAddresses: "ที่อยู่ที่มียอดคงเหลือ",
-  sConnections: "การเชื่อมต่อ", mempool: "เมมพูล",
+  sConnections: "การเชื่อมต่อ", netConnSub: "{v} แสดงด้านล่าง · {h} เซิร์ฟเวอร์ Lunarium", mempool: "เมมพูล",
   auditOkTitle: "การออกเหรียญอยู่ในกฎของโค้ด 100%", auditBadTitle: "{n} บล็อกเกินกฎการออกเหรียญ",
   auditOkText: "ทุกบล็อกจนถึง #{h} ได้รับการตรวจเทียบกับ GetBlockValue ของคอร์แล้ว", seeAudit: "ดูการตรวจสอบ",
   latestBlocks: "บล็อกล่าสุด", latestTxs: "ธุรกรรมล่าสุด", seeAll: "ดูทั้งหมด", bigMoves: "การโอนรายใหญ่",

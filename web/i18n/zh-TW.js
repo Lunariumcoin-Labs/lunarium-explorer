@@ -11,7 +11,7 @@ export default {
   sHeight: "高度", lastBlock: "最新區塊", sSupply: "供應量", sAudited: "逐一輸出加總並經審計", sPrice: "價格",
   mcap: "市值", noPrice: "無價格資料", sMasternodes: "主節點", sDifficulty: "難度", sHashrate: "算力",
   sBlockTime: "出塊時間", sTarget: "最近 100 個平均 · 目標 60 秒", sTx24h: "24 小時交易", volume: "交易量", sAddresses: "有餘額的地址",
-  sConnections: "連線", mempool: "記憶池",
+  sConnections: "連線", netConnSub: "下方列出 {v} 個 · {h} 個 Lunarium 伺服器", mempool: "記憶池",
   auditOkTitle: "發行量 100% 符合程式碼規則", auditBadTitle: "{n} 個區塊超出發行規則",
   auditOkText: "直到 #{h} 的每個區塊都已與核心的 GetBlockValue 比對。", seeAudit: "查看審計",
   latestBlocks: "最新區塊", latestTxs: "最新交易", seeAll: "查看全部", bigMoves: "大額轉移",

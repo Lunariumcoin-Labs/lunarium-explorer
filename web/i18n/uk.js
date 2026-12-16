@@ -11,7 +11,7 @@ export default {
   sHeight: "Висота", lastBlock: "Останній блок", sSupply: "Пропозиція", sAudited: "Підсумовано вихід за виходом і перевірено", sPrice: "Ціна",
   mcap: "Капіт.", noPrice: "Ціна недоступна", sMasternodes: "Мастерноди", sDifficulty: "Складність", sHashrate: "Хешрейт",
   sBlockTime: "Час блоку", sTarget: "Середнє за останні 100 · ціль 60 с", sTx24h: "Транзакції за 24 год", volume: "Обсяг", sAddresses: "Адреси з балансом",
-  sConnections: "З'єднання", mempool: "Мемпул",
+  sConnections: "З'єднання", netConnSub: "{v} у списку нижче · {h} серверів Lunarium", mempool: "Мемпул",
   auditOkTitle: "Емісія на 100% у межах правила коду", auditBadTitle: "{n} блок(ів) понад правило емісії",
   auditOkText: "Кожен блок до #{h} звірено з GetBlockValue ядра.", seeAudit: "Переглянути аудит",
   latestBlocks: "Останні блоки", latestTxs: "Останні транзакції", seeAll: "Дивитися все", bigMoves: "Великі переміщення",

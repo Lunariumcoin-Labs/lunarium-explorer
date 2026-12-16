@@ -11,7 +11,7 @@ export default {
   sHeight: "Ύψος", lastBlock: "Τελευταίο μπλοκ", sSupply: "Προσφορά", sAudited: "Αθροισμένη έξοδο προς έξοδο και ελεγμένη", sPrice: "Τιμή",
   mcap: "Κεφαλ.", noPrice: "Μη διαθέσιμη τιμή", sMasternodes: "Masternodes", sDifficulty: "Δυσκολία", sHashrate: "Hashrate",
   sBlockTime: "Χρόνος μπλοκ", sTarget: "Μέσος όρος των τελευταίων 100 · στόχος 60 δ", sTx24h: "Συναλλαγές 24 ωρών", volume: "Όγκος", sAddresses: "Διευθύνσεις με υπόλοιπο",
-  sConnections: "Συνδέσεις", mempool: "Mempool",
+  sConnections: "Συνδέσεις", netConnSub: "{v} στη λίστα παρακάτω · {h} διακομιστές Lunarium", mempool: "Mempool",
   auditOkTitle: "Έκδοση 100% εντός του κανόνα του κώδικα", auditBadTitle: "{n} μπλοκ πάνω από τον κανόνα έκδοσης",
   auditOkText: "Κάθε μπλοκ έως το #{h} ελέγχθηκε με το GetBlockValue του πυρήνα.", seeAudit: "Δείτε τον έλεγχο",
   latestBlocks: "Τελευταία μπλοκ", latestTxs: "Τελευταίες συναλλαγές", seeAll: "Όλα", bigMoves: "Μεγάλες κινήσεις",

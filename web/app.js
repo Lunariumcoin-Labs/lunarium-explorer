@@ -623,7 +623,7 @@ async function pageNetwork() {
   app.innerHTML = `<div class="page-enter">
     ${title(icons.globe, t("network"), t("networkSub"))}
     <div class="stats">
-      <div class="stat"><div class="label">${icons.link}${t("sConnections")}</div><div class="value">${nf(p.list.length, 0)}</div></div>
+      <div class="stat"><div class="label">${icons.link}${t("sConnections")}</div><div class="value">${nf(Math.max(s.connections ?? 0, p.list.length), 0)}</div>${(s.connections ?? 0) > p.list.length ? `<div class="sub">${t("netConnSub", { v: nf(p.list.length, 0), h: nf(s.connections - p.list.length, 0) })}</div>` : ""}</div>
       <div class="stat"><div class="label">${icons.gauge}${t("sDifficulty")}</div><div class="value">${nf(s.difficulty, 2)}</div></div>
       <div class="stat"><div class="label">${icons.bolt}${t("sHashrate")}</div><div class="value">${s.hashrate ? compact(s.hashrate) + "H/s" : "—"}</div></div>
       <div class="stat"><div class="label">${icons.cube}${t("sHeight")}</div><div class="value">${nf(s.height, 0)}</div></div>

@@ -11,7 +11,7 @@ export default {
   sHeight: "Výška", lastBlock: "Poslední blok", sSupply: "Zásoba", sAudited: "Sečteno výstup po výstupu a ověřeno", sPrice: "Cena",
   mcap: "Kap.", noPrice: "Cena není k dispozici", sMasternodes: "Masternody", sDifficulty: "Obtížnost", sHashrate: "Hashrate",
   sBlockTime: "Čas bloku", sTarget: "Průměr posledních 100 · cíl 60 s", sTx24h: "Transakce za 24 h", volume: "Objem", sAddresses: "Adresy se zůstatkem",
-  sConnections: "Připojení", mempool: "Mempool",
+  sConnections: "Připojení", netConnSub: "{v} v seznamu níže · {h} servery Lunarium", mempool: "Mempool",
   auditOkTitle: "Emise ze 100 % v rámci pravidla kódu", auditBadTitle: "{n} blok(ů) nad pravidlem emise",
   auditOkText: "Každý blok až do #{h} byl ověřen proti GetBlockValue jádra.", seeAudit: "Zobrazit audit",
   latestBlocks: "Nejnovější bloky", latestTxs: "Nejnovější transakce", seeAll: "Zobrazit vše", bigMoves: "Velké pohyby",

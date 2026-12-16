@@ -11,7 +11,7 @@ export default {
   sHeight: "Højde", lastBlock: "Seneste blok", sSupply: "Udbud", sAudited: "Summeret output for output og revideret", sPrice: "Pris",
   mcap: "Markedsværdi", noPrice: "Pris ikke tilgængelig", sMasternodes: "Masternoder", sDifficulty: "Sværhedsgrad", sHashrate: "Hashrate",
   sBlockTime: "Bloktid", sTarget: "Gennemsnit af de seneste 100 · mål 60 s", sTx24h: "Transaktioner 24 t", volume: "Volumen", sAddresses: "Adresser med saldo",
-  sConnections: "Forbindelser", mempool: "Mempool",
+  sConnections: "Forbindelser", netConnSub: "{v} vist nedenfor · {h} Lunarium-servere", mempool: "Mempool",
   auditOkTitle: "Udstedelse 100 % inden for kodens regel", auditBadTitle: "{n} blok(ke) over udstedelsesreglen",
   auditOkText: "Hver blok op til #{h} er kontrolleret mod kernens GetBlockValue.", seeAudit: "Se revision",
   latestBlocks: "Seneste blokke", latestTxs: "Seneste transaktioner", seeAll: "Se alle", bigMoves: "Store bevægelser",

@@ -11,7 +11,7 @@ export default {
   sHeight: "Yükseklik", lastBlock: "Son blok", sSupply: "Arz", sAudited: "Çıktı çıktı toplanıp denetlendi", sPrice: "Fiyat",
   mcap: "Piyasa değ.", noPrice: "Fiyat yok", sMasternodes: "Masternode'lar", sDifficulty: "Zorluk", sHashrate: "Hashrate",
   sBlockTime: "Blok süresi", sTarget: "Son 100 bloğun ortalaması · hedef 60 sn", sTx24h: "24 saatlik işlemler", volume: "Hacim", sAddresses: "Bakiyeli adresler",
-  sConnections: "Bağlantılar", mempool: "Mempool",
+  sConnections: "Bağlantılar", netConnSub: "{v} aşağıda listelendi · {h} Lunarium sunucusu", mempool: "Mempool",
   auditOkTitle: "İhraç %100 kod kuralı içinde", auditBadTitle: "İhraç kuralını aşan {n} blok",
   auditOkText: "#{h} numaralı bloğa kadar her blok, çekirdeğin GetBlockValue değeriyle karşılaştırıldı.", seeAudit: "Denetimi gör",
   latestBlocks: "Son bloklar", latestTxs: "Son işlemler", seeAll: "Tümünü gör", bigMoves: "Büyük hareketler",

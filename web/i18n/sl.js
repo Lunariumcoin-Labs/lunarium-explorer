@@ -11,7 +11,7 @@ export default {
   sHeight: "Višina", lastBlock: "Zadnji blok", sSupply: "Ponudba", sAudited: "Seštevek izhod za izhodom in revidirano", sPrice: "Cena",
   mcap: "Kap.", noPrice: "Cena ni na voljo", sMasternodes: "Masternodi", sDifficulty: "Težavnost", sHashrate: "Hashrate",
   sBlockTime: "Čas bloka", sTarget: "Povprečje zadnjih 100 · cilj 60 s", sTx24h: "Transakcije 24 h", volume: "Obseg", sAddresses: "Naslovi s stanjem",
-  sConnections: "Povezave", mempool: "Mempool",
+  sConnections: "Povezave", netConnSub: "{v} na seznamu spodaj · {h} strežniki Lunarium", mempool: "Mempool",
   auditOkTitle: "Izdajanje 100 % v okviru pravila kode", auditBadTitle: "{n} blok(ov) nad pravilom izdajanja",
   auditOkText: "Vsak blok do #{h} je bil preverjen glede na GetBlockValue jedra.", seeAudit: "Oglejte si revizijo",
   latestBlocks: "Najnovejši bloki", latestTxs: "Najnovejše transakcije", seeAll: "Prikaži vse", bigMoves: "Veliki premiki",

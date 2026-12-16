@@ -11,7 +11,7 @@ export default {
   sHeight: "גובה", lastBlock: "בלוק אחרון", sSupply: "היצע", sAudited: "סכום כל הפלטים, מבוקר", sPrice: "מחיר",
   mcap: "שווי שוק", noPrice: "המחיר אינו זמין", sMasternodes: "מאסטרנודים", sDifficulty: "קושי", sHashrate: "קצב האש",
   sBlockTime: "זמן בלוק", sTarget: "ממוצע 100 האחרונים · יעד 60 שנ׳", sTx24h: "עסקאות ב-24 שעות", volume: "נפח", sAddresses: "כתובות עם יתרה",
-  sConnections: "חיבורים", mempool: "ממפול",
+  sConnections: "חיבורים", netConnSub: "{v} ברשימה למטה · {h} שרתי Lunarium", mempool: "ממפול",
   auditOkTitle: "ההנפקה תואמת 100% את כלל הקוד", auditBadTitle: "{n} בלוקים מעל כלל ההנפקה",
   auditOkText: "כל הבלוקים עד #{h} נבדקו מול GetBlockValue של הליבה.", seeAudit: "צפייה בביקורת",
   latestBlocks: "בלוקים אחרונים", latestTxs: "עסקאות אחרונות", seeAll: "הצג הכל", bigMoves: "העברות גדולות",

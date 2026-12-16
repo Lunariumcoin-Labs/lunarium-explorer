@@ -11,7 +11,7 @@ export default {
   sHeight: "Înălțime", lastBlock: "Ultimul bloc", sSupply: "Ofertă", sAudited: "Însumată ieșire cu ieșire și auditată", sPrice: "Preț",
   mcap: "Cap.", noPrice: "Preț indisponibil", sMasternodes: "Masternoduri", sDifficulty: "Dificultate", sHashrate: "Hashrate",
   sBlockTime: "Timp de bloc", sTarget: "Media ultimelor 100 · țintă 60 s", sTx24h: "Tranzacții 24 h", volume: "Volum", sAddresses: "Adrese cu sold",
-  sConnections: "Conexiuni", mempool: "Mempool",
+  sConnections: "Conexiuni", netConnSub: "{v} listate mai jos · {h} servere Lunarium", mempool: "Mempool",
   auditOkTitle: "Emisiune 100% în limita regulii din cod", auditBadTitle: "{n} bloc(uri) peste regula de emisiune",
   auditOkText: "Fiecare bloc până la #{h} a fost verificat cu GetBlockValue din core.", seeAudit: "Vezi auditul",
   latestBlocks: "Ultimele blocuri", latestTxs: "Ultimele tranzacții", seeAll: "Vezi tot", bigMoves: "Mișcări mari",

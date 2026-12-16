@@ -11,7 +11,7 @@ export default {
   sHeight: "ブロック高", lastBlock: "最新ブロック", sSupply: "供給量", sAudited: "全出力を合計し監査済み", sPrice: "価格",
   mcap: "時価総額", noPrice: "価格を取得できません", sMasternodes: "マスターノード", sDifficulty: "難易度", sHashrate: "ハッシュレート",
   sBlockTime: "ブロック時間", sTarget: "直近 100 ブロックの平均 · 目標 60 秒", sTx24h: "24 時間の取引", volume: "出来高", sAddresses: "残高のあるアドレス",
-  sConnections: "接続数", mempool: "メモリプール",
+  sConnections: "接続数", netConnSub: "下に{v}件 · Lunariumサーバー{h}台", mempool: "メモリプール",
   auditOkTitle: "発行はコードのルールに 100% 適合", auditBadTitle: "発行ルールを超えたブロック: {n}",
   auditOkText: "#{h} までの全ブロックをコアの GetBlockValue と照合しました。", seeAudit: "監査を見る",
   latestBlocks: "最新ブロック", latestTxs: "最新の取引", seeAll: "すべて表示", bigMoves: "大口送金",
