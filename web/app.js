@@ -512,8 +512,17 @@ async function pageStakers() {
 // PoS difficulty (/api/v1/stake). Re-reads the estimate with every new block (difficulty moves every block).
 const STAKE_AMOUNTS = [100, 1000, 10000, 100000, 1000000];
 async function pageStake() {
-  let d = await api("stake");
+  let [d, stats] = await Promise.all([api("stake"), api("stats").catch(() => null)]);
   document.title = `${t("stkcTitle")} — LunariumCoin Explorer`;
+  // earnings simulator (asked by the team): amount locked -> stake earnings per day/week/month/year, in XLN and
+  // US$ at the live price; and the reverse, the amount needed to earn a monthly target
+  const perDayXln = (amt) => (d.perXlnDay && d.rewardPerStake != null && amt > 0 ? d.perXlnDay * amt * d.rewardPerStake : null);
+  const price = () => stats?.price?.usd || null;
+  const num = (v) => Number(String(v).replace(/[^0-9]/g, "")) || 0;
+  const xlnUsd = (x) => (x == null ? "—" : `${nf(x, x < 10 ? 4 : 2)} <span class="unit">XLN</span>${price() ? ` <span class="soft">≈ ${usd(x * price())}</span>` : ""}`);
+  const PERIODS = [["stkcDay", 1], ["stkcWeek", 7], ["stkcMonthL", 30.44], ["stkcYear", 365]];
+  const simRows = (amt) => { const pd = perDayXln(amt); return PERIODS.map(([k, days]) => `<tr><td>${t(k)}</td><td class="num">${xlnUsd(pd == null ? null : pd * days)}</td></tr>`).join(""); };
+  const need = (perMonth) => { const one = perDayXln(1); return one && perMonth > 0 ? perMonth / (one * 30.44) : null; };
   const every = (amt) => (d.perXlnDay && amt > 0 ? dur(86400 / (d.perXlnDay * amt)) : "—");
   const month = (amt) => (d.perXlnDay && d.rewardPerStake != null && amt > 0 ? nf(d.perXlnDay * amt * 30.44 * d.rewardPerStake, 2) : "—");
   const hours = Math.round((d.stakeMinDepth || 600) / 60);
@@ -523,25 +532,45 @@ async function pageStake() {
       <div class="stat"><div class="label">${icons.pulse}${t("stkcApr")}</div><div class="value up">${d.aprPercent != null ? nf(d.aprPercent, 2) + "%" : "—"}</div><div class="sub">${t("stkcEst")}</div></div>
       <div class="stat"><div class="label">${icons.bolt}${t("stkcReward")}</div><div class="value">${d.rewardPerStake != null ? nf(d.rewardPerStake, 2) : "—"} <span class="unit">XLN</span></div></div>`;
   const rows = () => STAKE_AMOUNTS.map((a) => `<tr><td>${nf(a, 0)} XLN</td><td class="num">${every(a)}</td><td class="num muted">${month(a)} XLN</td></tr>`).join("");
-  const calc = (v) => { const a = Number(String(v).replace(/[^0-9.]/g, "")); return a > 0 ? `<b>${every(a)}</b> · ${month(a)} XLN / ${t("stkcMonth").replace(/\s*\(≈\)/, "")}` : "—"; };
   app.innerHTML = `<div class="page-enter">
     ${title(icons.bolt, t("stkcTitle"), t("stkcSub"))}
     <div class="stats" id="stkcTiles">${tiles()}</div>
-    <section class="card"><div class="card-head"><h2>${icons.coins}${t("stkcYours")}</h2></div>
-      <div style="padding:0 18px 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap">
-        <input class="field" id="stkcInput" inputmode="decimal" value="10000" style="max-width:220px" aria-label="${esc(t("stkcYours"))}"/> <span class="unit">XLN</span>
-        <div id="stkcOut" style="font-size:15px">${t("stkcEvery")}: ${calc(10000)}</div>
-      </div></section>
+    <section class="card"><div class="card-head"><h2>${icons.coins}${t("stkcSim")}</h2></div>
+      <div style="padding:0 18px 6px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <label for="stkcInput" style="min-width:210px">${t("stkcLocked")}</label>
+        <input class="field" id="stkcInput" inputmode="numeric" value="10000" style="max-width:200px"/> <span class="unit">XLN</span>
+        <span class="soft" id="stkcVal"></span>
+      </div>
+      <div style="padding:0 18px 10px" id="stkcOut"></div>
+      <div class="table-wrap"><table><thead><tr><th>${t("stkcPeriod")}</th><th class="num">XLN${price() ? " · US$" : ""}</th></tr></thead><tbody id="stkcSim"></tbody></table></div>
+      <div style="padding:14px 18px 6px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--line, rgba(255,255,255,.08))">
+        <label for="stkcWant" style="min-width:210px">${t("stkcWant")}</label>
+        <input class="field" id="stkcWant" inputmode="numeric" value="100" style="max-width:200px"/> <span class="unit">XLN</span>
+      </div>
+      <div style="padding:0 18px 16px" id="stkcNeedOut"></div>
+      <p class="soft" style="font-size:12px;padding:0 18px 14px;margin:0" id="stkcPriceNote"></p>
+    </section>
     <section class="card" style="margin-top:18px"><div class="card-head"><h2>${icons.clock || icons.pulse}${t("stkcTable")}</h2></div>
       <div class="table-wrap"><table><thead><tr><th>${t("stkcAmount")}</th><th class="num">${t("stkcEvery")}</th><th class="num">${t("stkcMonth")}</th></tr></thead><tbody id="stkcRows">${rows()}</tbody></table></div></section>
     <section class="card" style="margin-top:18px"><p style="padding:16px 18px;margin:0">${t("stkcRules", { n: nf(d.stakeMinDepth || 600, 0), h: nf(hours, 0) })}</p></section>
     <p class="soft" style="font-size:12.5px;margin-top:10px">${t("stkcNote")} · <a href="/stakers" data-link>${t("stakers")}</a></p>
   </div>`;
   const input = $("#stkcInput");
-  const show = () => { const o = $("#stkcOut"); if (o) o.innerHTML = `${t("stkcEvery")}: ${calc(input.value)}`; };
+  const want = $("#stkcWant");
+  const show = () => {
+    const a = num(input.value);
+    const v = $("#stkcVal"); if (v) v.innerHTML = a && price() ? `≈ ${usd(a * price())}` : "";
+    const o = $("#stkcOut"); if (o) o.innerHTML = a ? `${t("stkcEvery")}: <b>${every(a)}</b>` : "—";
+    const sm = $("#stkcSim"); if (sm) sm.innerHTML = simRows(a);
+    const w = num(want.value); const n = need(w);
+    const no = $("#stkcNeedOut"); if (no) no.innerHTML = n ? `${t("stkcNeed")}: <b>${nf(Math.ceil(n), 0)} XLN</b>${price() ? ` <span class="soft">≈ ${usd(Math.ceil(n) * price())}</span>` : ""}` : "—";
+    const pn = $("#stkcPriceNote"); if (pn) pn.innerHTML = price() ? esc(t("stkcPrice", { p: usd(price(), 7), s: stats.price.source || "" })) : "";
+  };
   input.addEventListener("input", show);
+  want.addEventListener("input", show);
+  show();
   liveHandler = async () => {
-    try { d = await api("stake"); } catch { return; }
+    try { [d, stats] = await Promise.all([api("stake"), api("stats").catch(() => stats)]); } catch { return; }
     const tl = $("#stkcTiles"); if (tl) tl.innerHTML = tiles();
     const rw = $("#stkcRows"); if (rw) rw.innerHTML = rows();
     show();
