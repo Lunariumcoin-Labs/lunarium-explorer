@@ -867,6 +867,7 @@ async function doSearch(q) {
 
 function chrome() {
   $("#mainnav").innerHTML = NAV.map(([href, key]) => `<a href="${href}" data-link data-key="${key}">${t("nav_" + key)}</a>`).join("");
+  requestAnimationFrame(() => fitNav());
   $("#topSearch input").placeholder = t("searchShort");
   const curLang = LANGS.find((l) => l.code === lang()) || LANGS[0];
   $("#lang").innerHTML = `<button type="button" class="lang-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="${esc(t("language"))}">${flagOf(curLang.code)}<span>${esc(curLang.label)}</span><svg class="chev" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
@@ -920,6 +921,16 @@ document.addEventListener("keydown", (e) => {
   else if (e.key === "ArrowUp") { e.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); }
   else if ((e.key === "Enter" || e.key === " ") && i >= 0) { e.preventDefault(); pickLang(items[i].dataset.lang); }
 });
+// The header menu folds into the menu button when its links do not all fit (Everton, 2026-12-16: "API" was
+// hidden behind the search box on a PC). Measured, so it holds for every language and for new items.
+function fitNav() {
+  const nav = $("#mainnav");
+  if (!nav || matchMedia("(max-width: 1360px)").matches) { document.body.classList.remove("nav-fold"); return; }
+  document.body.classList.remove("nav-fold");
+  if (nav.scrollWidth > nav.clientWidth + 1) document.body.classList.add("nav-fold");
+}
+window.addEventListener("resize", () => requestAnimationFrame(fitNav));
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitNav);
 $("#menuBtn").addEventListener("click", () => {
   const nav = $("#mainnav");
   nav.classList.toggle("open");

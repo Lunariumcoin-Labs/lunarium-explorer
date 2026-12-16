@@ -442,6 +442,12 @@ td img.flag { margin-inline-end: 6px; }
   .top-actions { margin-inline-start: auto; }
   .search.mini input { width: 240px; }
 }
+/* folds into the menu button whenever the links do not fit (longer languages, new items) */
+body.nav-fold .menu-btn { display: flex; }
+body.nav-fold .mainnav { position: fixed; inset: 61px 0 auto 0; flex-direction: column; background: rgba(5, 9, 18, .97); border-bottom: 1px solid var(--line); padding: 10px 16px 16px; display: none; max-height: calc(100vh - 61px); overflow-y: auto; }
+body.nav-fold .mainnav.open { display: flex; }
+body.nav-fold .mainnav a { padding: 12px 14px; font-size: 15px; }
+body.nav-fold .top-actions { margin-inline-start: auto; }
 @media (max-width: 1040px) {
   .hero-art { min-height: 0; height: auto; margin-bottom: 0; order: -1; }
   .hero-video { max-width: 560px; }
