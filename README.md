@@ -19,6 +19,12 @@ The official LunariumCoin (XLN) block explorer, live at [explorerxln.com](https:
 - **Website** (`web/`): no framework and no build step; 34 languages (the same as GaláxiaLunarium), with hreflang alternates for search engines, original vector artwork (astronaut, planets, canvas galaxy), live updates over SSE.
 - **Visitor counter**: no cookies and no stored IP addresses; only the country is derived from the IP.
 
+## Masternodes and staking
+
+- **Masternodes** (`/masternodes`, `/api/v1/masternodes`): the node's list sometimes reports `lastpaid = 0` (it only knows payments it saw since it started), so the last payment is also read from the chain index (`blocks.mn_payee`) when an address holds one masternode. The page shows it as date and time, plus a **next payment estimate** (last payment + the masternode's average interval over the last 24 h; the network picks the payee each block, so it is only an estimate). `/ext/getmasternodelist` also fills `last_paid_block`.
+- **Stake calculator** (`/stake`, `/api/v1/stake`): measured on the chain over the last 24 h — staking coins are the balances of the addresses that produced a PoS block, so one XLN earns `posBlocks24h / stakingCoins` stakes a day. Shows the PoS difficulty, the coins staking, the yearly yield, an earnings simulator (amount locked → earnings per day, week, month and year in XLN and US$, and the amount needed for a monthly target), a stake × masternode comparison for the 1,000,000 XLN collateral (real 24 h masternode payments) and a table from 100 to 1,000,000 XLN. It refreshes with every new block. There is no minimum stake amount; coins need 600 confirmations before each stake.
+- **Rich list STAKE badge** (`/richlist`, fields `staking` / `lastStake`): set automatically when an address produced a PoS block within 3 times the average time its balance takes to stake (between 48 h and 30 days); it goes away by itself when the address stops staking and comes back with its next stake. `MN` marks masternode collaterals the same way.
+
 ## Server layout
 
 | Item | Location |

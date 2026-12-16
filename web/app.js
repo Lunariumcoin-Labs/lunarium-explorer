@@ -728,7 +728,7 @@ function pageApi() {
       ${row("/api/v1/stats", t("apiStats"))}${row("/api/v1/supply", t("apiSupply"))}${row("/api/v1/blocks?limit=20&before=:id", t("apiBlocks"))}
       ${row("/api/v1/block/:id", t("apiBlock"))}${row("/api/v1/tx/:txid", t("apiTx"))}${row("/api/v1/address/:address", t("apiAddress"))}
       ${row("/api/v1/address/:address/txs?offset=0&limit=25", t("apiAddressTxs"))}${row("/api/v1/address/:address/utxos", t("apiUtxos"))}
-      ${row("/api/v1/richlist", t("apiRich"))}${row("/api/v1/masternodes", t("apiMn"))}${row("/api/v1/peers", t("apiPeers"))}
+      ${row("/api/v1/richlist", t("apiRich"))}${row("/api/v1/masternodes", t("apiMn"))}${row("/api/v1/stakers", t("stakers"))}${row("/api/v1/stake", t("stkcTitle"))}${row("/api/v1/peers", t("apiPeers"))}
       ${row("/api/v1/movement?min=1000", t("apiMovement"))}${row("/api/v1/charts?days=30", t("apiCharts"))}${row("/api/v1/search?q=:id", t("apiSearch"))}
       ${row("/api/v1/mempool", t("apiMempool"))}${row("/api/v1/stream", t("apiStream"))}
       <div class="card-pad"><div class="code">curl ${esc(base)}/api/v1/stats</div><p class="soft" style="font-size:13px">${t("apiAmounts")}</p></div></section>
