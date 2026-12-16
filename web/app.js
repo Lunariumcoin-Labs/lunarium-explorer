@@ -550,6 +550,9 @@ async function pageStake() {
       <div style="padding:0 18px 16px" id="stkcNeedOut"></div>
       <p class="soft" style="font-size:12px;padding:0 18px 14px;margin:0" id="stkcPriceNote"></p>
     </section>
+    <section class="card" style="margin-top:18px"><div class="card-head"><h2>${icons.server}${t("stkcCmp")}</h2></div>
+      <div class="table-wrap"><table><thead><tr><th></th><th class="num">${t("stkcDay")}</th><th class="num">${t("stkcMonthL")}</th><th class="num">${t("stkcApr")}</th></tr></thead><tbody id="stkcCmp"></tbody></table></div>
+      <p class="soft" style="font-size:12px;padding:10px 18px 14px;margin:0" id="stkcCmpNote"></p></section>
     <section class="card" style="margin-top:18px"><div class="card-head"><h2>${icons.clock || icons.pulse}${t("stkcTable")}</h2></div>
       <div class="table-wrap"><table><thead><tr><th>${t("stkcAmount")}</th><th class="num">${t("stkcEvery")}</th><th class="num">${t("stkcMonth")}</th></tr></thead><tbody id="stkcRows">${rows()}</tbody></table></div></section>
     <section class="card" style="margin-top:18px"><p style="padding:16px 18px;margin:0">${t("stkcRules", { n: nf(d.stakeMinDepth || 600, 0), h: nf(hours, 0) })}</p></section>
@@ -566,14 +569,24 @@ async function pageStake() {
     const no = $("#stkcNeedOut"); if (no) no.innerHTML = n ? `${t("stkcNeed")}: <b>${nf(Math.ceil(n), 0)} XLN</b>${price() ? ` <span class="soft">≈ ${usd(Math.ceil(n) * price())}</span>` : ""}` : "—";
     const pn = $("#stkcPriceNote"); if (pn) pn.innerHTML = price() ? esc(t("stkcPrice", { p: usd(price(), 7), s: stats.price.source || "" })) : "";
   };
+  // stake vs masternode for the same 1,000,000 XLN, both from the last 24 h on the chain
+  const cmp = () => {
+    const m = d.masternode || {};
+    const stakeDay = perDayXln(m.collateral || 1000000);
+    const row = (label, perDay, apr) => `<tr><td><b>${label}</b></td><td class="num">${perDay == null ? "—" : nf(perDay, 1) + " XLN"}</td><td class="num">${perDay == null ? "—" : nf(perDay * 30.44, 0) + " XLN"}</td><td class="num up">${apr == null ? "—" : nf(apr, 2) + "%"}</td></tr>`;
+    const tb = $("#stkcCmp"); if (tb) tb.innerHTML = row(t("stkcCmpMn"), m.perDay, m.aprPercent) + row(t("stkcCmpStake"), stakeDay, d.aprPercent);
+    const nt = $("#stkcCmpNote"); if (nt) nt.textContent = t("stkcCmpNote", { m: nf(m.paid24h || 0, 0) });
+  };
   input.addEventListener("input", show);
   want.addEventListener("input", show);
   show();
+  cmp();
   liveHandler = async () => {
     try { [d, stats] = await Promise.all([api("stake"), api("stats").catch(() => stats)]); } catch { return; }
     const tl = $("#stkcTiles"); if (tl) tl.innerHTML = tiles();
     const rw = $("#stkcRows"); if (rw) rw.innerHTML = rows();
     show();
+    cmp();
   };
 }
 

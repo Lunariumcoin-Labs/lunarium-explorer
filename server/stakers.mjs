@@ -67,31 +67,34 @@ export function createStakers({ db, file, minDepth = 600, log = console.log }) {
     posSince: q("SELECT COUNT(*) AS n FROM blocks WHERE height > ? AND kind = 'pos'"),
     // stake estimate: recent and 24 h PoS difficulty, and the stake part of the last PoS block (sats)
     diffRecent: q("SELECT AVG(difficulty) AS d FROM (SELECT difficulty FROM blocks WHERE kind = 'pos' ORDER BY height DESC LIMIT 120)"),
-    diffSince: q("SELECT AVG(difficulty) AS d FROM blocks WHERE height > ? AND kind = 'pos'"),
+    stakingCoins: q("SELECT COALESCE(SUM(ad.balance), 0) AS w FROM (SELECT DISTINCT staker FROM blocks WHERE height > ? AND kind = 'pos') s JOIN addresses ad ON ad.address = s.staker"),
+    mnSince: q("SELECT COUNT(DISTINCT mn_payee) AS n, COALESCE(SUM(mn_amount), 0) AS s FROM blocks WHERE height > ? AND mn_payee IS NOT NULL"),
     lastPos: q("SELECT minted, mn_amount FROM blocks WHERE kind = 'pos' ORDER BY height DESC LIMIT 1"),
   };
 
-  // How long a stake takes, from the consensus rule (src/kernel.cpp): a coin wins a 15-second time slot
-  // when hash < target(nBits) * (value in satoshis / 100). With difficulty D (target = 0xFFFF * 2^208 / D),
-  // one XLN wins a slot with p = 0xFFFF * 1e8 / (100 * D * 2^48); a day has 5760 slots.
-  // "every" for an amount A is then 1 / (A * p * 5760) days. The network's staking weight is the 24 h PoS
-  // blocks divided by the same rate at the 24 h average difficulty. Recomputed with every snapshot.
-  const SLOTS_PER_DAY = 86400 / 15;
-  const perXlnDay = (d) => (d > 0 ? (0xffff * 1e8) / (100 * d * 2 ** 48) * SLOTS_PER_DAY : null);
+  // Stake estimate from what really happened on the chain in the last 24 hours (owner, 2026-12-16: the
+  // first version used only the kernel formula, which assumes every coin is always trying and gave about
+  // 30% more than stakers really get: after each stake the coins rest 600 blocks). Staking coins = the
+  // balances of the addresses that produced a PoS block in the last 24 h; one XLN then earns
+  // posBlocks24h / stakingCoins stakes a day. The masternode side is the real 24 h payment per masternode,
+  // for the 1,000,000 XLN collateral (masternode.cpp). Recomputed every 30 s at most.
+  const MN_COLLATERAL = 1000000;
   function stakeEstimate(posBlocks24h, since) {
     const dNow = Number(st.diffRecent.get()?.d) || null;
-    const dDay = Number(st.diffSince.get(since)?.d) || dNow;
-    const rate = perXlnDay(dNow);
-    const rateDay = perXlnDay(dDay);
+    const weight = Number(st.stakingCoins.get(since)?.w || 0) / 1e8;
     const last = st.lastPos.get();
     const reward = last ? (Number(last.minted) - Number(last.mn_amount || 0)) / 1e8 : null;
-    const weight = rateDay && posBlocks24h ? posBlocks24h / rateDay : null;
+    const rate = weight > 0 && posBlocks24h ? posBlocks24h / weight : null; // stakes per XLN per day
+    const mn = st.mnSince.get(since);
+    const mnCount = Number(mn?.n) || 0;
+    const mnPerDay = mnCount ? Number(mn.s) / 1e8 / mnCount : null;
     return {
       difficulty: dNow,
       perXlnDay: rate,
       networkWeight: weight ? Math.round(weight) : null,
       rewardPerStake: reward,
-      aprPercent: weight && reward ? Math.round(((reward * posBlocks24h * 365) / weight) * 10000) / 100 : null,
+      aprPercent: rate && reward ? Math.round(rate * reward * 365 * 10000) / 100 : null,
+      masternode: { collateral: MN_COLLATERAL, paid24h: mnCount, perDay: mnPerDay, aprPercent: mnPerDay ? Math.round(((mnPerDay * 365) / MN_COLLATERAL) * 10000) / 100 : null },
     };
   }
 
