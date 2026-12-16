@@ -930,13 +930,21 @@ document.addEventListener("keydown", (e) => {
   else if (e.key === "ArrowUp") { e.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); }
   else if ((e.key === "Enter" || e.key === " ") && i >= 0) { e.preventDefault(); pickLang(items[i].dataset.lang); }
 });
-// The header menu folds into the menu button when its links do not all fit (Everton, 2026-12-16: "API" was
-// hidden behind the search box on a PC). Measured, so it holds for every language and for new items.
+// PC header: the links must all fit (Everton, 2026-12-16: on a 1366 px screen "API" was hidden, then the whole
+// menu folded). Measured, so it holds for every language: tighter menu first, menu button only as a last resort.
 function fitNav() {
-  const nav = $("#mainnav");
-  if (!nav || matchMedia("(max-width: 1360px)").matches) { document.body.classList.remove("nav-fold"); return; }
-  document.body.classList.remove("nav-fold");
-  if (nav.scrollWidth > nav.clientWidth + 1) document.body.classList.add("nav-fold");
+  const nav = $("#mainnav"), b = document.body;
+  if (!nav || nav.classList.contains("open")) return;
+  b.classList.remove("nav-tight", "nav-more");
+  nav.querySelectorAll("a.nav-hide").forEach((a) => a.classList.remove("nav-hide"));
+  if (matchMedia("(max-width: 1040px)").matches) return; // phones and tablets: menu button (CSS)
+  const over = () => nav.scrollWidth > nav.clientWidth + 1;
+  if (!over()) return;
+  b.classList.add("nav-tight");
+  if (!over()) return;
+  b.classList.add("nav-more");
+  const links = [...nav.querySelectorAll("a")];
+  for (let i = links.length - 1; i > 0 && over(); i--) links[i].classList.add("nav-hide");
 }
 window.addEventListener("resize", () => requestAnimationFrame(fitNav));
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitNav);

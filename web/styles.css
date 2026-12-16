@@ -434,20 +434,19 @@ td img.flag { margin-inline-end: 6px; }
 /* ---------- header: the menu fits without clipping ---------- */
 .topbar-inner { max-width: 1480px; }
 @media (max-width: 1500px) { .lang-btn span { display: none; } }
-@media (max-width: 1360px) {
-  .menu-btn { display: flex; }
-  .mainnav { position: fixed; inset: 61px 0 auto 0; flex-direction: column; background: rgba(5, 9, 18, .97); border-bottom: 1px solid var(--line); padding: 10px 16px 16px; display: none; max-height: calc(100vh - 61px); overflow-y: auto; }
-  .mainnav.open { display: flex; }
-  .mainnav a { padding: 12px 14px; font-size: 15px; }
+@media (max-width: 1040px) {
   .top-actions { margin-inline-start: auto; }
   .search.mini input { width: 240px; }
 }
-/* folds into the menu button whenever the links do not fit (longer languages, new items) */
-body.nav-fold .menu-btn { display: flex; }
-body.nav-fold .mainnav { position: fixed; inset: 61px 0 auto 0; flex-direction: column; background: rgba(5, 9, 18, .97); border-bottom: 1px solid var(--line); padding: 10px 16px 16px; display: none; max-height: calc(100vh - 61px); overflow-y: auto; }
-body.nav-fold .mainnav.open { display: flex; }
-body.nav-fold .mainnav a { padding: 12px 14px; font-size: 15px; }
-body.nav-fold .top-actions { margin-inline-start: auto; }
+/* PC header (fitNav in app.js): when the links do not fit, first a tighter menu and a shorter search box;
+   only if still too wide, the last links move to the menu button, which then lists them all */
+body.nav-tight .topbar-inner { gap: 12px; }
+body.nav-tight .mainnav a { padding: 8px 7px; font-size: 13px; }
+body.nav-tight .search.mini input { width: 170px; }
+.mainnav a.nav-hide { display: none; }
+body.nav-more .menu-btn { display: flex; }
+body.nav-more .mainnav.open { position: fixed; inset: 61px 0 auto 0; flex-direction: column; background: rgba(5, 9, 18, .97); border-bottom: 1px solid var(--line); padding: 10px 16px 16px; max-height: calc(100vh - 61px); overflow-y: auto; }
+body.nav-more .mainnav.open a { display: block; padding: 12px 14px; font-size: 15px; }
 @media (max-width: 1040px) {
   .hero-art { min-height: 0; height: auto; margin-bottom: 0; order: -1; }
   .hero-video { max-width: 560px; }
