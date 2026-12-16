@@ -519,7 +519,7 @@ async function pageStake() {
   const perDayXln = (amt) => (d.perXlnDay && d.rewardPerStake != null && amt > 0 ? d.perXlnDay * amt * d.rewardPerStake : null);
   const price = () => stats?.price?.usd || null;
   const num = (v) => Number(String(v).replace(/[^0-9]/g, "")) || 0;
-  const xlnUsd = (x) => (x == null ? "—" : `${nf(x, x < 10 ? 4 : 2)} <span class="unit">XLN</span>${price() ? ` <span class="soft">≈ ${usd(x * price())}</span>` : ""}`);
+  const xlnUsd = (x) => (x == null ? "—" : `<div style="white-space:nowrap">${nf(x, x < 10 ? 4 : 2)} <span class="unit">XLN</span></div>${price() ? `<div class="soft" style="font-size:12px;white-space:nowrap">≈ ${usd(x * price())}</div>` : ""}`);
   const PERIODS = [["stkcDay", 1], ["stkcWeek", 7], ["stkcMonthL", 30.44], ["stkcYear", 365]];
   const simRows = (amt) => { const pd = perDayXln(amt); return PERIODS.map(([k, days]) => `<tr><td>${t(k)}</td><td class="num">${xlnUsd(pd == null ? null : pd * days)}</td></tr>`).join(""); };
   const need = (perMonth) => { const one = perDayXln(1); return one && perMonth > 0 ? perMonth / (one * 30.44) : null; };
@@ -531,7 +531,8 @@ async function pageStake() {
       <div class="stat"><div class="label">${icons.pulse}${t("stkcApr")}</div><div class="value up">${d.aprPercent != null ? nf(d.aprPercent, 2) + "%" : "—"}</div><div class="sub">${t("stkcEst")}</div></div>
       <div class="stat"><div class="label">${icons.bolt}${t("stkcReward")}</div><div class="value">${d.rewardPerStake != null ? nf(d.rewardPerStake, 2) : "—"} <span class="unit">XLN</span></div></div>`;
   const rows = () => STAKE_AMOUNTS.map((a) => { const pd = perDayXln(a); return `<tr><td>${nf(a, 0)} XLN</td><td class="num">${every(a)}</td><td class="num">${xlnUsd(pd == null ? null : pd * 7)}</td><td class="num">${xlnUsd(pd == null ? null : pd * 30.44)}</td><td class="num">${xlnUsd(pd == null ? null : pd * 365)}</td></tr>`; }).join("");
-  app.innerHTML = `<div class="page-enter">
+  app.innerHTML = `<div class="page-enter stkc">
+    <style>.stkc table{table-layout:fixed;width:100%}.stkc td,.stkc th{font-variant-numeric:tabular-nums}.stkc td.num,.stkc th.num{text-align:right}.stkc td:first-child,.stkc th:first-child{width:22%}</style>
     ${title(icons.bolt, t("stkcTitle"), t("stkcSub"))}
     <div class="stats" id="stkcTiles">${tiles()}</div>
     <section class="card"><div class="card-head"><h2>${icons.coins}${t("stkcSim")}</h2></div>
