@@ -40,7 +40,7 @@ const MIME = {
   ".css": "text/css; charset=utf-8", ".png": "image/png", ".jpg": "image/jpeg", ".webp": "image/webp", ".svg": "image/svg+xml",
   ".ico": "image/x-icon", ".mp4": "video/mp4", ".json": "application/json; charset=utf-8", ".txt": "text/plain; charset=utf-8", ".woff2": "font/woff2",
 };
-const SPA_ROUTES = /^\/(|claim|blocks|block\/[^/]+|tx\/[^/]+|address\/[^/]+|masternodes|stakers|stake|richlist|network|movement|supply|charts|mempool|api-docs|info|search)\/?$/;
+const SPA_ROUTES = /^\/(|claim|blocks|block\/[^/]+|tx\/[^/]+|address\/[^/]+|masternodes|stakers|stake|pq|richlist|network|movement|supply|charts|mempool|api-docs|info|search)\/?$/;
 const indexHtmlPath = path.join(config.webDir, "index.html");
 
 const SECURITY_HEADERS = {
@@ -157,6 +157,7 @@ async function apiV1(req, res, parts, query) {
   const short = "public, max-age=5";
   switch (name) {
     case "stats": return sendJson(res, 200, api.stats(), short);
+    case "fork": return sendJson(res, 200, api.fork(), "public, max-age=30");
     case "supply": return sendJson(res, 200, api.supply(), "public, max-age=30");
     case "blocks": return sendJson(res, 200, api.blocks({ before: query.get("before"), limit: query.get("limit") }), short);
     case "block": return sendJson(res, 200, api.block(a), "public, max-age=10");

@@ -291,6 +291,7 @@ async function pageHome() {
       <div class="hero-art">${heroVideoHtml()}</div>
     </section>
     <div id="statsBox">${statTiles(s)}</div>
+    <div id="forkHome">${forkOn() ? forkCardHtml(false) : ""}</div>
     ${auditBanner(s)}
     <div class="grid-2">
       <section class="card"><div class="card-head"><h2>${icons.cube}${t("latestBlocks")}</h2><a class="more" href="/blocks" data-link>${t("seeAll")} ${icons.arrow}</a></div><div id="homeBlocks">${blocksTable(blocks, { compactCols: true })}</div></section>
@@ -811,8 +812,82 @@ async function pageClaim(_, query) {
 }
 
 // ---------------- roteador ----------------
+// ---------- post-quantum upgrade countdown (owner, 2026-12-16) ----------
+// Data from /api/v1/fork (heights from the v5.5 core, date estimated from the real block time).
+// Texts approved by the owner on 2026-12-16; shown to every visitor.
+const FORK_RELEASE = "https://github.com/Lunariumcoin-Labs/LunariumCoin/releases/tag/v5.5.0";
+let forkData = null;
+const forkOn = () => true;
+try { localStorage.removeItem("xlnForkPreview"); } catch {}
+const forkStage = () => forkData?.stages.find((x) => x.key === forkData.current) || null;
+const forkSecs = (st) => (st?.eta ? Math.max(0, st.eta - Math.floor(Date.now() / 1000)) : 0);
+const forkParts = (s) => [Math.floor(s / 86400), Math.floor((s % 86400) / 3600), Math.floor((s % 3600) / 60), s % 60];
+const forkShort = (s) => { const [d, h, m] = forkParts(s); return d ? `${d}d ${h}h ${String(m).padStart(2, "0")}min` : `${h}h ${String(m).padStart(2, "0")}min`; };
+const forkDay = (ts) => (ts ? new Date(ts * 1000).toLocaleDateString(intlTag(), { day: "2-digit", month: "long", year: "numeric" }) : "—");
+const forkName = (k) => t(k === "pq" ? "fkS1" : "fkS2");
+
+function forkBarHtml() {
+  const st = forkStage();
+  if (!st) return "";
+  return `<div class="fork-bar-in">${icons.shield}<span><b>${forkName(st.key)}</b> · ${t("fkInT", { t: `<b data-fork="short">${forkShort(forkSecs(st))}</b>` })} · ${t("fkBlock", { h: nf(st.height, 0) })} <span class="soft hide-sm">(≈ ${forkDay(st.eta)})</span></span>
+    <a href="/pq" data-link class="fork-more">${t("fkMore")} ${icons.arrow}</a><button type="button" class="fork-x" aria-label="×">×</button></div>`;
+}
+function forkCardHtml(full = false) {
+  const st = forkStage();
+  if (!forkData) return "";
+  const tiles = st ? forkParts(forkSecs(st)).map((v, i) => `<div class="fork-tile"><b data-fork="p${i}">${String(v).padStart(2, "0")}</b><span>${t(["fkDays", "fkHours", "fkMin", "fkSec"][i])}</span></div>`).join("") : "";
+  const rows = forkData.stages.map((x) => `<div class="fork-stage${x.key === forkData.current ? " now" : ""}${x.done ? " done" : ""}">
+      <div class="fork-stage-h"><b>${forkName(x.key)}</b><span class="pill">${t("fkBlock", { h: nf(x.height, 0) })}</span>${x.done ? `<span class="pill stake">${t("fkDone")}</span>` : `<span class="soft">${t("fkLeft", { n: nf(x.blocksLeft, 0) })} · ≈ ${forkDay(x.eta)}</span>`}</div>
+      <p>${t(x.key === "pq" ? "fkS1Do" : "fkS2Do")}</p></div>`).join("");
+  return `<section class="card fork-card" style="margin-top:18px"><div class="card-head"><h2>${icons.shield}${t("fkTitle")}</h2>${full ? "" : `<a class="more" href="/pq" data-link>${t("fkMore")} ${icons.arrow}</a>`}</div>
+    <div class="fork-body">
+      ${st ? `<div class="fork-count"><div class="fork-now">${forkName(st.key)} — ${t("fkBlock", { h: nf(st.height, 0) })}</div><div class="fork-tiles">${tiles}</div><div class="soft fork-eta">${t("fkEta", { d: forkDay(st.eta) })}</div></div>` : ""}
+      <div class="fork-stages">${rows}</div>
+    </div>
+    <p class="soft" style="font-size:12px;padding:0 18px 14px;margin:0">${t("fkNote", { s: nf(forkData.avgBlockTime, 1) })}</p></section>`;
+}
+function forkTick() {
+  const st = forkStage();
+  if (!st) return;
+  const s = forkSecs(st);
+  document.querySelectorAll('[data-fork="short"]').forEach((e) => (e.textContent = forkShort(s)));
+  forkParts(s).forEach((v, i) => document.querySelectorAll(`[data-fork="p${i}"]`).forEach((e) => (e.textContent = String(v).padStart(2, "0"))));
+}
+function forkMount() {
+  let bar = $("#forkBar");
+  const hiddenUntil = Number((() => { try { return localStorage.getItem("xlnForkBarHidden"); } catch { return 0; } })() || 0);
+  const show = forkOn() && forkStage() && Date.now() > hiddenUntil && location.pathname !== "/pq";
+  if (!show) { if (bar) bar.remove(); }
+  else {
+    if (!bar) { bar = document.createElement("div"); bar.id = "forkBar"; bar.className = "fork-bar"; app.parentNode.insertBefore(bar, app); }
+    bar.innerHTML = forkBarHtml();
+    bar.querySelector(".fork-x")?.addEventListener("click", () => { try { localStorage.setItem("xlnForkBarHidden", String(Date.now() + 86400000)); } catch {} bar.remove(); });
+  }
+  const box = $("#forkHome"); if (box) box.innerHTML = forkOn() ? forkCardHtml(false) : "";
+  const page = $("#forkPage"); if (page) page.innerHTML = forkCardHtml(true);
+}
+async function forkLoad() {
+  try { forkData = await api("fork"); } catch { return; }
+  forkMount();
+}
+setInterval(forkTick, 1000);
+setInterval(forkLoad, 60000);
+
+async function pagePq() {
+  if (!forkData) await forkLoad();
+  document.title = `${t("fkTitle")} — LunariumCoin Explorer`;
+  app.innerHTML = `<div class="page-enter">
+    ${title(icons.shield, t("fkTitle"), t("fkSub"))}
+    <div id="forkPage">${forkCardHtml(true)}</div>
+    <section class="card" style="margin-top:18px"><div class="card-head"><h2>${icons.check}${t("fkHow")}</h2></div>
+      <ol class="fork-steps">${["fkStep1", "fkStep2", "fkStep3", "fkStep4"].map((k) => `<li>${t(k, { a: nf(1630000, 0), b: nf(1716400, 0), c: nf(1000000, 0) })}</li>`).join("")}</ol>
+      <div style="padding:0 18px 18px"><a class="btn" href="${FORK_RELEASE}" target="_blank" rel="noopener">${icons.arrow} ${t("fkDownload")}</a></div></section>
+  </div>`;
+}
+
 const ROUTES = [
   [/^\/$/, pageHome, "home"],
+  [/^\/pq\/?$/, pagePq, "pq"],
   [/^\/blocks\/?$/, pageBlocks, "blocks"],
   [/^\/block\/([^/]+)\/?$/, (m, q) => pageBlock({ id: m[1] }, q), "blocks"],
   [/^\/tx\/([0-9a-fA-F]{64})\/?$/, (m, q) => pageTx({ id: m[1] }, q), ""],
@@ -863,6 +938,7 @@ async function render() {
   } catch (e) {
     app.innerHTML = errorView(e);
   }
+  if (forkData) forkMount();
 }
 
 function go(href, replace = false) {
@@ -979,3 +1055,4 @@ chrome();
 // aliases arrive before the first page (at most 1.5 s wait; without them the page opens anyway)
 Promise.race([namesReady, new Promise((r) => setTimeout(r, 1500))]).then(render);
 connectStream();
+forkLoad();

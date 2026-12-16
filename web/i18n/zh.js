@@ -11,7 +11,7 @@ export default {
   sHeight: "区块高度", lastBlock: "最新区块", sSupply: "供应量", sAudited: "逐个输出求和并审计", sPrice: "价格",
   mcap: "市值", noPrice: "暂无价格", sMasternodes: "主节点", sDifficulty: "难度", sHashrate: "算力",
   sBlockTime: "出块时间", sTarget: "最近 100 个区块平均 · 目标 60 秒", sTx24h: "24 小时交易", volume: "交易量", sAddresses: "有余额的地址",
-  sConnections: "连接数", kindTipPos: "权益证明：由质押产生的区块 — {s} XLN 给质押者", kindTipPow: "工作量证明：挖出的区块 — {s} XLN 给矿工", kindTipMn: "，{m} XLN 给主节点", netConnSub: "下方列出 {v} 个 · {h} 个 Lunarium 服务器", mempool: "内存池",
+  sConnections: "连接数", fkTitle: "XLN 抗量子升级", fkSub: "按区块高度倒计时;日期根据实际平均出块时间估算", fkS1: "抗量子激活", fkS2: "旧地址停用", fkInT: "还剩 {t}", fkBlock: "区块 {h}", fkMore: "了解更多", fkS1Do: "请在此区块之前将钱包或节点升级到 5.5 版本。从该区块起,网络使用抗量子地址(Lq…),旧版本将无法继续跟随网络。", fkS2Do: "请在此区块之前,把旧地址(L…)上的币转到 5.5 钱包中的新 Lq… 地址。此后,留在旧地址上的币将被永久冻结。主节点持有者:请同时转移抵押金。", fkLeft: "还剩 {n} 个区块", fkEta: "预计日期:{d}", fkDays: "天", fkHours: "小时", fkMin: "分", fkSec: "秒", fkDone: "已激活", fkNote: "日期为估算:剩余区块 × 最近一天的实际平均出块时间({s} 秒)。以区块高度为准。", fkHow: "如何准备", fkStep1: "现在:安装 5.5 钱包(Windows、Mac、Linux 或 Android),或将节点升级到 5.5。", fkStep2: "区块 {a} 之后:在 5.5 钱包中创建新的 Lq… 地址。", fkStep3: "在区块 {b} 之前,把旧地址(L…)上的币发送到你的 Lq… 地址——这是转给自己的交易。", fkStep4: "主节点:在区块 {b} 之前把 {c} XLN 抵押金转到 Lq… 地址,并重新激活主节点。", fkDownload: "下载 5.5 版本", kindTipPos: "权益证明：由质押产生的区块 — {s} XLN 给质押者", kindTipPow: "工作量证明：挖出的区块 — {s} XLN 给矿工", kindTipMn: "，{m} XLN 给主节点", netConnSub: "下方列出 {v} 个 · {h} 个 Lunarium 服务器", mempool: "内存池",
   auditOkTitle: "发行 100% 符合代码规则", auditBadTitle: "{n} 个区块超出发行规则",
   auditOkText: "截至 #{h} 的所有区块均已按核心代码的 GetBlockValue 核对。", seeAudit: "查看审计",
   latestBlocks: "最新区块", latestTxs: "最新交易", seeAll: "查看全部", bigMoves: "大额转账",

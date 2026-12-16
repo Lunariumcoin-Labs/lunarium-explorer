@@ -25,6 +25,11 @@ The official LunariumCoin (XLN) block explorer, live at [explorerxln.com](https:
 - **Stake calculator** (`/stake`, `/api/v1/stake`): measured on the chain over the last 24 h — staking coins are the balances of the addresses that produced a PoS block, so one XLN earns `posBlocks24h / stakingCoins` stakes a day. Shows the PoS difficulty, the coins staking, the yearly yield, an earnings simulator (amount locked → earnings per day, week, month and year in XLN and US$, and the amount needed for a monthly target), a stake × masternode comparison for the 1,000,000 XLN collateral (real 24 h masternode payments) and a table from 100 to 1,000,000 XLN. It refreshes with every new block. There is no minimum stake amount; coins need 600 confirmations before each stake.
 - **Rich list STAKE badge** (`/richlist`, fields `staking` / `lastStake`): set automatically when an address produced a PoS block within 3 times the average time its balance takes to stake (between 48 h and 30 days); it goes away by itself when the address stops staking and comes back with its next stake. `MN` marks masternode collaterals the same way.
 
+## Post-quantum upgrade countdown
+
+- `/api/v1/fork`: the two v5.5 heights from the core (`UPGRADE_V55_PQ` = 1,630,000 and `UPGRADE_V55_PQ_STRICT` = 1,716,400), the blocks left and an estimated date (blocks left × the average block time of the last 1,440 blocks). Open CORS, so other Lunarium sites can show the same countdown.
+- The site shows a bar under the header on every page, a countdown card on the home page and `/pq` with both stages and how to get ready (update to 5.5; move coins and masternode collateral from legacy `L…` to `Lq…` addresses before block 1,716,400, after which legacy coins are frozen). When the first stage passes, it switches to the second by itself. 34 languages.
+
 ## Server layout
 
 | Item | Location |

@@ -158,6 +158,24 @@ export function createApi({ db, rpc, live, aliases }) {
     statsCache = { at: now, hash: th, v: computeStats() };
     return statsCache.v;
   }
+  // Post-quantum upgrade countdown (owner, 2026-12-16). Heights are the consensus ones in the v5.5 core
+  // (chainparams.cpp: UPGRADE_V55_PQ = 1,630,000; UPGRADE_V55_PQ_STRICT = 1,630,000 + 86,400 = 1,716,400).
+  // The time left is the blocks left times the average block time of the last 1,440 blocks (about a day),
+  // so the estimated date follows the real network speed.
+  const FORK_STAGES = [{ key: "pq", height: 1630000 }, { key: "strict", height: 1716400 }];
+  function fork() {
+    const tip = tipInfo();
+    const w = st.blockStats.get(Math.max(0, tip.height - 1440));
+    const avg = w.n > 1 ? (w.t1 - w.t0) / (w.n - 1) : 60;
+    const now = Math.floor(Date.now() / 1000);
+    const stages = FORK_STAGES.map((x) => {
+      const left = Math.max(0, x.height - tip.height);
+      return { key: x.key, height: x.height, blocksLeft: left, done: tip.height >= x.height, eta: left ? Math.round((tip.time || now) + left * avg) : null };
+    });
+    const current = stages.find((x) => !x.done)?.key || null;
+    return { height: tip.height, tipTime: tip.time, avgBlockTime: Math.round(avg * 100) / 100, current, stages };
+  }
+
   function computeStats() {
     const tip = tipInfo();
     const recent = st.blockStats.get(Math.max(0, tip.height - 100));
@@ -446,5 +464,5 @@ export function createApi({ db, rpc, live, aliases }) {
     }));
   }
 
-  return { stats, supply, blocks, block, tx, address, addressTxs, addressUtxos, richlist, movement, recentTxs, charts, search, masternodes, mnPaid, peers, mempool, tipInfo, audit };
+  return { fork, stats, supply, blocks, block, tx, address, addressTxs, addressUtxos, richlist, movement, recentTxs, charts, search, masternodes, mnPaid, peers, mempool, tipInfo, audit };
 }
