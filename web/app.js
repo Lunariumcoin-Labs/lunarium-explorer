@@ -537,10 +537,10 @@ async function pageStake() {
       <div class="stat"><div class="label">${icons.gauge}${t("stkcDiff")}</div><div class="value">${d.difficulty ? nf(d.difficulty, 2) : "—"}</div><div class="sub">#${nf(d.height, 0)}</div></div>
       <div class="stat gold"><div class="label">${icons.coins}${t("stkcNet")}</div><div class="value">${d.networkWeight ? nf(d.networkWeight, 0) : "—"} <span class="unit">XLN</span></div><div class="sub">${t("stkcEst")}</div></div>
       <div class="stat"><div class="label">${icons.pulse}${t("stkcApr")}</div><div class="value up">${d.aprPercent != null ? nf(d.aprPercent, 2) + "%" : "—"}</div><div class="sub">${t("stkcEst")}</div></div>
-      <div class="stat"><div class="label">${icons.bolt}${t("stkcReward")}</div><div class="value">${d.rewardPerStake != null ? nf(d.rewardPerStake, 2) : "—"} <span class="unit">XLN</span></div></div>`;
+      <div class="stat"><div class="label">${icons.bolt}${t("stkcReward")}</div><div class="value">${d.rewardPerStake != null ? nf(d.rewardPerStake, 2) : "—"} <span class="unit">XLN</span></div><div class="sub" aria-hidden="true">&nbsp;</div></div>`;
   const rows = () => STAKE_AMOUNTS.map((a) => { const pd = perDayXln(a); return `<tr><td>${nf(a, 0)} XLN</td><td class="num">${every(a)}</td><td class="num">${xlnUsd(pd == null ? null : pd * 7)}</td><td class="num">${xlnUsd(pd == null ? null : pd * 30.44)}</td><td class="num">${xlnUsd(pd == null ? null : pd * 365)}</td></tr>`; }).join("");
   app.innerHTML = `<div class="page-enter stkc">
-    <style>.stkc table{table-layout:fixed;width:100%}.stkc td,.stkc th{font-variant-numeric:tabular-nums}.stkc td.num,.stkc th.num{text-align:right}.stkc td:first-child,.stkc th:first-child{width:22%}</style>
+    <style>.stkc table{table-layout:fixed;width:100%}.stkc td,.stkc th{font-variant-numeric:tabular-nums}.stkc td.num,.stkc th.num{text-align:right}.stkc td:first-child,.stkc th:first-child{width:22%}.stkc .stats .stat{display:flex;flex-direction:column;justify-content:center}.stkc .stats .stat .label{min-height:2.4em}</style>
     ${title(icons.bolt, t("stkcTitle"), t("stkcSub"))}
     <div class="stats" id="stkcTiles">${tiles()}</div>
     <section class="card"><div class="card-head"><h2>${icons.coins}${t("stkcSim")}</h2></div>
