@@ -545,7 +545,9 @@ async function pageStake() {
       <div class="table-wrap"><table><thead><tr><th>${t("stkcPeriod")}</th><th class="num">XLN${price() ? " · US$" : ""}</th></tr></thead><tbody id="stkcSim"></tbody></table></div>
       <div style="padding:14px 18px 6px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--line, rgba(255,255,255,.08))">
         <label for="stkcWant" style="min-width:210px">${t("stkcWant")}</label>
-        <input class="field" id="stkcWant" inputmode="numeric" value="100" style="max-width:200px"/> <span class="unit">XLN</span>
+        <input class="field" id="stkcWant" inputmode="decimal" value="100" style="max-width:200px"/>
+        <select class="field" id="stkcWantUnit" style="width:auto;padding-inline:10px"><option value="xln">XLN</option>${price() ? `<option value="usd">US$</option>` : ""}</select>
+        <span class="soft" id="stkcWantEq"></span>
       </div>
       <div style="padding:0 18px 16px" id="stkcNeedOut"></div>
       <p class="soft" style="font-size:12px;padding:0 18px 14px;margin:0" id="stkcPriceNote"></p>
@@ -560,12 +562,18 @@ async function pageStake() {
   </div>`;
   const input = $("#stkcInput");
   const want = $("#stkcWant");
+  const unit = $("#stkcWantUnit");
+  // "1.234,56", "1,234.56", "0,50" or "0.50": the last comma or dot followed by 1-2 digits is the decimal mark
+  const money = (v) => { const x = String(v).replace(/[^0-9.,]/g, ""); const m = x.match(/^(.*)[.,](\d{1,2})$/); return Number(m ? m[1].replace(/[.,]/g, "") + "." + m[2] : x.replace(/[.,]/g, "")) || 0; };
   const show = () => {
     const a = num(input.value);
     const v = $("#stkcVal"); if (v) v.innerHTML = a && price() ? `≈ ${usd(a * price())}` : "";
     const o = $("#stkcOut"); if (o) o.innerHTML = a ? `${t("stkcEvery")}: <b>${every(a)}</b>` : "—";
     const sm = $("#stkcSim"); if (sm) sm.innerHTML = simRows(a);
-    const w = num(want.value); const n = need(w);
+    // target per month in XLN or in US$ (owner, 2026-12-16): US$ is turned into XLN at the current price
+    const inUsd = unit.value === "usd" && price();
+    const w = inUsd ? money(want.value) / price() : num(want.value); const n = need(w);
+    const we = $("#stkcWantEq"); if (we) we.innerHTML = w > 0 ? (inUsd ? `≈ ${nf(w, w < 10 ? 4 : 0)} XLN` : price() ? `≈ ${usd(w * price())}` : "") : "";
     const no = $("#stkcNeedOut"); if (no) no.innerHTML = n ? `${t("stkcNeed")}: <b>${nf(Math.ceil(n), 0)} XLN</b>${price() ? ` <span class="soft">≈ ${usd(Math.ceil(n) * price())}</span>` : ""}` : "—";
     const pn = $("#stkcPriceNote"); if (pn) pn.innerHTML = price() ? esc(t("stkcPrice", { p: usd(price(), 7), s: stats.price.source || "" })) : "";
   };
@@ -579,6 +587,7 @@ async function pageStake() {
   };
   input.addEventListener("input", show);
   want.addEventListener("input", show);
+  unit.addEventListener("change", () => { want.value = unit.value === "usd" ? "1" : "100"; show(); });
   show();
   cmp();
   liveHandler = async () => {
