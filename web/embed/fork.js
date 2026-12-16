@@ -7,8 +7,11 @@
   const INTL = {"pt":"pt-BR","en":"en-US","es":"es-ES","de":"de-DE","fr":"fr-FR","it":"it-IT","nl":"nl-NL","pl":"pl-PL","ru":"ru-RU","uk":"uk-UA","tr":"tr-TR","ar":"ar-u-nu-latn","he":"he-IL","hi":"hi-IN","zh":"zh-CN","zh-TW":"zh-TW","ja":"ja-JP","ko":"ko-KR","vi":"vi-VN","th":"th-TH","id":"id-ID","bg":"bg-BG","cs":"cs-CZ","sk":"sk-SK","sl":"sl-SI","hr":"hr-HR","hu":"hu-HU","ro":"ro-RO","el":"el-GR","lt":"lt-LT","da":"da-DK","sv":"sv-SE","no":"nb-NO","fi":"fi-FI"};
   const K = ["fkS1","fkS2","fkInT","fkBlock","fkMore"];
   const HIDE = "xlnForkBarHidden";
+  const SCRIPT = document.currentScript;
+  const LANG_VAR = SCRIPT && /^[A-Za-z_$][\w$]*$/.test(SCRIPT.dataset.langVar || "") ? SCRIPT.dataset.langVar : null;
+  const fromVar = () => { try { return LANG_VAR ? String(Function("return typeof " + LANG_VAR + " !== 'undefined' ? " + LANG_VAR + " : ''")() || "") : ""; } catch (e) { return ""; } };
   const lang = () => {
-    const l = String(document.documentElement.lang || navigator.language || "en").replace("_", "-");
+    const l = String(fromVar() || document.documentElement.lang || navigator.language || "en").replace("_", "-");
     if (T[l]) return l;
     if (/^zh-(tw|hk|mo|hant)/i.test(l)) return "zh-TW";
     if (/^(nb|nn)\b/i.test(l)) return "no";
@@ -24,7 +27,7 @@
   const nf = (n) => new Intl.NumberFormat(INTL[lang()]).format(n);
   const day = (ts) => new Date(ts * 1000).toLocaleDateString(INTL[lang()], { day: "2-digit", month: "long", year: "numeric" });
   const short = (s) => { const d = Math.floor(s / 86400), h = Math.floor((s % 86400) / 3600), m = String(Math.floor((s % 3600) / 60)).padStart(2, "0"); return d ? d + "d " + h + "h " + m + "min" : h + "h " + m + "min"; };
-  let data = null, host = null, root = null;
+  let data = null, host = null, root = null, shown = "";
   const stage = () => data && data.stages.find((x) => x.key === data.current);
   const left = (st) => Math.max(0, st.eta - Math.floor(Date.now() / 1000));
   const hidden = () => { try { return Date.now() < Number(localStorage.getItem(HIDE) || 0); } catch (e) { return false; } };
@@ -46,6 +49,7 @@
     }
     host.style.display = "";
     const l = lang();
+    shown = l;
     root.innerHTML = "<style>" + CSS + "</style><div class=\"bar\" dir=\"" + (l === "ar" || l === "he" ? "rtl" : "ltr") + "\" lang=\"" + l + "\"><div class=\"in\">" + ICON +
       "<span><b>" + esc(t(st.key === "pq" ? "fkS1" : "fkS2")) + "</b> · " + t("fkInT", { t: "<b class=\"c\">" + short(left(st)) + "</b>" }) + " · " + esc(t("fkBlock", { h: nf(st.height) })) +
       " <span class=\"soft\">(≈ " + esc(day(st.eta)) + ")</span></span>" +
@@ -53,7 +57,7 @@
       "<button type=\"button\" aria-label=\"×\">×</button></div></div>";
     root.querySelector("button").addEventListener("click", () => { try { localStorage.setItem(HIDE, String(Date.now() + 86400000)); } catch (e) {} host.style.display = "none"; });
   }
-  function tick() { const st = stage(); const c = root && root.querySelector(".c"); if (st && c) c.textContent = short(left(st)); }
+  function tick() { if (data && shown && lang() !== shown) return render(); const st = stage(); const c = root && root.querySelector(".c"); if (st && c) c.textContent = short(left(st)); }
   async function load() {
     try { const r = await fetch(BASE + "/api/v1/fork", { cache: "no-store" }); if (r.ok) { data = await r.json(); render(); } } catch (e) {}
   }
