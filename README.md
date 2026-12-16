@@ -29,6 +29,7 @@ The official LunariumCoin (XLN) block explorer, live at [explorerxln.com](https:
 
 - `/api/v1/fork`: the two v5.5 heights from the core (`UPGRADE_V55_PQ` = 1,630,000 and `UPGRADE_V55_PQ_STRICT` = 1,716,400), the blocks left and an estimated date (blocks left × the average block time of the last 1,440 blocks). Open CORS, so other Lunarium sites can show the same countdown.
 - The site shows a bar under the header on every page, a countdown card on the home page and `/pq` with both stages and how to get ready (update to 5.5; move coins and masternode collateral from legacy `L…` to `Lq…` addresses before block 1,716,400, after which legacy coins are frozen). When the first stage passes, it switches to the second by itself. 34 languages.
+- **Widget for other sites**: one line, `<script src="https://explorerxln.com/embed/fork.js" defer></script>`, shows the same countdown as a bar at the top of the page (or inside `<div data-xln-fork></div>`), in a shadow root, following the page's `<html lang>`. Generated from the explorer's own texts by `node tools/build-embed.mjs` (run it after changing the `fk*` texts).
 
 ## Server layout
 
