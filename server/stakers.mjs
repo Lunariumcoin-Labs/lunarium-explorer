@@ -65,7 +65,35 @@ export function createStakers({ db, file, minDepth = 600, log = console.log }) {
     blockTime: q("SELECT time FROM blocks WHERE height = ?"),
     heightAt: q("SELECT MIN(height) AS h FROM blocks WHERE time >= ?"),
     posSince: q("SELECT COUNT(*) AS n FROM blocks WHERE height > ? AND kind = 'pos'"),
+    // stake estimate: recent and 24 h PoS difficulty, and the stake part of the last PoS block (sats)
+    diffRecent: q("SELECT AVG(difficulty) AS d FROM (SELECT difficulty FROM blocks WHERE kind = 'pos' ORDER BY height DESC LIMIT 120)"),
+    diffSince: q("SELECT AVG(difficulty) AS d FROM blocks WHERE height > ? AND kind = 'pos'"),
+    lastPos: q("SELECT minted, mn_amount FROM blocks WHERE kind = 'pos' ORDER BY height DESC LIMIT 1"),
   };
+
+  // How long a stake takes, from the consensus rule (src/kernel.cpp): a coin wins a 15-second time slot
+  // when hash < target(nBits) * (value in satoshis / 100). With difficulty D (target = 0xFFFF * 2^208 / D),
+  // one XLN wins a slot with p = 0xFFFF * 1e8 / (100 * D * 2^48); a day has 5760 slots.
+  // "every" for an amount A is then 1 / (A * p * 5760) days. The network's staking weight is the 24 h PoS
+  // blocks divided by the same rate at the 24 h average difficulty. Recomputed with every snapshot.
+  const SLOTS_PER_DAY = 86400 / 15;
+  const perXlnDay = (d) => (d > 0 ? (0xffff * 1e8) / (100 * d * 2 ** 48) * SLOTS_PER_DAY : null);
+  function stakeEstimate(posBlocks24h, since) {
+    const dNow = Number(st.diffRecent.get()?.d) || null;
+    const dDay = Number(st.diffSince.get(since)?.d) || dNow;
+    const rate = perXlnDay(dNow);
+    const rateDay = perXlnDay(dDay);
+    const last = st.lastPos.get();
+    const reward = last ? (Number(last.minted) - Number(last.mn_amount || 0)) / 1e8 : null;
+    const weight = rateDay && posBlocks24h ? posBlocks24h / rateDay : null;
+    return {
+      difficulty: dNow,
+      perXlnDay: rate,
+      networkWeight: weight ? Math.round(weight) : null,
+      rewardPerStake: reward,
+      aprPercent: weight && reward ? Math.round(((reward * posBlocks24h * 365) / weight) * 10000) / 100 : null,
+    };
+  }
 
   let cache = null;
   function snapshot() {
@@ -108,5 +136,17 @@ export function createStakers({ db, file, minDepth = 600, log = console.log }) {
     return data;
   }
 
-  return { snapshot, list: () => list };
+  // Stake calculator page (/api/v1/stake): the estimate on its own, recomputed every 30 s at most.
+  let estCache = null;
+  function estimate() {
+    if (estCache && Date.now() - estCache.at < 30000) return estCache.data;
+    const tip = st.tip.get() || { height: 0, time: 0 };
+    const since = (st.heightAt.get(tip.time - 86400)?.h ?? tip.height + 1) - 1;
+    const posBlocks24h = st.posSince.get(since)?.n || 0;
+    const data = { height: tip.height, posBlocks24h, stakeMinDepth: minDepth, ...stakeEstimate(posBlocks24h, since), updated: Date.now() };
+    estCache = { at: Date.now(), data };
+    return data;
+  }
+
+  return { snapshot, estimate, list: () => list };
 }

@@ -104,7 +104,7 @@ export default {
   seedsConfHelp: "지갑이 동기화되지 않으면 이 줄들을 lunariumcoin.conf 파일에 추가하고(Qt 지갑: 도구 → 설정 파일 열기) 지갑을 다시 시작하세요.",
   seedsConsoleTitle: "지갑 콘솔용 줄",
   seedsConsoleHelp: "또는 이 줄들을 하나씩 지갑 콘솔(V5 또는 Qt)에 붙여넣거나 lunariumcoin-cli와 함께 사용하세요 — 재시작이 필요 없습니다.",
-  nav_stakers: "스테이커",
+  nav_stakers: "스테이커", nav_stake: "계산기", stkcTitle: "스테이크 계산기", stkcSub: "현재 네트워크 난이도에서 스테이크 보상을 받기까지 걸리는 시간", stkcDiff: "PoS 난이도", stkcNet: "네트워크에서 스테이크 중인 XLN", stkcApr: "연간 수익률", stkcReward: "스테이크당 보상", stkcEst: "추정", stkcYours: "내 수량", stkcEvery: "보상 주기", stkcMonth: "월간 (≈)", stkcAmount: "스테이크 수량", stkcTable: "보상 간 평균 시간", stkcRules: "최소 수량은 없습니다: 어떤 수량이든 스테이크할 수 있습니다. 코인 묶음(UTXO)마다 스테이크 전과 매 스테이크 후 {n}번의 확인(약 {h}시간)이 필요하므로 큰 수량은 여러 부분으로 나누는 것이 좋습니다. 지갑을 켜 두고 동기화한 뒤 스테이크용으로 잠금 해제해야 하며, 또는 코인을 스테이커에게 위임할 수 있습니다(콜드 스테이킹).", stkcNote: "합의 규칙(src/kernel.cpp)과 현재 난이도로 계산한 추정치이며 새 블록마다 자동으로 갱신됩니다. 운에 따라 실제 시간은 더 짧거나 길 수 있습니다.",
   stakers: "공식 스테이커",
   stkSub: "코인의 스테이킹을 항상 켜져 있는 프로젝트 지갑에 위임하세요 — 코인은 계속 당신의 것입니다",
   stkCount: "공식 스테이커",

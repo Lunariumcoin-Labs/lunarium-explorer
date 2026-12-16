@@ -104,7 +104,7 @@ export default {
   seedsConfHelp: "ウォレットが同期しない場合は、これらの行を lunariumcoin.conf に追加し（Qt ウォレット：ツール → 設定ファイルを開く）、ウォレットを再起動してください。",
   seedsConsoleTitle: "ウォレットのコンソール用の行",
   seedsConsoleHelp: "または、これらの行を 1 行ずつウォレットのコンソール（V5 または Qt）に貼り付けるか、lunariumcoin-cli で実行してください。再起動は不要です。",
-  nav_stakers: "ステーカー",
+  nav_stakers: "ステーカー", nav_stake: "計算機", stkcTitle: "ステーク計算機", stkcSub: "現在のネットワーク難易度で、ステーク報酬を得るまでの時間", stkcDiff: "PoS 難易度", stkcNet: "ネットワークでステーク中の XLN", stkcApr: "年利回り", stkcReward: "1 回のステーク報酬", stkcEst: "推定", stkcYours: "あなたの数量", stkcEvery: "報酬の間隔", stkcMonth: "月あたり (≈)", stkcAmount: "ステーク数量", stkcTable: "報酬間の平均時間", stkcRules: "最低数量はありません。どんな数量でもステークできます。コインのまとまり（UTXO）ごとに、ステーク前と各ステーク後に {n} 承認（約 {h} 時間）が必要なため、大きな数量は複数に分けたほうが効率的です。ウォレットを起動・同期し、ステーク用にロック解除しておくか、コインをステーカーに委任できます（コールドステーキング）。", stkcNote: "コンセンサスルール（src/kernel.cpp）と現在の難易度からの推定で、新しいブロックごとに自動更新されます。運によって実際の時間は短くも長くもなります。",
   stakers: "公式ステーカー",
   stkSub: "コインのステークを常時稼働するプロジェクトのウォレットに委任 — コインはあなたのまま",
   stkCount: "公式ステーカー",

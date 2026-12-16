@@ -104,7 +104,7 @@ export default {
   seedsConfHelp: "Ako se vaš novčanik ne sinkronizira, dodajte ove retke u datoteku lunariumcoin.conf (novčanik Qt: Alati → Otvori konfiguracijsku datoteku) i ponovno pokrenite novčanik.",
   seedsConsoleTitle: "Retci za konzolu novčanika",
   seedsConsoleHelp: "Ili zalijepite ove retke jedan po jedan u konzolu novčanika (V5 ili Qt) ili ih koristite s lunariumcoin-cli — bez ponovnog pokretanja.",
-  nav_stakers: "Stakeri",
+  nav_stakers: "Stakeri", nav_stake: "Kalkulator", stkcTitle: "Kalkulator stakea", stkcSub: "Koliko traje dobivanje nagrade za stake uz trenutnu težinu mreže", stkcDiff: "PoS težina", stkcNet: "XLN u stakeu na mreži", stkcApr: "Godišnji prinos", stkcReward: "Nagrada po stakeu", stkcEst: "procjena", stkcYours: "Vaš iznos", stkcEvery: "Jedna nagrada svakih", stkcMonth: "Mjesečno (≈)", stkcAmount: "Iznos u stakeu", stkcTable: "Prosječno vrijeme između nagrada", stkcRules: "Nema minimalnog iznosa: bilo koji iznos može stakeati. Svaka skupina kovanica (UTXO) treba {n} potvrda (oko {h} h) prije stakea, i ponovno nakon svakog stakea, pa je velike iznose bolje podijeliti na više dijelova. Novčanik mora ostati otvoren, sinkroniziran i otključan za staking, ili se kovanice mogu delegirati stakeru (cold staking).", stkcNote: "Procjena prema pravilu konsenzusa (src/kernel.cpp) i trenutnoj težini; sama se ažurira sa svakim novim blokom. Sreća varira: stvarno vrijeme može biti kraće ili dulje.",
   stakers: "Službeni stakeri",
   stkSub: "Delegirajte staking svojih kovanica uvijek uključenom novčaniku projekta — kovanice ostaju vaše",
   stkCount: "Službeni stakeri",

@@ -504,8 +504,48 @@ async function pageStakers() {
         </div>
         <div class="qr" title="${esc(s.address)}">${qrSvg(s.address)}</div>
       </div></section>`).join("") : `<section class="card" style="margin-top:18px"><p class="soft" style="padding:18px">${t("stkNone")}</p></section>`}
-    <p class="soft" style="font-size:12.5px;margin-top:10px">${t("updated")} ${d.updated ? ago(d.updated / 1000) : "—"} · ${t("stkNoFee")}</p>
+    <p class="soft" style="font-size:12.5px;margin-top:10px">${t("updated")} ${d.updated ? ago(d.updated / 1000) : "—"} · ${t("stkNoFee")} · <a href="/stake" data-link>${t("stkcTitle")} →</a></p>
   </div>`;
+}
+
+// Stake calculator: how long an amount takes to earn a stake reward, from the consensus rule and the current
+// PoS difficulty (/api/v1/stake). Re-reads the estimate with every new block (difficulty moves every block).
+const STAKE_AMOUNTS = [100, 1000, 10000, 100000, 1000000];
+async function pageStake() {
+  let d = await api("stake");
+  document.title = `${t("stkcTitle")} — LunariumCoin Explorer`;
+  const every = (amt) => (d.perXlnDay && amt > 0 ? dur(86400 / (d.perXlnDay * amt)) : "—");
+  const month = (amt) => (d.perXlnDay && d.rewardPerStake != null && amt > 0 ? nf(d.perXlnDay * amt * 30.44 * d.rewardPerStake, 2) : "—");
+  const hours = Math.round((d.stakeMinDepth || 600) / 60);
+  const tiles = () => `
+      <div class="stat"><div class="label">${icons.gauge}${t("stkcDiff")}</div><div class="value">${d.difficulty ? nf(d.difficulty, 2) : "—"}</div><div class="sub">#${nf(d.height, 0)}</div></div>
+      <div class="stat gold"><div class="label">${icons.coins}${t("stkcNet")}</div><div class="value">${d.networkWeight ? nf(d.networkWeight, 0) : "—"} <span class="unit">XLN</span></div><div class="sub">${t("stkcEst")}</div></div>
+      <div class="stat"><div class="label">${icons.pulse}${t("stkcApr")}</div><div class="value up">${d.aprPercent != null ? nf(d.aprPercent, 2) + "%" : "—"}</div><div class="sub">${t("stkcEst")}</div></div>
+      <div class="stat"><div class="label">${icons.bolt}${t("stkcReward")}</div><div class="value">${d.rewardPerStake != null ? nf(d.rewardPerStake, 2) : "—"} <span class="unit">XLN</span></div></div>`;
+  const rows = () => STAKE_AMOUNTS.map((a) => `<tr><td>${nf(a, 0)} XLN</td><td class="num">${every(a)}</td><td class="num muted">${month(a)} XLN</td></tr>`).join("");
+  const calc = (v) => { const a = Number(String(v).replace(/[^0-9.]/g, "")); return a > 0 ? `<b>${every(a)}</b> · ${month(a)} XLN / ${t("stkcMonth").replace(/\s*\(≈\)/, "")}` : "—"; };
+  app.innerHTML = `<div class="page-enter">
+    ${title(icons.bolt, t("stkcTitle"), t("stkcSub"))}
+    <div class="stats" id="stkcTiles">${tiles()}</div>
+    <section class="card"><div class="card-head"><h2>${icons.coins}${t("stkcYours")}</h2></div>
+      <div style="padding:0 18px 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap">
+        <input class="field" id="stkcInput" inputmode="decimal" value="10000" style="max-width:220px" aria-label="${esc(t("stkcYours"))}"/> <span class="unit">XLN</span>
+        <div id="stkcOut" style="font-size:15px">${t("stkcEvery")}: ${calc(10000)}</div>
+      </div></section>
+    <section class="card" style="margin-top:18px"><div class="card-head"><h2>${icons.clock || icons.pulse}${t("stkcTable")}</h2></div>
+      <div class="table-wrap"><table><thead><tr><th>${t("stkcAmount")}</th><th class="num">${t("stkcEvery")}</th><th class="num">${t("stkcMonth")}</th></tr></thead><tbody id="stkcRows">${rows()}</tbody></table></div></section>
+    <section class="card" style="margin-top:18px"><p style="padding:16px 18px;margin:0">${t("stkcRules", { n: nf(d.stakeMinDepth || 600, 0), h: nf(hours, 0) })}</p></section>
+    <p class="soft" style="font-size:12.5px;margin-top:10px">${t("stkcNote")} · <a href="/stakers" data-link>${t("stakers")}</a></p>
+  </div>`;
+  const input = $("#stkcInput");
+  const show = () => { const o = $("#stkcOut"); if (o) o.innerHTML = `${t("stkcEvery")}: ${calc(input.value)}`; };
+  input.addEventListener("input", show);
+  liveHandler = async () => {
+    try { d = await api("stake"); } catch { return; }
+    const tl = $("#stkcTiles"); if (tl) tl.innerHTML = tiles();
+    const rw = $("#stkcRows"); if (rw) rw.innerHTML = rows();
+    show();
+  };
 }
 
 async function pageRichlist() {
@@ -719,6 +759,7 @@ const ROUTES = [
   [/^\/address\/([1-9A-HJ-NP-Za-km-z]{20,60})\/?$/, (m, q) => pageAddress({ id: m[1] }, q), ""],
   [/^\/masternodes\/?$/, pageMasternodes, "masternodes"],
   [/^\/stakers\/?$/, pageStakers, "stakers"],
+  [/^\/stake\/?$/, pageStake, "stake"],
   [/^\/richlist\/?$/, pageRichlist, "richlist"],
   [/^\/network\/?$/, pageNetwork, "network"],
   [/^\/movement\/?$/, pageMovement, "movement"],
@@ -728,7 +769,7 @@ const ROUTES = [
   [/^\/(api-docs|info)\/?$/, pageApi, "api"],
   [/^\/claim\/?$/, pageClaim, "claim"],
 ];
-const NAV = [["/blocks", "blocks"], ["/masternodes", "masternodes"], ["/stakers", "stakers"], ["/richlist", "richlist"], ["/network", "network"], ["/movement", "movement"], ["/supply", "supply"], ["/charts", "charts"], ["/claim", "claim"], ["/api-docs", "api"]];
+const NAV = [["/blocks", "blocks"], ["/masternodes", "masternodes"], ["/stakers", "stakers"], ["/stake", "stake"], ["/richlist", "richlist"], ["/network", "network"], ["/movement", "movement"], ["/supply", "supply"], ["/charts", "charts"], ["/claim", "claim"], ["/api-docs", "api"]];
 
 // Tells search engines that every page exists in all site languages (?lang=xx), so each one can be indexed.
 function setAlternates(path) {

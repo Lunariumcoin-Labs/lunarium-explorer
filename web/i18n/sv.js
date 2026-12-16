@@ -104,7 +104,7 @@ export default {
   seedsConfHelp: "Om din plånbok inte synkroniserar, lägg till de här raderna i filen lunariumcoin.conf (Qt-plånbok: Verktyg → Öppna konfigurationsfil) och starta om plånboken.",
   seedsConsoleTitle: "Rader för plånbokens konsol",
   seedsConsoleHelp: "Eller klistra in raderna en i taget i plånbokens konsol (V5 eller Qt) eller använd dem med lunariumcoin-cli — utan omstart.",
-  nav_stakers: "Stakers",
+  nav_stakers: "Stakers", nav_stake: "Kalkylator", stkcTitle: "Stake-kalkylator", stkcSub: "Hur lång tid det tar att få en stake-belöning med nätverkets nuvarande svårighetsgrad", stkcDiff: "PoS-svårighet", stkcNet: "XLN i stake i nätverket", stkcApr: "Årlig avkastning", stkcReward: "Belöning per stake", stkcEst: "uppskattning", stkcYours: "Ditt belopp", stkcEvery: "En belöning var", stkcMonth: "Per månad (≈)", stkcAmount: "Belopp i stake", stkcTable: "Genomsnittlig tid mellan belöningar", stkcRules: "Det finns inget minimibelopp: vilket belopp som helst kan staka. Varje grupp mynt (UTXO) behöver {n} bekräftelser (cirka {h} h) innan den kan staka, och igen efter varje stake, så stora belopp ger mer uppdelade i flera delar. Plånboken måste vara öppen, synkroniserad och upplåst för staking, eller så kan mynten delegeras till en staker (cold staking).", stkcNote: "Uppskattning enligt konsensusregeln (src/kernel.cpp) och nuvarande svårighet; uppdateras själv med varje nytt block. Turen varierar: den verkliga tiden kan bli kortare eller längre.",
   stakers: "Officiella stakers",
   stkSub: "Delegera stakingen av dina mynt till en alltid påslagen plånbok från projektet — mynten förblir dina",
   stkCount: "Officiella stakers",

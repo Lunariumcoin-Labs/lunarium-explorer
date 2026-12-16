@@ -104,7 +104,7 @@ export default {
   seedsConfHelp: "Jika dompet Anda tidak tersinkron, tambahkan baris ini ke berkas lunariumcoin.conf (dompet Qt: Alat → Buka berkas konfigurasi) lalu mulai ulang dompet.",
   seedsConsoleTitle: "Baris untuk konsol dompet",
   seedsConsoleHelp: "Atau tempel baris ini satu per satu ke konsol dompet (V5 atau Qt) atau gunakan dengan lunariumcoin-cli — tanpa perlu memulai ulang.",
-  nav_stakers: "Staker",
+  nav_stakers: "Staker", nav_stake: "Kalkulator", stkcTitle: "Kalkulator stake", stkcSub: "Berapa lama untuk mendapat hadiah stake, menurut kesulitan jaringan saat ini", stkcDiff: "Kesulitan PoS", stkcNet: "XLN yang di-stake di jaringan", stkcApr: "Imbal hasil tahunan", stkcReward: "Hadiah per stake", stkcEst: "perkiraan", stkcYours: "Jumlah Anda", stkcEvery: "Satu hadiah setiap", stkcMonth: "Per bulan (≈)", stkcAmount: "Jumlah yang di-stake", stkcTable: "Rata-rata waktu antar hadiah", stkcRules: "Tidak ada jumlah minimum: berapa pun bisa stake. Setiap kelompok koin (UTXO) butuh {n} konfirmasi (sekitar {h} jam) sebelum stake, dan lagi setelah setiap stake, jadi jumlah besar lebih baik dibagi menjadi beberapa bagian. Dompet harus tetap terbuka, tersinkron, dan terbuka kuncinya untuk staking, atau koin dapat didelegasikan ke staker (cold staking).", stkcNote: "Perkiraan dari aturan konsensus (src/kernel.cpp) dan kesulitan saat ini; diperbarui sendiri setiap blok baru. Keberuntungan bervariasi: waktu nyata bisa lebih singkat atau lebih lama.",
   stakers: "Staker resmi",
   stkSub: "Delegasikan staking koin Anda ke dompet proyek yang selalu menyala — koin tetap milik Anda",
   stkCount: "Staker resmi",

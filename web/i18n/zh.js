@@ -104,7 +104,7 @@ export default {
   seedsConfHelp: "如果钱包无法同步，请把这些行加入 lunariumcoin.conf 文件（Qt 钱包：工具 → 打开配置文件），然后重启钱包。",
   seedsConsoleTitle: "钱包控制台命令",
   seedsConsoleHelp: "也可以把这些行逐条粘贴到钱包控制台（V5 或 Qt），或用 lunariumcoin-cli 执行，无需重启。",
-  nav_stakers: "质押者",
+  nav_stakers: "质押者", nav_stake: "计算器", stkcTitle: "Stake 计算器", stkcSub: "按网络当前难度，获得一次 stake 奖励需要多长时间", stkcDiff: "PoS 难度", stkcNet: "全网 stake 中的 XLN", stkcApr: "年化收益", stkcReward: "每次 stake 奖励", stkcEst: "估算", stkcYours: "您的数量", stkcEvery: "每隔多久一次奖励", stkcMonth: "每月 (≈)", stkcAmount: "stake 数量", stkcTable: "奖励平均间隔", stkcRules: "没有最低数量：任何数量都可以 stake。每组币（UTXO）在 stake 前以及每次 stake 后都需要 {n} 个确认（约 {h} 小时），因此大额最好分成多份。钱包需要保持打开、同步并为 stake 解锁，或者把币委托给 staker（冷质押）。", stkcNote: "根据共识规则（src/kernel.cpp）和当前难度估算，每个新区块自动更新。运气有差异：实际时间可能更短或更长。",
   stakers: "官方质押者",
   stkSub: "把您硬币的质押委托给项目始终在线的钱包——硬币仍归您所有",
   stkCount: "官方质押者",

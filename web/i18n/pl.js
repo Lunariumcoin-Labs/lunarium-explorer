@@ -104,7 +104,7 @@ export default {
   seedsConfHelp: "Jeśli portfel się nie synchronizuje, dodaj te linie do pliku lunariumcoin.conf (portfel Qt: Narzędzia → Otwórz plik konfiguracyjny) i uruchom portfel ponownie.",
   seedsConsoleTitle: "Linie do konsoli portfela",
   seedsConsoleHelp: "Albo wklej te linie, po jednej, do konsoli portfela (V5 lub Qt) lub użyj ich z lunariumcoin-cli — bez ponownego uruchamiania.",
-  nav_stakers: "Stakerzy",
+  nav_stakers: "Stakerzy", nav_stake: "Kalkulator", stkcTitle: "Kalkulator stakingu", stkcSub: "Ile trwa zdobycie nagrody za stake przy obecnej trudności sieci", stkcDiff: "Trudność PoS", stkcNet: "XLN w stake w sieci", stkcApr: "Roczny zysk", stkcReward: "Nagroda za stake", stkcEst: "szacunek", stkcYours: "Twoja kwota", stkcEvery: "Jedna nagroda co", stkcMonth: "Miesięcznie (≈)", stkcAmount: "Kwota w stake", stkcTable: "Średni czas między nagrodami", stkcRules: "Nie ma minimalnej kwoty: każda kwota może stakować. Każda grupa monet (UTXO) potrzebuje {n} potwierdzeń (około {h} h), zanim zacznie stakować, i ponownie po każdym stake; dlatego duże kwoty lepiej podzielić na kilka części. Portfel musi być otwarty, zsynchronizowany i odblokowany do stakingu, albo monety można delegować stakerowi (cold staking).", stkcNote: "Szacunek według reguły konsensusu (src/kernel.cpp) i obecnej trudności; aktualizuje się sam z każdym nowym blokiem. Szczęście bywa różne: rzeczywisty czas może być krótszy lub dłuższy.",
   stakers: "Oficjalni stakerzy",
   stkSub: "Przekaż staking swoich monet zawsze włączonemu portfelowi projektu — monety nadal należą do ciebie",
   stkCount: "Oficjalni stakerzy",

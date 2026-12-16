@@ -104,7 +104,7 @@ export default {
   seedsConfHelp: "Synchroniseert je wallet niet, voeg deze regels dan toe aan het bestand lunariumcoin.conf (Qt-wallet: Extra → Configuratiebestand openen) en start de wallet opnieuw.",
   seedsConsoleTitle: "Regels voor de walletconsole",
   seedsConsoleHelp: "Of plak deze regels één voor één in de walletconsole (V5 of Qt) of gebruik ze met lunariumcoin-cli — zonder herstart.",
-  nav_stakers: "Stakers",
+  nav_stakers: "Stakers", nav_stake: "Calculator", stkcTitle: "Stake-calculator", stkcSub: "Hoe lang het duurt om een stake-beloning te krijgen bij de huidige moeilijkheid van het netwerk", stkcDiff: "PoS-moeilijkheid", stkcNet: "XLN in stake op het netwerk", stkcApr: "Jaarlijks rendement", stkcReward: "Beloning per stake", stkcEst: "schatting", stkcYours: "Uw bedrag", stkcEvery: "Eén beloning elke", stkcMonth: "Per maand (≈)", stkcAmount: "Bedrag in stake", stkcTable: "Gemiddelde tijd tussen beloningen", stkcRules: "Er is geen minimumbedrag: elk bedrag kan staken. Elke groep munten (UTXO) heeft {n} bevestigingen nodig (ongeveer {h} u) voordat hij kan staken, en opnieuw na elke stake, dus grote bedragen doen het beter verdeeld over meerdere delen. De wallet moet open, gesynchroniseerd en ontgrendeld voor staking blijven, of de munten kunnen aan een staker worden gedelegeerd (cold staking).", stkcNote: "Schatting volgens de consensusregel (src/kernel.cpp) en de huidige moeilijkheid; werkt zichzelf bij met elk nieuw blok. Geluk varieert: de echte tijd kan korter of langer zijn.",
   stakers: "Officiële stakers",
   stkSub: "Delegeer het staken van je munten aan een altijd draaiende wallet van het project — de munten blijven van jou",
   stkCount: "Officiële stakers",

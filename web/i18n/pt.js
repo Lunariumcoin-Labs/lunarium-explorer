@@ -104,7 +104,7 @@ export default {
   seedsConfHelp: "Se a sua carteira não sincroniza, adicione estas linhas ao arquivo lunariumcoin.conf (na carteira Qt: Ferramentas → Abrir arquivo de configuração) e reinicie a carteira.",
   seedsConsoleTitle: "Linhas para o console da carteira",
   seedsConsoleHelp: "Ou cole estas linhas, uma de cada vez, no console da carteira (V5 ou Qt) ou use com o lunariumcoin-cli — não precisa reiniciar.",
-  nav_stakers: "Stakers",
+  nav_stakers: "Stakers", nav_stake: "Calculadora", stkcTitle: "Calculadora de stake", stkcSub: "Quanto tempo leva para ganhar uma recompensa de stake, pela dificuldade atual da rede", stkcDiff: "Dificuldade PoS", stkcNet: "XLN em stake na rede", stkcApr: "Rendimento anual", stkcReward: "Recompensa por stake", stkcEst: "estimativa", stkcYours: "Sua quantia", stkcEvery: "Uma recompensa a cada", stkcMonth: "Por mês (≈)", stkcAmount: "Quantia em stake", stkcTable: "Tempo médio entre recompensas", stkcRules: "Não existe quantia mínima: qualquer valor pode fazer stake. Cada grupo de moedas (UTXO) precisa de {n} confirmações (cerca de {h} h) antes de fazer stake, e de novo depois de cada stake; por isso valores grandes rendem melhor divididos em várias partes. A carteira precisa ficar aberta, sincronizada e desbloqueada para stake, ou as moedas podem ser delegadas a um staker (cold staking).", stkcNote: "Estimativa pela regra de consenso (src/kernel.cpp) e pela dificuldade atual; atualiza sozinha a cada bloco novo. A sorte varia: o tempo real pode ser menor ou maior.",
   stakers: "Stakers oficiais",
   stkSub: "Delegue o stake das suas moedas a uma carteira sempre ligada do projeto — as moedas continuam suas",
   stkCount: "Stakers oficiais",

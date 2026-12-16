@@ -104,7 +104,7 @@ export default {
   seedsConfHelp: "Wenn deine Wallet nicht synchronisiert, füge diese Zeilen in die Datei lunariumcoin.conf ein (Qt-Wallet: Werkzeuge → Konfigurationsdatei öffnen) und starte die Wallet neu.",
   seedsConsoleTitle: "Zeilen für die Wallet-Konsole",
   seedsConsoleHelp: "Oder füge diese Zeilen einzeln in die Wallet-Konsole (V5 oder Qt) ein oder nutze sie mit lunariumcoin-cli — ohne Neustart.",
-  nav_stakers: "Staker",
+  nav_stakers: "Staker", nav_stake: "Rechner", stkcTitle: "Stake-Rechner", stkcSub: "Wie lange es bis zu einer Stake-Belohnung dauert, nach der aktuellen Netzwerk-Schwierigkeit", stkcDiff: "PoS-Schwierigkeit", stkcNet: "XLN im Stake im Netzwerk", stkcApr: "Jährliche Rendite", stkcReward: "Belohnung pro Stake", stkcEst: "Schätzung", stkcYours: "Ihr Betrag", stkcEvery: "Eine Belohnung alle", stkcMonth: "Pro Monat (≈)", stkcAmount: "Betrag im Stake", stkcTable: "Durchschnittliche Zeit zwischen Belohnungen", stkcRules: "Es gibt keinen Mindestbetrag: jeder Betrag kann staken. Jede Münzgruppe (UTXO) braucht {n} Bestätigungen (etwa {h} h), bevor sie staken kann, und nach jedem Stake erneut; große Beträge lohnen sich daher besser in mehrere Teile aufgeteilt. Die Wallet muss geöffnet, synchronisiert und zum Staken entsperrt bleiben, oder die Münzen werden an einen Staker delegiert (Cold Staking).", stkcNote: "Schätzung nach der Konsensregel (src/kernel.cpp) und der aktuellen Schwierigkeit; sie aktualisiert sich mit jedem neuen Block. Glück spielt mit: die reale Zeit kann kürzer oder länger sein.",
   stakers: "Offizielle Staker",
   stkSub: "Übertragen Sie das Staking Ihrer Coins an eine ständig laufende Wallet des Projekts — die Coins bleiben Ihre",
   stkCount: "Offizielle Staker",

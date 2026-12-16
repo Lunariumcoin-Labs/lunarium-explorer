@@ -40,7 +40,7 @@ const MIME = {
   ".css": "text/css; charset=utf-8", ".png": "image/png", ".jpg": "image/jpeg", ".webp": "image/webp", ".svg": "image/svg+xml",
   ".ico": "image/x-icon", ".mp4": "video/mp4", ".json": "application/json; charset=utf-8", ".txt": "text/plain; charset=utf-8", ".woff2": "font/woff2",
 };
-const SPA_ROUTES = /^\/(|claim|blocks|block\/[^/]+|tx\/[^/]+|address\/[^/]+|masternodes|stakers|richlist|network|movement|supply|charts|mempool|api-docs|info|search)\/?$/;
+const SPA_ROUTES = /^\/(|claim|blocks|block\/[^/]+|tx\/[^/]+|address\/[^/]+|masternodes|stakers|stake|richlist|network|movement|supply|charts|mempool|api-docs|info|search)\/?$/;
 const indexHtmlPath = path.join(config.webDir, "index.html");
 
 const SECURITY_HEADERS = {
@@ -174,6 +174,7 @@ async function apiV1(req, res, parts, query) {
     case "peers": return sendJson(res, 200, api.peers(), "public, max-age=60");
     case "mempool": return sendJson(res, 200, await api.mempool(), short);
     case "stakers": return sendJson(res, 200, stakers.snapshot(), "public, max-age=30");
+    case "stake": return sendJson(res, 200, stakers.estimate(), "public, max-age=30");
     case "names": return sendJson(res, 200, { names: aliases.all() }, "public, max-age=30");
     case "stream": {
       res.writeHead(200, { "content-type": "text/event-stream", "cache-control": "no-cache", connection: "keep-alive", "x-accel-buffering": "no" });
