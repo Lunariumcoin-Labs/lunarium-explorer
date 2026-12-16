@@ -11,7 +11,7 @@ export default {
   sHeight: "الارتفاع", lastBlock: "آخر كتلة", sSupply: "المعروض", sAudited: "مجموع كل المخرجات ومدقق", sPrice: "السعر",
   mcap: "القيمة السوقية", noPrice: "السعر غير متاح", sMasternodes: "العُقد الرئيسية", sDifficulty: "الصعوبة", sHashrate: "معدل التجزئة",
   sBlockTime: "زمن الكتلة", sTarget: "متوسط آخر 100 كتلة · الهدف 60 ث", sTx24h: "معاملات 24 ساعة", volume: "الحجم", sAddresses: "عناوين برصيد",
-  sConnections: "الاتصالات", netConnSub: "{v} مدرجة أدناه · {h} خوادم Lunarium", mempool: "مجمع المعاملات",
+  sConnections: "الاتصالات", kindTipPos: "إثبات الحصة: كتلة أنشئت بالتخزين — {s} XLN لمن قام بالتخزين", kindTipPow: "إثبات العمل: كتلة معدّنة — {s} XLN للمعدّن", kindTipMn: "و{m} XLN للماسترنود", netConnSub: "{v} مدرجة أدناه · {h} خوادم Lunarium", mempool: "مجمع المعاملات",
   auditOkTitle: "الإصدار مطابق 100% لقاعدة الكود", auditBadTitle: "{n} كتلة تتجاوز قاعدة الإصدار",
   auditOkText: "تمت مطابقة كل الكتل حتى #{h} مع دالة GetBlockValue في النواة.", seeAudit: "عرض التدقيق",
   latestBlocks: "أحدث الكتل", latestTxs: "أحدث المعاملات", seeAll: "عرض الكل", bigMoves: "التحويلات الكبيرة",

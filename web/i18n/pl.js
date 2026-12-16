@@ -11,7 +11,7 @@ export default {
   sHeight: "Wysokość", lastBlock: "Ostatni blok", sSupply: "Podaż", sAudited: "Zsumowana wyjście po wyjściu i zaudytowana", sPrice: "Cena",
   mcap: "Kap.", noPrice: "Cena niedostępna", sMasternodes: "Masternody", sDifficulty: "Trudność", sHashrate: "Hashrate",
   sBlockTime: "Czas bloku", sTarget: "Średnia z ostatnich 100 · cel 60 s", sTx24h: "Transakcje 24 h", volume: "Wolumen", sAddresses: "Adresy z saldem",
-  sConnections: "Połączenia", netConnSub: "{v} na liście poniżej · {h} serwery Lunarium", mempool: "Mempool",
+  sConnections: "Połączenia", kindTipPos: "Proof of Stake: blok utworzony przez staking — {s} XLN dla stakera", kindTipPow: "Proof of Work: wydobyty blok — {s} XLN dla górnika", kindTipMn: "i {m} XLN dla masternode'a", netConnSub: "{v} na liście poniżej · {h} serwery Lunarium", mempool: "Mempool",
   auditOkTitle: "Emisja w 100% zgodna z regułą kodu", auditBadTitle: "{n} blok(ów) powyżej reguły emisji",
   auditOkText: "Każdy blok do #{h} sprawdzono z GetBlockValue rdzenia.", seeAudit: "Zobacz audyt",
   latestBlocks: "Najnowsze bloki", latestTxs: "Najnowsze transakcje", seeAll: "Zobacz wszystko", bigMoves: "Duże ruchy",

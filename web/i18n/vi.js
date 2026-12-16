@@ -11,7 +11,7 @@ export default {
   sHeight: "Chiều cao", lastBlock: "Khối mới nhất", sSupply: "Nguồn cung", sAudited: "Cộng từng đầu ra và đã kiểm toán", sPrice: "Giá",
   mcap: "Vốn hóa", noPrice: "Không có giá", sMasternodes: "Masternode", sDifficulty: "Độ khó", sHashrate: "Hashrate",
   sBlockTime: "Thời gian khối", sTarget: "Trung bình 100 khối gần nhất · mục tiêu 60 giây", sTx24h: "Giao dịch 24 giờ", volume: "Khối lượng", sAddresses: "Địa chỉ có số dư",
-  sConnections: "Kết nối", netConnSub: "{v} được liệt kê bên dưới · {h} máy chủ Lunarium", mempool: "Mempool",
+  sConnections: "Kết nối", kindTipPos: "Proof of Stake: khối tạo bởi stake — {s} XLN cho người stake", kindTipPow: "Proof of Work: khối được đào — {s} XLN cho thợ đào", kindTipMn: "và {m} XLN cho masternode", netConnSub: "{v} được liệt kê bên dưới · {h} máy chủ Lunarium", mempool: "Mempool",
   auditOkTitle: "Phát hành 100% đúng quy tắc của mã nguồn", auditBadTitle: "{n} khối vượt quy tắc phát hành",
   auditOkText: "Mọi khối đến #{h} đã được đối chiếu với GetBlockValue của core.", seeAudit: "Xem kiểm toán",
   latestBlocks: "Khối mới nhất", latestTxs: "Giao dịch mới nhất", seeAll: "Xem tất cả", bigMoves: "Giao dịch lớn",

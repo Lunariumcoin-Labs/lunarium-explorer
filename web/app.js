@@ -77,6 +77,14 @@ const dur = (sec) => {
 };
 const flag = (cc) => countryFlag(cc);
 const regionName = (cc) => { try { return new Intl.DisplayNames([intlTag().split("-u-")[0]], { type: "region" }).of(cc) || cc; } catch { return cc; } };
+// PoS / PoW badge with what the block paid, on hover (owner, 2026-12-16)
+const kindTip = (b) => {
+  const total = Number(b.minted || 0), mn = Number(b.masternodeReward ?? b.mn_amount ?? 0);
+  const xs = (v) => nf(v, v % 1 ? 2 : 0);
+  const base = t(b.kind === "pos" ? "kindTipPos" : "kindTipPow", { s: xs(total - mn) });
+  const sep = /^[、，]/.test(t("kindTipMn")) ? "" : " ";
+  return esc(mn > 0 ? base + sep + t("kindTipMn", { m: xs(mn) }) : base);
+};
 const kindPill = (k) => ({ coinstake: `<span class="pill stake">${t("kStake")}</span>`, coinbase: `<span class="pill coinbase">${t("kCoinbase")}</span>` }[k] || `<span class="pill">${t("kTransfer")}</span>`);
 const copyBtn = (text) => `<button class="copy" data-copy="${esc(text)}" title="${esc(t("copy"))}" aria-label="${esc(t("copy"))}">${icons.copy}</button>`;
 // Aliases: loaded once and refreshed after a claim.
@@ -213,7 +221,7 @@ function blockRow(b, compactCols, isNew = false) {
   return `<tr${isNew ? ' class="row-new"' : ""} data-h="${b.height}">
     <td><span class="blocknum"><span class="cube">${icons.cube}</span>${blockLink(b.height)}</span></td>
     <td class="hide-sm muted">${ago(b.time)}</td>
-    <td><span class="pill ${b.kind}">${b.kind === "pos" ? "PoS" : "PoW"}</span></td>
+    <td><span class="pill ${b.kind}" title="${kindTip(b)}" style="cursor:help">${b.kind === "pos" ? "PoS" : "PoW"}</span></td>
     <td class="num">${b.txCount}</td>
     ${compactCols ? "" : `<td class="hide-sm">${addrLink(b.staker, 8)}</td><td class="hide-sm">${addrLink(b.masternode, 8)}</td>`}
     <td class="num">${amount(b.minted)}</td></tr>`;
@@ -346,7 +354,7 @@ async function pageBlock({ id }) {
     <section class="card"><div class="kv">
       <div class="k">${t("time")}</div><div class="v">${date(b.time)} <span class="soft">(${ago(b.time)})</span></div>
       <div class="k">${t("confirmations")}</div><div class="v">${nf(b.confirmations, 0)}</div>
-      <div class="k">${t("type")}</div><div class="v"><span class="pill ${b.kind}">${b.kind === "pos" ? t("proofStake") : t("proofWork")}</span></div>
+      <div class="k">${t("type")}</div><div class="v"><span class="pill ${b.kind}" title="${kindTip(b)}" style="cursor:help">${b.kind === "pos" ? t("proofStake") : t("proofWork")}</span></div>
       <div class="k">${t("generatedBy")}</div><div class="v">${addrLink(b.staker, 40)}</div>
       <div class="k">${t("masternodePaid")}</div><div class="v">${b.masternode ? `${addrLink(b.masternode, 40)} · ${amount(b.masternodeReward)}` : "—"}</div>
       <div class="k">${t("minted")}</div><div class="v">${amount(b.minted)}</div>

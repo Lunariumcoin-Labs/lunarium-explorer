@@ -11,7 +11,7 @@ export default {
   sHeight: "Tinggi", lastBlock: "Blok terakhir", sSupply: "Pasokan", sAudited: "Dijumlahkan per output dan diaudit", sPrice: "Harga",
   mcap: "Kap.", noPrice: "Harga tidak tersedia", sMasternodes: "Masternode", sDifficulty: "Kesulitan", sHashrate: "Hashrate",
   sBlockTime: "Waktu blok", sTarget: "Rata-rata 100 terakhir · target 60 dtk", sTx24h: "Transaksi 24 jam", volume: "Volume", sAddresses: "Alamat bersaldo",
-  sConnections: "Koneksi", netConnSub: "{v} tercantum di bawah · {h} server Lunarium", mempool: "Mempool",
+  sConnections: "Koneksi", kindTipPos: "Proof of Stake: blok dibuat lewat staking — {s} XLN untuk staker", kindTipPow: "Proof of Work: blok hasil tambang — {s} XLN untuk penambang", kindTipMn: "dan {m} XLN untuk masternode", netConnSub: "{v} tercantum di bawah · {h} server Lunarium", mempool: "Mempool",
   auditOkTitle: "Penerbitan 100% sesuai aturan kode", auditBadTitle: "{n} blok melebihi aturan penerbitan",
   auditOkText: "Setiap blok hingga #{h} telah dicek terhadap GetBlockValue milik core.", seeAudit: "Lihat audit",
   latestBlocks: "Blok terbaru", latestTxs: "Transaksi terbaru", seeAll: "Lihat semua", bigMoves: "Pergerakan besar",

@@ -11,7 +11,7 @@ export default {
   sHeight: "높이", lastBlock: "최신 블록", sSupply: "공급량", sAudited: "출력 하나하나 합산하여 감사됨", sPrice: "가격",
   mcap: "시가총액", noPrice: "가격 정보 없음", sMasternodes: "마스터노드", sDifficulty: "난이도", sHashrate: "해시레이트",
   sBlockTime: "블록 시간", sTarget: "최근 100개 평균 · 목표 60초", sTx24h: "24시간 거래", volume: "거래량", sAddresses: "잔액 보유 주소",
-  sConnections: "연결", netConnSub: "아래 {v}개 · Lunarium 서버 {h}개", mempool: "멤풀",
+  sConnections: "연결", kindTipPos: "Proof of Stake: 스테이킹으로 생성된 블록 — 스테이커에게 {s} XLN", kindTipPow: "Proof of Work: 채굴된 블록 — 채굴자에게 {s} XLN", kindTipMn: "및 마스터노드에게 {m} XLN", netConnSub: "아래 {v}개 · Lunarium 서버 {h}개", mempool: "멤풀",
   auditOkTitle: "발행량 100% 코드 규칙 이내", auditBadTitle: "발행 규칙을 초과한 블록 {n}개",
   auditOkText: "#{h}까지의 모든 블록을 코어의 GetBlockValue와 대조했습니다.", seeAudit: "감사 보기",
   latestBlocks: "최신 블록", latestTxs: "최신 거래", seeAll: "모두 보기", bigMoves: "대규모 이동",

@@ -11,7 +11,7 @@ export default {
   sHeight: "Hoogte", lastBlock: "Laatste blok", sSupply: "Voorraad", sAudited: "Output per output opgeteld en gecontroleerd", sPrice: "Prijs",
   mcap: "Kap.", noPrice: "Prijs niet beschikbaar", sMasternodes: "Masternodes", sDifficulty: "Moeilijkheid", sHashrate: "Hashrate",
   sBlockTime: "Bloktijd", sTarget: "Gemiddelde van de laatste 100 · doel 60 s", sTx24h: "Transacties 24 u", volume: "Volume", sAddresses: "Adressen met saldo",
-  sConnections: "Verbindingen", netConnSub: "{v} hieronder vermeld · {h} Lunarium-servers", mempool: "Mempool",
+  sConnections: "Verbindingen", kindTipPos: "Proof of Stake: blok gemaakt door staking — {s} XLN voor de staker", kindTipPow: "Proof of Work: gemined blok — {s} XLN voor de miner", kindTipMn: "en {m} XLN voor de masternode", netConnSub: "{v} hieronder vermeld · {h} Lunarium-servers", mempool: "Mempool",
   auditOkTitle: "Uitgifte 100% binnen de regel van de code", auditBadTitle: "{n} blok(ken) boven de uitgifteregel",
   auditOkText: "Elk blok tot #{h} is gecontroleerd met GetBlockValue van de core.", seeAudit: "Audit bekijken",
   latestBlocks: "Nieuwste blokken", latestTxs: "Nieuwste transacties", seeAll: "Alles bekijken", bigMoves: "Grote bewegingen",

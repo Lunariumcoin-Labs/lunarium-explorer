@@ -11,7 +11,7 @@ export default {
   sHeight: "Высота", lastBlock: "Последний блок", sSupply: "Эмиссия", sAudited: "Сумма всех выходов, проверено", sPrice: "Цена",
   mcap: "Кап.", noPrice: "Цена недоступна", sMasternodes: "Мастерноды", sDifficulty: "Сложность", sHashrate: "Хешрейт",
   sBlockTime: "Время блока", sTarget: "Среднее за 100 блоков · цель 60 с", sTx24h: "Транзакции за 24 ч", volume: "Объём", sAddresses: "Адреса с балансом",
-  sConnections: "Подключения", netConnSub: "{v} в списке ниже · {h} серверов Lunarium", mempool: "Мемпул",
+  sConnections: "Подключения", kindTipPos: "Proof of Stake: блок создан стейкингом — {s} XLN стейкеру", kindTipPow: "Proof of Work: добытый блок — {s} XLN майнеру", kindTipMn: "и {m} XLN мастерноде", netConnSub: "{v} в списке ниже · {h} серверов Lunarium", mempool: "Мемпул",
   auditOkTitle: "Эмиссия на 100% соответствует правилу кода", auditBadTitle: "Блоков выше правила эмиссии: {n}",
   auditOkText: "Все блоки до №{h} сверены с функцией GetBlockValue ядра.", seeAudit: "Смотреть аудит",
   latestBlocks: "Последние блоки", latestTxs: "Последние транзакции", seeAll: "Все", bigMoves: "Крупные переводы",

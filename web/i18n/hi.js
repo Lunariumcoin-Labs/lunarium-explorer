@@ -11,7 +11,7 @@ export default {
   sHeight: "ऊँचाई", lastBlock: "पिछला ब्लॉक", sSupply: "सप्लाई", sAudited: "हर आउटपुट जोड़कर ऑडिट किया गया", sPrice: "कीमत",
   mcap: "मार्केट कैप", noPrice: "कीमत उपलब्ध नहीं", sMasternodes: "मास्टरनोड", sDifficulty: "कठिनाई", sHashrate: "हैशरेट",
   sBlockTime: "ब्लॉक समय", sTarget: "पिछले 100 का औसत · लक्ष्य 60 से.", sTx24h: "24 घंटे के लेन-देन", volume: "वॉल्यूम", sAddresses: "बैलेंस वाले पते",
-  sConnections: "कनेक्शन", netConnSub: "{v} नीचे सूचीबद्ध · {h} Lunarium सर्वर", mempool: "मेमपूल",
+  sConnections: "कनेक्शन", kindTipPos: "Proof of Stake: स्टेकिंग से बना ब्लॉक — {s} XLN स्टेक करने वाले को", kindTipPow: "Proof of Work: माइन किया गया ब्लॉक — {s} XLN माइनर को", kindTipMn: "और {m} XLN मास्टरनोड को", netConnSub: "{v} नीचे सूचीबद्ध · {h} Lunarium सर्वर", mempool: "मेमपूल",
   auditOkTitle: "जारी सिक्के 100% कोड के नियम के अनुसार", auditBadTitle: "{n} ब्लॉक जारी करने के नियम से ऊपर",
   auditOkText: "#{h} तक के सभी ब्लॉक कोर के GetBlockValue से मिलाए गए।", seeAudit: "ऑडिट देखें",
   latestBlocks: "नवीनतम ब्लॉक", latestTxs: "नवीनतम लेन-देन", seeAll: "सभी देखें", bigMoves: "बड़े ट्रांसफ़र",

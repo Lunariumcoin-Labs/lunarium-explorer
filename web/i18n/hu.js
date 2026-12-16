@@ -11,7 +11,7 @@ export default {
   sHeight: "Magasság", lastBlock: "Utolsó blokk", sSupply: "Kínálat", sAudited: "Kimenetenként összeadva és auditálva", sPrice: "Ár",
   mcap: "Piaci kap.", noPrice: "Az ár nem elérhető", sMasternodes: "Masternode-ok", sDifficulty: "Nehézség", sHashrate: "Hashrate",
   sBlockTime: "Blokkidő", sTarget: "Az utolsó 100 átlaga · cél 60 mp", sTx24h: "Tranzakciók 24 óra", volume: "Forgalom", sAddresses: "Egyenleggel rendelkező címek",
-  sConnections: "Kapcsolatok", netConnSub: "{v} lent felsorolva · {h} Lunarium-szerver", mempool: "Mempool",
+  sConnections: "Kapcsolatok", kindTipPos: "Proof of Stake: stakeléssel létrehozott blokk — {s} XLN a stakelőnek", kindTipPow: "Proof of Work: bányászott blokk — {s} XLN a bányásznak", kindTipMn: "és {m} XLN a masternode-nak", netConnSub: "{v} lent felsorolva · {h} Lunarium-szerver", mempool: "Mempool",
   auditOkTitle: "A kibocsátás 100%-ban a kód szabályán belül", auditBadTitle: "{n} blokk a kibocsátási szabály felett",
   auditOkText: "#{h}-ig minden blokkot összevetettünk a core GetBlockValue értékével.", seeAudit: "Audit megtekintése",
   latestBlocks: "Legújabb blokkok", latestTxs: "Legújabb tranzakciók", seeAll: "Összes", bigMoves: "Nagy mozgások",

@@ -11,7 +11,7 @@ export default {
   sHeight: "Korkeus", lastBlock: "Viimeisin lohko", sSupply: "Tarjonta", sAudited: "Laskettu ulostulo kerrallaan ja tarkastettu", sPrice: "Hinta",
   mcap: "Markkina-arvo", noPrice: "Hinta ei saatavilla", sMasternodes: "Masternodet", sDifficulty: "Vaikeus", sHashrate: "Hashrate",
   sBlockTime: "Lohkoaika", sTarget: "Viimeisten 100 keskiarvo · tavoite 60 s", sTx24h: "Tapahtumat 24 h", volume: "Volyymi", sAddresses: "Osoitteet, joilla on saldoa",
-  sConnections: "Yhteydet", netConnSub: "{v} listattu alla · {h} Lunarium-palvelinta", mempool: "Mempool",
+  sConnections: "Yhteydet", kindTipPos: "Proof of Stake: stakingilla luotu lohko — {s} XLN stakerille", kindTipPow: "Proof of Work: louhittu lohko — {s} XLN louhijalle", kindTipMn: "ja {m} XLN masternodelle", netConnSub: "{v} listattu alla · {h} Lunarium-palvelinta", mempool: "Mempool",
   auditOkTitle: "Liikkeeseenlasku 100 % koodin säännön mukainen", auditBadTitle: "{n} lohkoa yli liikkeeseenlaskusäännön",
   auditOkText: "Jokainen lohko #{h} asti on tarkistettu ytimen GetBlockValue-arvoa vasten.", seeAudit: "Katso tarkastus",
   latestBlocks: "Uusimmat lohkot", latestTxs: "Uusimmat tapahtumat", seeAll: "Näytä kaikki", bigMoves: "Suuret siirrot",

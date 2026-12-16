@@ -11,7 +11,7 @@ export default {
   sHeight: "Visina", lastBlock: "Zadnji blok", sSupply: "Ponuda", sAudited: "Zbrojeno izlaz po izlaz i revidirano", sPrice: "Cijena",
   mcap: "Kap.", noPrice: "Cijena nije dostupna", sMasternodes: "Masternodovi", sDifficulty: "Težina", sHashrate: "Hashrate",
   sBlockTime: "Vrijeme bloka", sTarget: "Prosjek zadnjih 100 · cilj 60 s", sTx24h: "Transakcije 24 h", volume: "Volumen", sAddresses: "Adrese sa saldom",
-  sConnections: "Veze", netConnSub: "{v} na popisu ispod · {h} Lunarium poslužitelja", mempool: "Mempool",
+  sConnections: "Veze", kindTipPos: "Proof of Stake: blok stvoren stakingom — {s} XLN za stakera", kindTipPow: "Proof of Work: iskopan blok — {s} XLN za rudara", kindTipMn: "i {m} XLN za masternode", netConnSub: "{v} na popisu ispod · {h} Lunarium poslužitelja", mempool: "Mempool",
   auditOkTitle: "Izdavanje 100 % unutar pravila koda", auditBadTitle: "{n} blok(ova) iznad pravila izdavanja",
   auditOkText: "Svaki blok do #{h} provjeren je prema GetBlockValue jezgre.", seeAudit: "Pogledaj reviziju",
   latestBlocks: "Najnoviji blokovi", latestTxs: "Najnovije transakcije", seeAll: "Prikaži sve", bigMoves: "Velika kretanja",

@@ -11,7 +11,7 @@ export default {
   sHeight: "Aukštis", lastBlock: "Paskutinis blokas", sSupply: "Pasiūla", sAudited: "Susumuota išvestis po išvesties ir patikrinta", sPrice: "Kaina",
   mcap: "Kapit.", noPrice: "Kaina nepasiekiama", sMasternodes: "Masternodai", sDifficulty: "Sudėtingumas", sHashrate: "Hashrate",
   sBlockTime: "Bloko laikas", sTarget: "Paskutinių 100 vidurkis · tikslas 60 s", sTx24h: "Operacijos per 24 val.", volume: "Apyvarta", sAddresses: "Adresai su likučiu",
-  sConnections: "Ryšiai", netConnSub: "{v} sąraše žemiau · {h} Lunarium serveriai", mempool: "Mempool",
+  sConnections: "Ryšiai", kindTipPos: "Proof of Stake: blokas sukurtas stakinant — {s} XLN stakeriui", kindTipPow: "Proof of Work: iškastas blokas — {s} XLN kasėjui", kindTipMn: "ir {m} XLN masternode", netConnSub: "{v} sąraše žemiau · {h} Lunarium serveriai", mempool: "Mempool",
   auditOkTitle: "Emisija 100 % atitinka kodo taisyklę", auditBadTitle: "{n} blok. viršija emisijos taisyklę",
   auditOkText: "Kiekvienas blokas iki #{h} patikrintas pagal branduolio GetBlockValue.", seeAudit: "Žiūrėti auditą",
   latestBlocks: "Naujausi blokai", latestTxs: "Naujausios operacijos", seeAll: "Žiūrėti viską", bigMoves: "Dideli judėjimai",
