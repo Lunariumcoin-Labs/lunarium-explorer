@@ -530,7 +530,7 @@ async function pageStake() {
       <div class="stat gold"><div class="label">${icons.coins}${t("stkcNet")}</div><div class="value">${d.networkWeight ? nf(d.networkWeight, 0) : "—"} <span class="unit">XLN</span></div><div class="sub">${t("stkcEst")}</div></div>
       <div class="stat"><div class="label">${icons.pulse}${t("stkcApr")}</div><div class="value up">${d.aprPercent != null ? nf(d.aprPercent, 2) + "%" : "—"}</div><div class="sub">${t("stkcEst")}</div></div>
       <div class="stat"><div class="label">${icons.bolt}${t("stkcReward")}</div><div class="value">${d.rewardPerStake != null ? nf(d.rewardPerStake, 2) : "—"} <span class="unit">XLN</span></div></div>`;
-  const rows = () => STAKE_AMOUNTS.map((a) => { const pd = perDayXln(a); return `<tr><td>${nf(a, 0)} XLN</td><td class="num">${every(a)}</td><td class="num">${xlnUsd(pd == null ? null : pd * 30.44)}</td><td class="num">${xlnUsd(pd == null ? null : pd * 365)}</td></tr>`; }).join("");
+  const rows = () => STAKE_AMOUNTS.map((a) => { const pd = perDayXln(a); return `<tr><td>${nf(a, 0)} XLN</td><td class="num">${every(a)}</td><td class="num">${xlnUsd(pd == null ? null : pd * 7)}</td><td class="num">${xlnUsd(pd == null ? null : pd * 30.44)}</td><td class="num">${xlnUsd(pd == null ? null : pd * 365)}</td></tr>`; }).join("");
   app.innerHTML = `<div class="page-enter">
     ${title(icons.bolt, t("stkcTitle"), t("stkcSub"))}
     <div class="stats" id="stkcTiles">${tiles()}</div>
@@ -550,10 +550,10 @@ async function pageStake() {
       <p class="soft" style="font-size:12px;padding:0 18px 14px;margin:0" id="stkcPriceNote"></p>
     </section>
     <section class="card" style="margin-top:18px"><div class="card-head"><h2>${icons.server}${t("stkcCmp")}</h2></div>
-      <div class="table-wrap"><table><thead><tr><th></th><th class="num">${t("stkcDay")}</th><th class="num">${t("stkcMonthL")}</th><th class="num">${t("stkcYear")}</th><th class="num">${t("stkcApr")}</th></tr></thead><tbody id="stkcCmp"></tbody></table></div>
+      <div class="table-wrap"><table><thead><tr><th></th><th class="num">${t("stkcDay")}</th><th class="num">${t("stkcWeek")}</th><th class="num">${t("stkcMonthL")}</th><th class="num">${t("stkcYear")}</th><th class="num">${t("stkcApr")}</th></tr></thead><tbody id="stkcCmp"></tbody></table></div>
       <p class="soft" style="font-size:12px;padding:10px 18px 14px;margin:0" id="stkcCmpNote"></p></section>
     <section class="card" style="margin-top:18px"><div class="card-head"><h2>${icons.clock || icons.pulse}${t("stkcTable")}</h2></div>
-      <div class="table-wrap"><table><thead><tr><th>${t("stkcAmount")}</th><th class="num">${t("stkcEvery")}</th><th class="num">${t("stkcMonthL")}</th><th class="num">${t("stkcYear")}</th></tr></thead><tbody id="stkcRows">${rows()}</tbody></table></div></section>
+      <div class="table-wrap"><table><thead><tr><th>${t("stkcAmount")}</th><th class="num">${t("stkcEvery")}</th><th class="num">${t("stkcWeek")}</th><th class="num">${t("stkcMonthL")}</th><th class="num">${t("stkcYear")}</th></tr></thead><tbody id="stkcRows">${rows()}</tbody></table></div></section>
     <section class="card" style="margin-top:18px"><p style="padding:16px 18px;margin:0">${t("stkcRules", { n: nf(d.stakeMinDepth || 600, 0), h: nf(hours, 0) })}</p></section>
     <p class="soft" style="font-size:12.5px;margin-top:10px">${t("stkcNote")} · <a href="/stakers" data-link>${t("stakers")}</a></p>
   </div>`;
@@ -572,7 +572,7 @@ async function pageStake() {
   const cmp = () => {
     const m = d.masternode || {};
     const stakeDay = perDayXln(m.collateral || 1000000);
-    const row = (label, perDay, apr) => `<tr><td><b>${label}</b></td><td class="num">${perDay == null ? "—" : nf(perDay, 1) + " XLN"}</td><td class="num">${perDay == null ? "—" : nf(perDay * 30.44, 0) + " XLN"}</td><td class="num">${perDay == null ? "—" : nf(perDay * 365, 0) + " XLN"}</td><td class="num up">${apr == null ? "—" : nf(apr, 2) + "%"}</td></tr>`;
+    const row = (label, perDay, apr) => `<tr><td><b>${label}</b></td><td class="num">${perDay == null ? "—" : nf(perDay, 1) + " XLN"}</td><td class="num">${perDay == null ? "—" : nf(perDay * 7, 0) + " XLN"}</td><td class="num">${perDay == null ? "—" : nf(perDay * 30.44, 0) + " XLN"}</td><td class="num">${perDay == null ? "—" : nf(perDay * 365, 0) + " XLN"}</td><td class="num up">${apr == null ? "—" : nf(apr, 2) + "%"}</td></tr>`;
     const tb = $("#stkcCmp"); if (tb) tb.innerHTML = row(t("stkcCmpMn"), m.perDay, m.aprPercent) + row(t("stkcCmpStake"), stakeDay, d.aprPercent);
     const nt = $("#stkcCmpNote"); if (nt) nt.textContent = t("stkcCmpNote", { m: nf(m.paid24h || 0, 0) });
   };
