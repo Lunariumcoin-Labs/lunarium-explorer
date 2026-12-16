@@ -33,7 +33,7 @@ export default {
   masternodes: "Masternode'lar", mnSub: "XLN ağındaki masternode'ların canlı listesi", total: "Toplam", enabled: "Etkin", mnReward: "Ödül",
   mnRewardSub: "her bloğun ödülü bir masternode'a gider", mnList: "Masternode listesi", filterMn: "Adres, teminat veya duruma göre filtrele",
   updated: "Güncellendi", protocols: "Protokoller",
-  richlist: "Zenginler listesi", richSub: "{s} arzındaki en büyük 100 bakiye", distribution: "Arz dağılımı", top: "İlk",
+  richlist: "Zenginler listesi", richSub: "{s} arzındaki en büyük 100 bakiye", richStakeTip: "Stake yapıyor — son stake {t}", richStakeNote: "MN: masternode teminatı. STAKE: adres stake yapıyor — yakın zamanda bir PoS bloğu kazandı (bakiyesi için ortalama sürenin 3 katı içinde, 48 saatten 30 güne). Etiket stake durunca kendiliğinden kalkar, bir sonraki stake ile geri gelir.", distribution: "Arz dağılımı", top: "İlk",
   networkSub: "Gezgine bağlı düğümler, sürümler ve ülkeler", versions: "Ağdaki sürümler", peers: "düğüm", connectedPeers: "Bağlı düğümler",
   node: "Düğüm", country: "Ülke", protocol: "Protokol", height: "Yükseklik",
   movement: "Hareketler", movementSub: "Büyük transferler, en yeniden eskiye", recipients: "Alıcılar",

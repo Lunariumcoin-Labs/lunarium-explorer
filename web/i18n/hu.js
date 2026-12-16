@@ -33,7 +33,7 @@ export default {
   masternodes: "Masternode-ok", mnSub: "Az XLN hálózat masternode-jainak élő listája", total: "Összesen", enabled: "Aktív", mnReward: "Jutalom",
   mnRewardSub: "minden blokkból egy masternode-é", mnList: "Masternode-lista", filterMn: "Szűrés cím, fedezet vagy állapot szerint",
   updated: "Frissítve", protocols: "Protokollok",
-  richlist: "Leggazdagabbak", richSub: "A 100 legnagyobb egyenleg {s} kínálatból", distribution: "A kínálat eloszlása", top: "Top",
+  richlist: "Leggazdagabbak", richSub: "A 100 legnagyobb egyenleg {s} kínálatból", richStakeTip: "Stake-el — utolsó stake {t}", richStakeNote: "MN: masternode-fedezet. STAKE: a cím stake-el — nemrég nyert egy PoS blokkot (az egyenlegéhez tartozó átlagidő 3-szorosán belül, 48 órától 30 napig). A jelzés magától eltűnik, ha abbahagyja, és a következő stake-kel visszajön.", distribution: "A kínálat eloszlása", top: "Top",
   networkSub: "A böngészőhöz kapcsolódó csomópontok, verziók és országok", versions: "Verziók a hálózaton", peers: "csomópont", connectedPeers: "Kapcsolódó csomópontok",
   node: "Csomópont", country: "Ország", protocol: "Protokoll", height: "Magasság",
   movement: "Mozgások", movementSub: "Nagy átutalások, a legújabbal kezdve", recipients: "Címzettek",

@@ -33,7 +33,7 @@ export default {
   masternodes: "Masternodes", mnSub: "Lista en vivo de los masternodes de la red XLN", total: "Total", enabled: "Activos", mnReward: "Recompensa",
   mnRewardSub: "de cada bloque va a un masternode", mnList: "Lista de masternodes", filterMn: "Filtrar por dirección, colateral o estado",
   updated: "Actualizado", protocols: "Protocolos",
-  richlist: "Rich list", richSub: "Los 100 mayores saldos de una oferta de {s}", distribution: "Distribución de la oferta", top: "Top",
+  richlist: "Rich list", richSub: "Los 100 mayores saldos de una oferta de {s}", richStakeTip: "Haciendo stake — último stake el {t}", richStakeNote: "MN: colateral de masternode. STAKE: la dirección está haciendo stake — ganó un bloque PoS hace poco (dentro de 3× el tiempo medio para su saldo, de 48 h a 30 días). La etiqueta desaparece sola cuando deja de hacer stake y vuelve con su próximo stake.", distribution: "Distribución de la oferta", top: "Top",
   networkSub: "Nodos conectados al explorador, versiones y países", versions: "Versiones en la red", peers: "nodos", connectedPeers: "Nodos conectados",
   node: "Nodo", country: "País", protocol: "Protocolo", height: "Altura",
   movement: "Movimientos", movementSub: "Grandes transferencias, las más recientes primero", recipients: "Destinatarios",

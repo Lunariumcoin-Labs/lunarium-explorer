@@ -33,7 +33,7 @@ export default {
   masternodes: "Masternodai", mnSub: "Tiesioginis XLN tinklo masternodų sąrašas", total: "Iš viso", enabled: "Įjungti", mnReward: "Atlygis",
   mnRewardSub: "iš kiekvieno bloko atitenka masternodui", mnList: "Masternodų sąrašas", filterMn: "Filtruoti pagal adresą, užstatą arba būseną",
   updated: "Atnaujinta", protocols: "Protokolai",
-  richlist: "Turtingiausieji", richSub: "100 didžiausių likučių iš {s} pasiūlos", distribution: "Pasiūlos pasiskirstymas", top: "Top",
+  richlist: "Turtingiausieji", richSub: "100 didžiausių likučių iš {s} pasiūlos", richStakeTip: "Stakina — paskutinis stake {t}", richStakeNote: "MN: masternode užstatas. STAKE: adresas stakina — neseniai laimėjo PoS bloką (per 3× vidutinį laiką jo likučiui, nuo 48 val. iki 30 d.). Žymė pati dingsta, kai nustoja, ir grįžta su kitu stake.", distribution: "Pasiūlos pasiskirstymas", top: "Top",
   networkSub: "Prie naršyklės prisijungę mazgai, versijos ir šalys", versions: "Versijos tinkle", peers: "mazgai", connectedPeers: "Prisijungę mazgai",
   node: "Mazgas", country: "Šalis", protocol: "Protokolas", height: "Aukštis",
   movement: "Judėjimai", movementSub: "Dideli pervedimai, naujausi pirmi", recipients: "Gavėjai",

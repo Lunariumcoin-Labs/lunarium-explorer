@@ -33,7 +33,7 @@ export default {
   masternodes: "主节点", mnSub: "XLN 网络主节点实时列表", total: "总数", enabled: "活跃", mnReward: "奖励",
   mnRewardSub: "每个区块奖励归主节点", mnList: "主节点列表", filterMn: "按地址、抵押或状态筛选",
   updated: "更新于", protocols: "协议",
-  richlist: "富豪榜", richSub: "供应量 {s} 中余额最大的 100 个地址", distribution: "供应分布", top: "前",
+  richlist: "富豪榜", richSub: "供应量 {s} 中余额最大的 100 个地址", richStakeTip: "正在 stake — 最近一次 stake {t}", richStakeNote: "MN：主节点抵押。STAKE：该地址正在 stake — 最近赢得过 PoS 区块（在其余额平均时间的 3 倍以内，48 小时至 30 天）。停止 stake 后标签会自动消失，下次 stake 时再出现。", distribution: "供应分布", top: "前",
   networkSub: "连接到浏览器的节点、版本和国家", versions: "网络中的版本", peers: "个节点", connectedPeers: "已连接节点",
   node: "节点", country: "国家", protocol: "协议", height: "高度",
   movement: "大额转账", movementSub: "大额转账，最新的在前", recipients: "接收方",

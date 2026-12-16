@@ -33,7 +33,7 @@ export default {
   masternodes: "主節點", mnSub: "XLN 網路主節點即時清單", total: "總計", enabled: "啟用中", mnReward: "獎勵",
   mnRewardSub: "每個區塊的獎勵歸主節點", mnList: "主節點清單", filterMn: "依地址、抵押或狀態篩選",
   updated: "已更新", protocols: "協定",
-  richlist: "富豪榜", richSub: "在 {s} 供應量中前 100 大餘額", distribution: "供應量分布", top: "前",
+  richlist: "富豪榜", richSub: "在 {s} 供應量中前 100 大餘額", richStakeTip: "正在 stake — 最近一次 stake {t}", richStakeNote: "MN：主節點抵押。STAKE：該地址正在 stake — 最近贏得過 PoS 區塊（在其餘額平均時間的 3 倍以內，48 小時至 30 天）。停止 stake 後標籤會自動消失，下次 stake 時再出現。", distribution: "供應量分布", top: "前",
   networkSub: "連線到瀏覽器的節點、版本與國家", versions: "網路上的版本", peers: "個節點", connectedPeers: "已連線節點",
   node: "節點", country: "國家", protocol: "協定", height: "高度",
   movement: "大額轉移", movementSub: "大額轉帳，最新的在前", recipients: "收款方",

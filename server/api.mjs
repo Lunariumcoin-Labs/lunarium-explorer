@@ -62,6 +62,8 @@ export function createApi({ db, rpc, live, aliases }) {
     mnRewards: big("SELECT COUNT(*) AS c, COALESCE(SUM(mn_amount), 0) AS s, MAX(height) AS last FROM blocks WHERE mn_payee = ?"),
     firstSince: q("SELECT COALESCE(MIN(height), 0) AS h FROM blocks WHERE height > ? AND time >= ?"), // bounded by height: no index on time
     mnPays24h: q("SELECT mn_payee AS a, COUNT(*) AS c FROM blocks WHERE height > ? AND mn_payee IS NOT NULL GROUP BY mn_payee"),
+    lastStakeOf: q("SELECT height, time FROM blocks WHERE staker = ? ORDER BY height DESC LIMIT 1"),
+    posDiffRecent: q("SELECT AVG(difficulty) AS d FROM (SELECT difficulty FROM blocks WHERE kind = 'pos' ORDER BY height DESC LIMIT 120)"),
     mnLastPaid: q("SELECT height, time FROM blocks WHERE mn_payee = ? ORDER BY height DESC LIMIT 1"),
     stakeRewards: big("SELECT COUNT(*) AS c, COALESCE(SUM(minted - COALESCE(mn_amount, 0)), 0) AS s, MAX(height) AS last FROM blocks WHERE staker = ?"),
     rich: q("SELECT address, balance, CAST(received AS TEXT) AS received, CAST(sent AS TEXT) AS sent, tx_count, last_height FROM addresses ORDER BY balance DESC LIMIT ?"),
@@ -319,12 +321,27 @@ export function createApi({ db, rpc, live, aliases }) {
     const top100 = sumRange(0, 100);
     ranges.push({ from: 101, to: null, total: xln(total - top100), percent: pct(total - top100) });
     const mnAddrs = new Set(live.state.masternodes.map((m) => canonicalAddress(m.addr)));
+    // "staking" badge, from the chain: the address produced a PoS block recently. "Recently" depends on its
+    // balance: 3 times the average time its balance takes to win a stake at the current difficulty
+    // (src/kernel.cpp rule, as on /stake), never less than 48 h nor more than 30 days. It switches off by
+    // itself when the address stops staking and on again with its next stake.
+    const dPos = Number(st.posDiffRecent.get()?.d) || 0;
+    const perXlnDay = dPos > 0 ? ((0xffff * 1e8) / (100 * dPos * 2 ** 48)) * 5760 : 0;
+    const tipTime = Number(st.tip.get()?.time) || Math.floor(Date.now() / 1000);
+    const stakingInfo = (r) => {
+      const last = st.lastStakeOf.get(r.address);
+      if (!last) return { staking: false, lastStake: null };
+      const bal = Number(r.balance) / 1e8;
+      const expected = perXlnDay > 0 && bal > 0 ? 86400 / (perXlnDay * bal) : Infinity;
+      const windowSec = Math.min(30 * 86400, Math.max(48 * 3600, 3 * expected));
+      return { staking: tipTime - Number(last.time) <= windowSec, lastStake: { height: Number(last.height), time: Number(last.time) } };
+    };
     richCache = {
       at: Date.now(),
       v: {
         supply: xln(total),
         distribution: ranges,
-        top: top.map((r, i) => ({ rank: i + 1, address: r.address, balance: xln(r.balance), percent: pct(BigInt(r.balance)), received: xln(r.received), sent: xln(r.sent), txCount: r.tx_count, lastHeight: r.last_height, masternode: mnAddrs.has(r.address) })),
+        top: top.map((r, i) => ({ rank: i + 1, address: r.address, balance: xln(r.balance), percent: pct(BigInt(r.balance)), received: xln(r.received), sent: xln(r.sent), txCount: r.tx_count, lastHeight: r.last_height, masternode: mnAddrs.has(r.address), ...stakingInfo(r) })),
       },
     };
     return richCache.v;

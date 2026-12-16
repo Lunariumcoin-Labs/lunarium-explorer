@@ -33,7 +33,7 @@ export default {
   masternodes: "Masternode", mnSub: "Daftar langsung masternode jaringan XLN", total: "Total", enabled: "Aktif", mnReward: "Hadiah",
   mnRewardSub: "dari setiap blok diberikan ke masternode", mnList: "Daftar masternode", filterMn: "Saring berdasarkan alamat, jaminan, atau status",
   updated: "Diperbarui", protocols: "Protokol",
-  richlist: "Daftar terkaya", richSub: "100 saldo terbesar dari pasokan {s}", distribution: "Distribusi pasokan", top: "Top",
+  richlist: "Daftar terkaya", richSub: "100 saldo terbesar dari pasokan {s}", richStakeTip: "Sedang stake — stake terakhir {t}", richStakeNote: "MN: jaminan masternode. STAKE: alamat ini sedang stake — baru saja memenangkan blok PoS (dalam 3× waktu rata-rata untuk saldonya, 48 jam hingga 30 hari). Label hilang sendiri saat berhenti stake dan kembali pada stake berikutnya.", distribution: "Distribusi pasokan", top: "Top",
   networkSub: "Node yang terhubung ke penjelajah, versi, dan negara", versions: "Versi di jaringan", peers: "node", connectedPeers: "Node terhubung",
   node: "Node", country: "Negara", protocol: "Protokol", height: "Tinggi",
   movement: "Pergerakan", movementSub: "Transfer besar, terbaru lebih dulu", recipients: "Penerima",

@@ -557,8 +557,9 @@ async function pageRichlist() {
       ${r.distribution.map((d) => `<div class="dist-row"><div>${d.to ? `${t("top")} ${d.from}–${d.to}` : `${d.from}+`}</div><div class="dist-bar" title="${nf(d.percent, 2)}%"><span style="width:${Math.max(0.5, d.percent)}%"></span></div><div class="num">${nf(d.percent, 2)}% · ${amount(d.total, { maxDec: 0 })}</div></div>`).join("")}
       <div style="height:10px"></div></section>
     <section class="card" style="margin-top:18px"><div class="table-wrap"><table><thead><tr><th>#</th><th>${t("address")}</th><th class="num">${t("balance")}</th><th class="num hide-sm">%</th><th class="num hide-sm">${t("txs")}</th></tr></thead><tbody>
-      ${r.top.map((x) => `<tr><td class="soft">${x.rank}</td><td>${addrLink(x.address, 14)} ${x.masternode ? `<span class="pill mn">MN</span>` : ""}</td><td class="num">${amount(x.balance)}</td><td class="num hide-sm">${nf(x.percent, 2)}%</td><td class="num hide-sm muted">${nf(x.txCount, 0)}</td></tr>`).join("")}
-    </tbody></table></div></section></div>`;
+      ${r.top.map((x) => `<tr><td class="soft">${x.rank}</td><td>${addrLink(x.address, 14)} ${x.masternode ? `<span class="pill mn">MN</span>` : ""} ${x.staking ? `<span class="pill stake" title="${esc(t("richStakeTip", { t: x.lastStake ? date(x.lastStake.time) : "—" }))}">STAKE</span>` : ""}</td><td class="num">${amount(x.balance)}</td><td class="num hide-sm">${nf(x.percent, 2)}%</td><td class="num hide-sm muted">${nf(x.txCount, 0)}</td></tr>`).join("")}
+    </tbody></table></div></section>
+    <p class="soft" style="font-size:12.5px;margin-top:10px">${t("richStakeNote")}</p></div>`;
 }
 
 async function pageNetwork() {

@@ -33,7 +33,7 @@ export default {
   masternodes: "Masternodes", mnSub: "Liste en direct des masternodes du réseau XLN", total: "Total", enabled: "Actifs", mnReward: "Récompense",
   mnRewardSub: "de chaque bloc va à un masternode", mnList: "Liste des masternodes", filterMn: "Filtrer par adresse, collatéral ou statut",
   updated: "Mis à jour", protocols: "Protocoles",
-  richlist: "Classement des soldes", richSub: "Les 100 plus gros soldes sur une offre de {s}", distribution: "Répartition de l'offre", top: "Top",
+  richlist: "Classement des soldes", richSub: "Les 100 plus gros soldes sur une offre de {s}", richStakeTip: "En stake — dernier stake le {t}", richStakeNote: "MN : collatéral de masternode. STAKE : l'adresse fait du stake — elle a gagné un bloc PoS récemment (dans 3× le temps moyen pour son solde, de 48 h à 30 jours). Le badge disparaît tout seul quand elle arrête et revient à son prochain stake.", distribution: "Répartition de l'offre", top: "Top",
   networkSub: "Nœuds connectés à l'explorateur, versions et pays", versions: "Versions sur le réseau", peers: "nœuds", connectedPeers: "Nœuds connectés",
   node: "Nœud", country: "Pays", protocol: "Protocole", height: "Hauteur",
   movement: "Mouvements", movementSub: "Gros transferts, du plus récent au plus ancien", recipients: "Destinataires",

@@ -33,7 +33,7 @@ export default {
   masternodes: "Masternoder", mnSub: "Live-liste over XLN-netværkets masternoder", total: "I alt", enabled: "Aktive", mnReward: "Belønning",
   mnRewardSub: "af hver blok går til en masternode", mnList: "Liste over masternoder", filterMn: "Filtrér efter adresse, sikkerhed eller status",
   updated: "Opdateret", protocols: "Protokoller",
-  richlist: "Rigeste liste", richSub: "De 100 største saldi af et udbud på {s}", distribution: "Fordeling af udbuddet", top: "Top",
+  richlist: "Rigeste liste", richSub: "De 100 største saldi af et udbud på {s}", richStakeTip: "Staker — seneste stake {t}", richStakeNote: "MN: masternode-sikkerhed. STAKE: adressen staker — den har vundet en PoS-blok for nylig (inden for 3× gennemsnitstiden for dens saldo, 48 t til 30 dage). Mærket forsvinder af sig selv, når den stopper, og kommer igen ved næste stake.", distribution: "Fordeling af udbuddet", top: "Top",
   networkSub: "Noder forbundet til stifinderen, versioner og lande", versions: "Versioner på netværket", peers: "noder", connectedPeers: "Forbundne noder",
   node: "Node", country: "Land", protocol: "Protokol", height: "Højde",
   movement: "Bevægelser", movementSub: "Store overførsler, nyeste først", recipients: "Modtagere",

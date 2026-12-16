@@ -33,7 +33,7 @@ export default {
   masternodes: "Masternoder", mnSub: "Livelista över XLN-nätverkets masternoder", total: "Totalt", enabled: "Aktiva", mnReward: "Belöning",
   mnRewardSub: "av varje block går till en masternod", mnList: "Lista över masternoder", filterMn: "Filtrera på adress, säkerhet eller status",
   updated: "Uppdaterad", protocols: "Protokoll",
-  richlist: "Rikaste listan", richSub: "De 100 största saldona av ett utbud på {s}", distribution: "Fördelning av utbudet", top: "Topp",
+  richlist: "Rikaste listan", richSub: "De 100 största saldona av ett utbud på {s}", richStakeTip: "Stakar — senaste stake {t}", richStakeNote: "MN: masternode-säkerhet. STAKE: adressen stakar — den vann nyligen ett PoS-block (inom 3× genomsnittstiden för dess saldo, 48 h till 30 dagar). Märket försvinner av sig självt när den slutar och kommer tillbaka vid nästa stake.", distribution: "Fördelning av utbudet", top: "Topp",
   networkSub: "Noder anslutna till utforskaren, versioner och länder", versions: "Versioner i nätverket", peers: "noder", connectedPeers: "Anslutna noder",
   node: "Nod", country: "Land", protocol: "Protokoll", height: "Höjd",
   movement: "Rörelser", movementSub: "Stora överföringar, nyaste först", recipients: "Mottagare",

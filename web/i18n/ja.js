@@ -33,7 +33,7 @@ export default {
   masternodes: "マスターノード", mnSub: "XLN ネットワークのマスターノード一覧（ライブ）", total: "合計", enabled: "稼働中", mnReward: "報酬",
   mnRewardSub: "各ブロックの報酬はマスターノードへ", mnList: "マスターノード一覧", filterMn: "アドレス・担保・状態で絞り込み",
   updated: "更新", protocols: "プロトコル",
-  richlist: "保有者ランキング", richSub: "供給量 {s} のうち残高上位 100 件", distribution: "供給量の分布", top: "上位",
+  richlist: "保有者ランキング", richSub: "供給量 {s} のうち残高上位 100 件", richStakeTip: "ステーク中 — 最終ステーク {t}", richStakeNote: "MN: マスターノードの担保。STAKE: このアドレスはステーク中です — 最近 PoS ブロックを獲得しました（残高に対する平均時間の 3 倍以内、48 時間〜30 日）。ステークをやめると自動で消え、次のステークで再び表示されます。", distribution: "供給量の分布", top: "上位",
   networkSub: "エクスプローラーに接続中のノード、バージョン、国", versions: "ネットワーク上のバージョン", peers: "ノード", connectedPeers: "接続中のノード",
   node: "ノード", country: "国", protocol: "プロトコル", height: "高さ",
   movement: "大口送金", movementSub: "大口の送金（新しい順）", recipients: "受取人数",

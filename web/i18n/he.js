@@ -33,7 +33,7 @@ export default {
   masternodes: "מאסטרנודים", mnSub: "רשימה חיה של המאסטרנודים ברשת XLN", total: "סה״כ", enabled: "פעילים", mnReward: "תגמול",
   mnRewardSub: "מכל בלוק הולך למאסטרנוד", mnList: "רשימת מאסטרנודים", filterMn: "סינון לפי כתובת, בטוחה או מצב",
   updated: "עודכן", protocols: "פרוטוקולים",
-  richlist: "רשימת העשירים", richSub: "100 היתרות הגדולות מתוך היצע של {s}", distribution: "התפלגות ההיצע", top: "טופ",
+  richlist: "רשימת העשירים", richSub: "100 היתרות הגדולות מתוך היצע של {s}", richStakeTip: "עושה סטייק — סטייק אחרון {t}", richStakeNote: "MN: בטחונות מאסטרנוד. STAKE: הכתובת עושה סטייק — זכתה לאחרונה בבלוק PoS (בתוך פי 3 מהזמן הממוצע ליתרה שלה, 48 שעות עד 30 יום). התג נעלם לבד כשהיא מפסיקה וחוזר עם הסטייק הבא.", distribution: "התפלגות ההיצע", top: "טופ",
   networkSub: "צמתים המחוברים לסייר, גרסאות ומדינות", versions: "גרסאות ברשת", peers: "צמתים", connectedPeers: "צמתים מחוברים",
   node: "צומת", country: "מדינה", protocol: "פרוטוקול", height: "גובה",
   movement: "העברות גדולות", movementSub: "העברות גדולות, החדשות קודם", recipients: "נמענים",

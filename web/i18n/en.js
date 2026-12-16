@@ -33,7 +33,7 @@ export default {
   masternodes: "Masternodes", mnSub: "Live list of the XLN network's masternodes", total: "Total", enabled: "Enabled", mnReward: "Reward",
   mnRewardSub: "of every block goes to a masternode", mnList: "Masternode list", filterMn: "Filter by address, collateral or status",
   updated: "Updated", protocols: "Protocols",
-  richlist: "Rich list", richSub: "The 100 largest balances of a {s} supply", distribution: "Supply distribution", top: "Top",
+  richlist: "Rich list", richSub: "The 100 largest balances of a {s} supply", richStakeTip: "Staking — last stake {t}", richStakeNote: "MN: masternode collateral. STAKE: the address is staking — it won a PoS block recently (within 3× the average time for its balance, 48 h to 30 days). The badge goes away by itself when it stops staking and comes back with its next stake.", distribution: "Supply distribution", top: "Top",
   networkSub: "Nodes connected to the explorer, versions and countries", versions: "Versions on the network", peers: "nodes", connectedPeers: "Connected nodes",
   node: "Node", country: "Country", protocol: "Protocol", height: "Height",
   movement: "Movement", movementSub: "Large transfers, most recent first", recipients: "Recipients",

@@ -33,7 +33,7 @@ export default {
   masternodes: "마스터노드", mnSub: "XLN 네트워크 마스터노드 실시간 목록", total: "전체", enabled: "활성", mnReward: "보상",
   mnRewardSub: "매 블록의 보상이 마스터노드에게 갑니다", mnList: "마스터노드 목록", filterMn: "주소, 담보 또는 상태로 필터",
   updated: "업데이트됨", protocols: "프로토콜",
-  richlist: "부자 순위", richSub: "총 공급량 {s} 중 상위 100개 잔액", distribution: "공급량 분포", top: "상위",
+  richlist: "부자 순위", richSub: "총 공급량 {s} 중 상위 100개 잔액", richStakeTip: "스테이킹 중 — 마지막 스테이크 {t}", richStakeNote: "MN: 마스터노드 담보. STAKE: 이 주소는 스테이킹 중입니다 — 최근 PoS 블록을 얻었습니다(잔액 기준 평균 시간의 3배 이내, 48시간~30일). 스테이킹을 멈추면 자동으로 사라지고 다음 스테이크 때 다시 표시됩니다.", distribution: "공급량 분포", top: "상위",
   networkSub: "익스플로러에 연결된 노드, 버전 및 국가", versions: "네트워크의 버전", peers: "노드", connectedPeers: "연결된 노드",
   node: "노드", country: "국가", protocol: "프로토콜", height: "높이",
   movement: "대규모 이동", movementSub: "대규모 송금, 최신순", recipients: "수신자",

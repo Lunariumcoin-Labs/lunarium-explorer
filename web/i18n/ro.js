@@ -33,7 +33,7 @@ export default {
   masternodes: "Masternoduri", mnSub: "Lista în direct a masternodurilor rețelei XLN", total: "Total", enabled: "Active", mnReward: "Recompensă",
   mnRewardSub: "din fiecare bloc merge la un masternod", mnList: "Lista masternodurilor", filterMn: "Filtrează după adresă, garanție sau stare",
   updated: "Actualizat", protocols: "Protocoale",
-  richlist: "Clasamentul celor bogați", richSub: "Cele mai mari 100 de solduri dintr-o ofertă de {s}", distribution: "Distribuția ofertei", top: "Top",
+  richlist: "Clasamentul celor bogați", richSub: "Cele mai mari 100 de solduri dintr-o ofertă de {s}", richStakeTip: "Face stake — ultimul stake {t}", richStakeNote: "MN: colateral de masternode. STAKE: adresa face stake — a câștigat recent un bloc PoS (în 3× timpul mediu pentru soldul ei, de la 48 h la 30 de zile). Eticheta dispare singură când se oprește și revine la următorul stake.", distribution: "Distribuția ofertei", top: "Top",
   networkSub: "Noduri conectate la explorator, versiuni și țări", versions: "Versiuni în rețea", peers: "noduri", connectedPeers: "Noduri conectate",
   node: "Nod", country: "Țară", protocol: "Protocol", height: "Înălțime",
   movement: "Mișcări", movementSub: "Transferuri mari, cele mai recente primele", recipients: "Destinatari",

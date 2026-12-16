@@ -33,7 +33,7 @@ export default {
   masternodes: "Masternodet", mnSub: "XLN-verkon masternodejen reaaliaikainen luettelo", total: "Yhteensä", enabled: "Käytössä", mnReward: "Palkkio",
   mnRewardSub: "jokaisesta lohkosta menee masternodelle", mnList: "Masternodeluettelo", filterMn: "Suodata osoitteen, vakuuden tai tilan mukaan",
   updated: "Päivitetty", protocols: "Protokollat",
-  richlist: "Rikkaimmat", richSub: "100 suurinta saldoa {s} tarjonnasta", distribution: "Tarjonnan jakauma", top: "Top",
+  richlist: "Rikkaimmat", richSub: "100 suurinta saldoa {s} tarjonnasta", richStakeTip: "Stakaa — viimeisin stake {t}", richStakeNote: "MN: masternoden vakuus. STAKE: osoite stakaa — se voitti hiljattain PoS-lohkon (3× sen saldon keskiajan sisällä, 48 h – 30 päivää). Merkki poistuu itsestään, kun stakaus loppuu, ja palaa seuraavan staken myötä.", distribution: "Tarjonnan jakauma", top: "Top",
   networkSub: "Selaimeen yhdistetyt solmut, versiot ja maat", versions: "Versiot verkossa", peers: "solmua", connectedPeers: "Yhdistetyt solmut",
   node: "Solmu", country: "Maa", protocol: "Protokolla", height: "Korkeus",
   movement: "Siirrot", movementSub: "Suuret siirrot, uusin ensin", recipients: "Vastaanottajat",

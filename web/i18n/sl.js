@@ -33,7 +33,7 @@ export default {
   masternodes: "Masternodi", mnSub: "Seznam masternodov omrežja XLN v živo", total: "Skupaj", enabled: "Aktivni", mnReward: "Nagrada",
   mnRewardSub: "vsakega bloka gre masternodu", mnList: "Seznam masternodov", filterMn: "Filtriraj po naslovu, zavarovanju ali stanju",
   updated: "Posodobljeno", protocols: "Protokoli",
-  richlist: "Najbogatejši", richSub: "100 največjih stanj od ponudbe {s}", distribution: "Porazdelitev ponudbe", top: "Top",
+  richlist: "Najbogatejši", richSub: "100 največjih stanj od ponudbe {s}", richStakeTip: "Staka — zadnji stake {t}", richStakeNote: "MN: zavarovanje masternoda. STAKE: naslov staka — nedavno je osvojil blok PoS (v 3× povprečnem času za njegovo stanje, od 48 h do 30 dni). Oznaka sama izgine, ko preneha, in se vrne z naslednjim stakom.", distribution: "Porazdelitev ponudbe", top: "Top",
   networkSub: "Vozlišča, povezana z raziskovalcem, različice in države", versions: "Različice v omrežju", peers: "vozlišč", connectedPeers: "Povezana vozlišča",
   node: "Vozlišče", country: "Država", protocol: "Protokol", height: "Višina",
   movement: "Premiki", movementSub: "Veliki prenosi, najnovejši najprej", recipients: "Prejemniki",

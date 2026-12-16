@@ -33,7 +33,7 @@ export default {
   masternodes: "Masternodes", mnSub: "Live lijst van de masternodes van het XLN-netwerk", total: "Totaal", enabled: "Actief", mnReward: "Beloning",
   mnRewardSub: "van elk blok gaat naar een masternode", mnList: "Lijst van masternodes", filterMn: "Filter op adres, onderpand of status",
   updated: "Bijgewerkt", protocols: "Protocollen",
-  richlist: "Rijkenlijst", richSub: "De 100 grootste saldi van een voorraad van {s}", distribution: "Verdeling van de voorraad", top: "Top",
+  richlist: "Rijkenlijst", richSub: "De 100 grootste saldi van een voorraad van {s}", richStakeTip: "Staket — laatste stake {t}", richStakeNote: "MN: masternode-onderpand. STAKE: het adres staket — het won onlangs een PoS-blok (binnen 3× de gemiddelde tijd voor zijn saldo, 48 u tot 30 dagen). Het label verdwijnt vanzelf als het stopt en komt terug bij de volgende stake.", distribution: "Verdeling van de voorraad", top: "Top",
   networkSub: "Nodes verbonden met de explorer, versies en landen", versions: "Versies op het netwerk", peers: "nodes", connectedPeers: "Verbonden nodes",
   node: "Node", country: "Land", protocol: "Protocol", height: "Hoogte",
   movement: "Bewegingen", movementSub: "Grote overboekingen, nieuwste eerst", recipients: "Ontvangers",

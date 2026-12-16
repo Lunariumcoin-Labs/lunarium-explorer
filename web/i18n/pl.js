@@ -33,7 +33,7 @@ export default {
   masternodes: "Masternody", mnSub: "Lista masternodów sieci XLN na żywo", total: "Łącznie", enabled: "Aktywne", mnReward: "Nagroda",
   mnRewardSub: "z każdego bloku trafia do masternode", mnList: "Lista masternodów", filterMn: "Filtruj po adresie, zabezpieczeniu lub statusie",
   updated: "Zaktualizowano", protocols: "Protokoły",
-  richlist: "Lista najbogatszych", richSub: "100 największych sald przy podaży {s}", distribution: "Rozkład podaży", top: "Top",
+  richlist: "Lista najbogatszych", richSub: "100 największych sald przy podaży {s}", richStakeTip: "Stakuje — ostatni stake {t}", richStakeNote: "MN: zabezpieczenie masternode'a. STAKE: adres stakuje — niedawno wygrał blok PoS (w ciągu 3× średniego czasu dla jego salda, od 48 h do 30 dni). Oznaczenie znika samo, gdy przestaje stakować, i wraca przy następnym stake.", distribution: "Rozkład podaży", top: "Top",
   networkSub: "Węzły połączone z eksploratorem, wersje i kraje", versions: "Wersje w sieci", peers: "węzłów", connectedPeers: "Połączone węzły",
   node: "Węzeł", country: "Kraj", protocol: "Protokół", height: "Wysokość",
   movement: "Ruchy", movementSub: "Duże przelewy, od najnowszych", recipients: "Odbiorcy",

@@ -33,7 +33,7 @@ export default {
   masternodes: "Masternodes", mnSub: "Ζωντανή λίστα των masternodes του δικτύου XLN", total: "Σύνολο", enabled: "Ενεργά", mnReward: "Ανταμοιβή",
   mnRewardSub: "κάθε μπλοκ πηγαίνει σε ένα masternode", mnList: "Λίστα masternodes", filterMn: "Φιλτράρισμα κατά διεύθυνση, εγγύηση ή κατάσταση",
   updated: "Ενημερώθηκε", protocols: "Πρωτόκολλα",
-  richlist: "Οι πλουσιότεροι", richSub: "Τα 100 μεγαλύτερα υπόλοιπα από προσφορά {s}", distribution: "Κατανομή της προσφοράς", top: "Top",
+  richlist: "Οι πλουσιότεροι", richSub: "Τα 100 μεγαλύτερα υπόλοιπα από προσφορά {s}", richStakeTip: "Κάνει stake — τελευταίο stake {t}", richStakeNote: "MN: εγγύηση masternode. STAKE: η διεύθυνση κάνει stake — κέρδισε πρόσφατα ένα μπλοκ PoS (εντός 3× του μέσου χρόνου για το υπόλοιπό της, 48 ώρες έως 30 ημέρες). Η ένδειξη φεύγει μόνη της όταν σταματήσει και επιστρέφει στο επόμενο stake.", distribution: "Κατανομή της προσφοράς", top: "Top",
   networkSub: "Κόμβοι συνδεδεμένοι στον εξερευνητή, εκδόσεις και χώρες", versions: "Εκδόσεις στο δίκτυο", peers: "κόμβοι", connectedPeers: "Συνδεδεμένοι κόμβοι",
   node: "Κόμβος", country: "Χώρα", protocol: "Πρωτόκολλο", height: "Ύψος",
   movement: "Κινήσεις", movementSub: "Μεγάλες μεταφορές, πρώτα οι πιο πρόσφατες", recipients: "Παραλήπτες",

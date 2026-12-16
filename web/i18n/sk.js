@@ -33,7 +33,7 @@ export default {
   masternodes: "Masternody", mnSub: "Živý zoznam masternodov siete XLN", total: "Spolu", enabled: "Aktívne", mnReward: "Odmena",
   mnRewardSub: "z každého bloku ide masternodu", mnList: "Zoznam masternodov", filterMn: "Filtrovať podľa adresy, kolaterálu alebo stavu",
   updated: "Aktualizované", protocols: "Protokoly",
-  richlist: "Rebríček najbohatších", richSub: "100 najväčších zostatkov zo zásoby {s}", distribution: "Rozdelenie zásoby", top: "Top",
+  richlist: "Rebríček najbohatších", richSub: "100 najväčších zostatkov zo zásoby {s}", richStakeTip: "Stakuje — posledný stake {t}", richStakeNote: "MN: kolaterál masternodu. STAKE: adresa stakuje — nedávno vyhrala PoS blok (do 3× priemerného času pre jej zostatok, 48 h až 30 dní). Štítok sám zmizne, keď prestane, a vráti sa s ďalším stake.", distribution: "Rozdelenie zásoby", top: "Top",
   networkSub: "Uzly pripojené k prieskumníku, verzie a krajiny", versions: "Verzie v sieti", peers: "uzlov", connectedPeers: "Pripojené uzly",
   node: "Uzol", country: "Krajina", protocol: "Protokol", height: "Výška",
   movement: "Pohyby", movementSub: "Veľké prevody, najnovšie ako prvé", recipients: "Príjemcovia",

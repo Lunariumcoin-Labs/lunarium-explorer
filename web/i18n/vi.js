@@ -33,7 +33,7 @@ export default {
   masternodes: "Masternode", mnSub: "Danh sách trực tiếp các masternode của mạng XLN", total: "Tổng", enabled: "Đang bật", mnReward: "Phần thưởng",
   mnRewardSub: "của mỗi khối thuộc về một masternode", mnList: "Danh sách masternode", filterMn: "Lọc theo địa chỉ, tài sản thế chấp hoặc trạng thái",
   updated: "Đã cập nhật", protocols: "Giao thức",
-  richlist: "Danh sách giàu nhất", richSub: "100 số dư lớn nhất trên nguồn cung {s}", distribution: "Phân bổ nguồn cung", top: "Top",
+  richlist: "Danh sách giàu nhất", richSub: "100 số dư lớn nhất trên nguồn cung {s}", richStakeTip: "Đang stake — lần stake gần nhất {t}", richStakeNote: "MN: tài sản thế chấp masternode. STAKE: địa chỉ đang stake — gần đây đã thắng một khối PoS (trong 3× thời gian trung bình theo số dư, từ 48 giờ đến 30 ngày). Nhãn tự biến mất khi ngừng stake và quay lại ở lần stake tiếp theo.", distribution: "Phân bổ nguồn cung", top: "Top",
   networkSub: "Các nút kết nối với trình khám phá, phiên bản và quốc gia", versions: "Phiên bản trên mạng", peers: "nút", connectedPeers: "Nút đã kết nối",
   node: "Nút", country: "Quốc gia", protocol: "Giao thức", height: "Chiều cao",
   movement: "Giao dịch lớn", movementSub: "Các lần chuyển lớn, mới nhất trước", recipients: "Người nhận",

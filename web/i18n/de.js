@@ -33,7 +33,7 @@ export default {
   masternodes: "Masternodes", mnSub: "Live-Liste der Masternodes des XLN-Netzwerks", total: "Gesamt", enabled: "Aktiviert", mnReward: "Belohnung",
   mnRewardSub: "jedes Blocks geht an einen Masternode", mnList: "Masternode-Liste", filterMn: "Nach Adresse, Sicherheit oder Status filtern",
   updated: "Aktualisiert", protocols: "Protokolle",
-  richlist: "Reichenliste", richSub: "Die 100 größten Guthaben bei einem Umlauf von {s}", distribution: "Verteilung des Umlaufs", top: "Top",
+  richlist: "Reichenliste", richSub: "Die 100 größten Guthaben bei einem Umlauf von {s}", richStakeTip: "Staked — letzter Stake {t}", richStakeNote: "MN: Masternode-Sicherheit. STAKE: die Adresse staked — sie hat kürzlich einen PoS-Block gewonnen (innerhalb des 3-fachen Durchschnitts für ihr Guthaben, 48 h bis 30 Tage). Das Abzeichen verschwindet von selbst, wenn sie aufhört, und kommt mit dem nächsten Stake zurück.", distribution: "Verteilung des Umlaufs", top: "Top",
   networkSub: "Mit dem Explorer verbundene Knoten, Versionen und Länder", versions: "Versionen im Netzwerk", peers: "Knoten", connectedPeers: "Verbundene Knoten",
   node: "Knoten", country: "Land", protocol: "Protokoll", height: "Höhe",
   movement: "Bewegungen", movementSub: "Große Überweisungen, neueste zuerst", recipients: "Empfänger",
