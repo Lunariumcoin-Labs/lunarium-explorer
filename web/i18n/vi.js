@@ -130,6 +130,10 @@ export default {
   stkStHelp_idle: "Không tạo khối nào trong 24 giờ qua. Với ít coin ủy quyền thì bình thường; nhóm sẽ được báo nếu nó dừng.",
   stkStHelp_maturing: "Các khoản ủy quyền vẫn đang chín (khoảng {h} giờ) trước khi có thể stake.",
   stkStHelp_empty: "Chưa có coin nào được ủy quyền cho staker này.",
+  stkWaitT: "Chưa mở ủy quyền",
+  stkWait: "Tính năng sẽ mở tại khối {b}, khoảng {d} (còn {n} khối), khi bản nâng cấp v5.5 được kích hoạt. Trước lúc đó bạn không cần làm gì: vui lòng chờ.",
+  stkNoT: "Tuyệt đối không gửi coin đến các địa chỉ này",
+  stkNo: "Thanh toán thông thường không phải là ủy quyền: coin sẽ rời khỏi ví của bạn và không sinh lời cho bạn. Để ủy quyền, chỉ dùng tùy chọn ủy quyền trong ví LunariumCoin chính thức.",
   stkNone: "Staker chính thức sẽ xuất hiện ở đây sau khi v5.5 được kích hoạt.",
   stkNoFee: "Staker không thu phí: toàn bộ phần thưởng là của bạn.",
 };

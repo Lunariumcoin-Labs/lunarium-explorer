@@ -481,7 +481,10 @@ async function pageMasternodes(_, query) {
 // v5.5 official stakers: always-on wallets of the project that anyone can delegate to (cold staking). Every figure
 // comes from the chain (/api/v1/stakers); the staker can stake the coins but never spend them.
 async function pageStakers() {
-  const d = await api("stakers");
+  // Delegation opens with the v5.5 upgrade (height and date from /api/v1/fork). Until then: notice, no QR, no copy button.
+  const [d, fork] = await Promise.all([api("stakers"), api("fork").catch(() => null)]);
+  const pq = fork?.stages?.find((x) => x.key === "pq") || null;
+  const waiting = !pq?.done; // unknown = keep QR and copy hidden
   document.title = `${t("stakers")} — LunariumCoin Explorer`;
   const list = d.stakers || [];
   const total = list.reduce((acc, s) => acc + Number(s.delegated || 0), 0);
@@ -489,6 +492,8 @@ async function pageStakers() {
   const pill = (st) => `<span class="pill ${st === "active" ? "ok" : "warn"}">${esc(t("stkSt_" + st))}</span>`;
   app.innerHTML = `<div class="page-enter">
     ${title(icons.shield, t("stakers"), t("stkSub"))}
+    ${waiting && pq ? `<div class="notice stk-note"><b>${icons.bolt}${t("stkWaitT")}</b><span>${t("stkWait", { b: nf(pq.height, 0), d: forkDay(pq.eta), n: nf(pq.blocksLeft, 0) })}</span></div>` : ""}
+    <div class="notice stk-note stk-danger" role="alert"><b>${icons.shield}${t("stkNoT")}</b><span>${t("stkNo")}</span></div>
     <div class="stats">
       <div class="stat"><div class="label">${icons.server}${t("stkCount")}</div><div class="value">${nf(list.length, 0)}</div></div>
       <div class="stat gold"><div class="label">${icons.coins}${t("stkDelegated")}</div><div class="value">${nf(total, 0)} <span class="unit">XLN</span></div></div>
@@ -499,19 +504,19 @@ async function pageStakers() {
       <p class="stk-safe">${icons.shield}<span>${t("stkSafe")}</span></p>
     </section>
     ${list.length ? list.map((s) => `<section class="card stk-card" style="margin-top:18px">
-      <div class="card-head"><h2>${icons.server}${esc(s.name || t("stakers"))}</h2><div>${s.location ? `<span class="pill">${esc(s.location)}</span> ` : ""}${pill(s.status)}</div></div>
+      <div class="card-head"><h2>${icons.server}${esc(s.name || t("stakers"))}</h2><div>${s.location ? `<span class="pill">${esc(s.location)}</span> ` : ""}${waiting && pq ? `<span class="pill warn">${t("fkBlock", { h: nf(pq.height, 0) })}</span>` : pill(s.status)}</div></div>
       <div class="stk-body">
         <div class="stk-addr"><div class="soft">${t("stkAddress")}</div><div class="hash stk-hash">${esc(s.address)}</div>
-          <button class="btn btn-sm" data-copy="${esc(s.address)}">${icons.copy} ${t("copy")}</button>
+          ${waiting ? "" : `<button class="btn btn-sm" data-copy="${esc(s.address)}">${icons.copy} ${t("copy")}</button>`}
           <div class="stats stk-stats">
             <div class="stat"><div class="label">${t("stkDelegated")}</div><div class="value">${amount(s.delegated, { maxDec: 2 })}</div></div>
             <div class="stat"><div class="label">${t("stkDelegators")}</div><div class="value">${nf(s.delegators, 0)}</div></div>
             <div class="stat"><div class="label">${t("stkBlocks24")}</div><div class="value">${nf(s.blocks24h, 0)}</div><div class="sub">${nf(s.share24h, 2)}% ${t("stkOfBlocks")}</div></div>
             <div class="stat"><div class="label">${t("stkLast")}</div><div class="value">${s.lastStake ? `<a href="/block/${s.lastStake.height}" data-link>#${nf(s.lastStake.height, 0)}</a>` : "—"}</div><div class="sub">${s.lastStake ? ago(s.lastStake.time) : ""}</div></div>
           </div>
-          <div class="soft stk-st">${esc(t("stkStHelp_" + s.status, { h: nf(hours, 0) }))}</div>
+          <div class="soft stk-st">${esc(waiting ? t("stkWaitT") : t("stkStHelp_" + s.status, { h: nf(hours, 0) }))}</div>
         </div>
-        <div class="qr" title="${esc(s.address)}">${qrSvg(s.address)}</div>
+        ${waiting ? "" : `<div class="qr" title="${esc(s.address)}">${qrSvg(s.address)}</div>`}
       </div></section>`).join("") : `<section class="card" style="margin-top:18px"><p class="soft" style="padding:18px">${t("stkNone")}</p></section>`}
     <p class="soft" style="font-size:12.5px;margin-top:10px">${t("updated")} ${d.updated ? ago(d.updated / 1000) : "—"} · ${t("stkNoFee")} · <a href="/stake" data-link>${t("stkcTitle")} →</a></p>
   </div>`;

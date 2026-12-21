@@ -240,6 +240,10 @@ td.num, th.num { text-align: end; font-variant-numeric: tabular-nums; white-spac
 .empty-state h1 { font: 800 clamp(48px, 9vw, 96px)/1 var(--display); margin: 0; background: linear-gradient(100deg, var(--cyan-2), var(--violet)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .empty-state p { color: var(--muted); }
 .notice { padding: 14px 18px; border-radius: 14px; border: 1px solid rgba(243, 183, 71, .35); background: rgba(243, 183, 71, .08); color: var(--gold-2); font-size: 14px; margin-bottom: 16px; }
+.stk-note { display: flex; flex-direction: column; gap: 6px; line-height: 1.55; }
+.stk-note b { display: flex; align-items: center; gap: 8px; font-size: 16px; }
+.stk-note b svg { width: 18px; height: 18px; flex: none; }
+.stk-danger { border-color: rgba(255, 92, 108, .5); background: rgba(255, 92, 108, .1); color: #ffb3ba; }
 .skeleton { background: linear-gradient(90deg, rgba(255, 255, 255, .04), rgba(255, 255, 255, .09), rgba(255, 255, 255, .04)); background-size: 200% 100%; animation: sk 1.4s infinite; border-radius: 8px; height: 18px; }
 @keyframes sk { from { background-position: 200% 0; } to { background-position: -200% 0; } }
 .loading { display: grid; place-items: center; padding: 80px 0; color: var(--muted); gap: 14px; }

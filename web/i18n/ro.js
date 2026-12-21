@@ -130,6 +130,10 @@ export default {
   stkStHelp_idle: "Nu a produs blocuri în ultimele 24 de ore. Cu puțin delegat e normal; echipa e alertată dacă se oprește.",
   stkStHelp_maturing: "Delegările încă se maturizează (circa {h} h) înainte de a putea face stake.",
   stkStHelp_empty: "Încă nu sunt monede delegate acestui staker.",
+  stkWaitT: "Delegarea nu este încă disponibilă",
+  stkWait: "Se deschide la blocul {b}, în jurul datei de {d} (blocuri rămase: {n}), când se activează actualizarea v5.5. Până atunci nu trebuie să faceți nimic: așteptați.",
+  stkNoT: "Nu trimiteți niciodată monede la aceste adrese",
+  stkNo: "O plată obișnuită nu este o delegare: monedele ar părăsi portofelul și nu v-ar aduce nimic. Pentru a delega, folosiți doar opțiunea de delegare din portofelele oficiale LunariumCoin.",
   stkNone: "Stakerii oficiali apar aici după activarea v5.5.",
   stkNoFee: "Stakerul nu ia comision: întreaga recompensă e a dvs.",
 };

@@ -130,6 +130,10 @@ export default {
   stkStHelp_idle: "Nije stvorio blokove u zadnja 24 sata. Uz malo delegiranog to je normalno; tim dobiva upozorenje ako stane.",
   stkStHelp_maturing: "Delegiranja još sazrijevaju (oko {h} h) prije nego što mogu stakeati.",
   stkStHelp_empty: "Ovom stakeru još nisu delegirane kovanice.",
+  stkWaitT: "Delegiranje još nije dostupno",
+  stkWait: "Otvara se na bloku {b}, oko {d} (preostalo blokova: {n}), kada se aktivira nadogradnja v5.5. Do tada ne trebate ništa raditi: pričekajte.",
+  stkNoT: "Nikada ne šaljite kovanice na ove adrese",
+  stkNo: "Obično plaćanje nije delegiranje: kovanice bi napustile vaš novčanik i ne bi vam donijele ništa. Za delegiranje koristite samo opciju delegiranja u službenim novčanicima LunariumCoin.",
   stkNone: "Službeni stakeri pojavit će se ovdje nakon aktivacije v5.5.",
   stkNoFee: "Staker ne naplaćuje naknadu: cijela nagrada je vaša.",
 };

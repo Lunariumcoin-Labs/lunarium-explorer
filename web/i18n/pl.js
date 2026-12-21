@@ -130,6 +130,10 @@ export default {
   stkStHelp_idle: "Nie utworzył bloków w ostatnich 24 godzinach. Przy małej kwocie to normalne; zespół dostaje alert, jeśli się zatrzyma.",
   stkStHelp_maturing: "Delegacje jeszcze dojrzewają (około {h} h), zanim będą mogły stakować.",
   stkStHelp_empty: "Do tego stakera nie delegowano jeszcze monet.",
+  stkWaitT: "Delegowanie nie jest jeszcze dostępne",
+  stkWait: "Zostanie otwarte w bloku {b}, około {d} (pozostało bloków: {n}), gdy aktywuje się aktualizacja v5.5. Do tego czasu nic nie trzeba robić: prosimy czekać.",
+  stkNoT: "Nigdy nie wysyłaj monet na te adresy",
+  stkNo: "Zwykła płatność nie jest delegowaniem: monety opuściłyby Twój portfel i nic by Ci nie przyniosły. Aby delegować, używaj wyłącznie opcji delegowania w oficjalnych portfelach LunariumCoin.",
   stkNone: "Oficjalni stakerzy pojawią się tutaj po aktywacji v5.5.",
   stkNoFee: "Staker nie pobiera opłat: cała nagroda jest twoja.",
 };

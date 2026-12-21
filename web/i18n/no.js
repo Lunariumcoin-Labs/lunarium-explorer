@@ -130,6 +130,10 @@ export default {
   stkStHelp_idle: "Har ikke laget blokker de siste 24 timene. Med lite delegert er det normalt; teamet varsles hvis den stopper.",
   stkStHelp_maturing: "Delegeringene modnes fortsatt (ca. {h} t) før de kan stake.",
   stkStHelp_empty: "Ingen mynter er delegert til denne stakeren ennå.",
+  stkWaitT: "Delegering er ikke åpen ennå",
+  stkWait: "Den åpner ved blokk {b}, rundt {d} ({n} blokker igjen), når v5.5-oppgraderingen aktiveres. Inntil da trenger du ikke gjøre noe: vent.",
+  stkNoT: "Send aldri mynter til disse adressene",
+  stkNo: "En vanlig betaling er ikke en delegering: myntene ville forlate lommeboken din og ikke gi deg noe. For å delegere, bruk bare delegeringsvalget i de offisielle LunariumCoin-lommebøkene.",
   stkNone: "Offisielle stakere vises her etter at v5.5 er aktivert.",
   stkNoFee: "Stakeren tar ikke gebyr: hele belønningen er din.",
 };

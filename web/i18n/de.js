@@ -130,6 +130,10 @@ export default {
   stkStHelp_idle: "Hat in den letzten 24 Stunden keine Blöcke erzeugt. Bei wenig Delegiertem ist das normal; das Team wird benachrichtigt, wenn er stoppt.",
   stkStHelp_maturing: "Die Delegationen reifen noch (etwa {h} h), bevor sie staken können.",
   stkStHelp_empty: "Diesem Staker sind noch keine Coins delegiert.",
+  stkWaitT: "Die Delegation ist noch nicht verfügbar",
+  stkWait: "Sie startet bei Block {b}, etwa am {d} (noch {n} Blöcke), wenn das Upgrade v5.5 aktiv wird. Bis dahin ist nichts zu tun: bitte warten.",
+  stkNoT: "Senden Sie niemals Coins an diese Adressen",
+  stkNo: "Eine normale Zahlung ist keine Delegation: Die Coins würden Ihre Wallet verlassen und Ihnen nichts einbringen. Nutzen Sie zum Delegieren nur die Delegationsfunktion in den offiziellen LunariumCoin-Wallets.",
   stkNone: "Offizielle Staker erscheinen hier nach der Aktivierung von v5.5.",
   stkNoFee: "Der Staker nimmt keine Gebühr: Die ganze Belohnung gehört Ihnen.",
 };

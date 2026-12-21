@@ -130,6 +130,10 @@ export default {
   stkStHelp_idle: "Son 24 saatte blok üretmedi. Az devirde bu normaldir; durursa ekip uyarılır.",
   stkStHelp_maturing: "Devirler stake yapabilmek için hâlâ olgunlaşıyor (yaklaşık {h} saat).",
   stkStHelp_empty: "Bu staker'a henüz devredilmiş coin yok.",
+  stkWaitT: "Delegasyon henüz açık değil",
+  stkWait: "v5.5 güncellemesi etkinleştiğinde, {b} numaralı blokta, yaklaşık {d} tarihinde açılacak (kalan blok: {n}). O zamana kadar bir şey yapmanız gerekmez: lütfen bekleyin.",
+  stkNoT: "Bu adreslere asla coin göndermeyin",
+  stkNo: "Normal bir ödeme delegasyon değildir: coinler cüzdanınızdan çıkar ve size hiçbir şey kazandırmaz. Delege etmek için yalnızca resmi LunariumCoin cüzdanlarındaki delegasyon seçeneğini kullanın.",
   stkNone: "Resmi staker'lar v5.5 etkinleştikten sonra burada görünür.",
   stkNoFee: "Staker ücret almaz: ödülün tamamı sizindir.",
 };

@@ -130,6 +130,10 @@ export default {
   stkStHelp_idle: "Za posledných 24 hodín nevytvoril žiadny blok. Pri malej sume je to normálne; tím dostane upozornenie, ak sa zastaví.",
   stkStHelp_maturing: "Delegácie ešte dozrievajú (asi {h} h), kým budú môcť stakovať.",
   stkStHelp_empty: "Tomuto stakerovi zatiaľ nie sú delegované žiadne mince.",
+  stkWaitT: "Delegovanie zatiaľ nie je dostupné",
+  stkWait: "Otvorí sa v bloku {b}, približne {d} (zostáva blokov: {n}), keď sa aktivuje aktualizácia v5.5. Dovtedy netreba nič robiť: počkajte.",
+  stkNoT: "Nikdy na tieto adresy neposielajte mince",
+  stkNo: "Bežná platba nie je delegovanie: mince by opustili vašu peňaženku a nič by vám nevyniesli. Na delegovanie používajte iba voľbu delegovania v oficiálnych peňaženkách LunariumCoin.",
   stkNone: "Oficiálni stakeri sa tu zobrazia po aktivácii v5.5.",
   stkNoFee: "Staker si neúčtuje poplatok: celá odmena je vaša.",
 };

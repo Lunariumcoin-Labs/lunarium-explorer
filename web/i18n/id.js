@@ -130,6 +130,10 @@ export default {
   stkStHelp_idle: "Tidak menghasilkan blok dalam 24 jam terakhir. Dengan sedikit delegasi ini normal; tim diberi tahu jika berhenti.",
   stkStHelp_maturing: "Delegasi masih matang (sekitar {h} jam) sebelum bisa stake.",
   stkStHelp_empty: "Belum ada koin yang didelegasikan ke staker ini.",
+  stkWaitT: "Delegasi belum dibuka",
+  stkWait: "Delegasi dibuka pada blok {b}, sekitar {d} ({n} blok lagi), saat pembaruan v5.5 aktif. Sampai saat itu tidak ada yang perlu dilakukan: mohon tunggu.",
+  stkNoT: "Jangan pernah mengirim koin ke alamat-alamat ini",
+  stkNo: "Pembayaran biasa bukan delegasi: koin akan keluar dari dompet Anda dan tidak menghasilkan apa pun untuk Anda. Untuk mendelegasikan, gunakan hanya opsi delegasi di dompet resmi LunariumCoin.",
   stkNone: "Staker resmi muncul di sini setelah v5.5 aktif.",
   stkNoFee: "Staker tidak memungut biaya: seluruh hadiah milik Anda.",
 };

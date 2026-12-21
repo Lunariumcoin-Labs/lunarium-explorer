@@ -130,6 +130,10 @@ export default {
   stkStHelp_idle: "Az elmúlt 24 órában nem hozott létre blokkot. Kevés delegált összegnél ez normális; ha leáll, a csapat értesítést kap.",
   stkStHelp_maturing: "A delegálások még érnek (kb. {h} óra), mielőtt stakelhetnének.",
   stkStHelp_empty: "Ehhez a stakerhez még nincs delegált érme.",
+  stkWaitT: "A delegálás még nem érhető el",
+  stkWait: "A(z) {b}. blokknál nyílik meg, {d} körül (hátralévő blokkok: {n}), amikor a v5.5 frissítés aktiválódik. Addig nincs teendő: kérjük, várjon.",
+  stkNoT: "Soha ne küldjön érméket ezekre a címekre",
+  stkNo: "A szokásos fizetés nem delegálás: az érmék elhagynák a tárcáját, és semmit sem hoznának Önnek. Delegáláshoz csak a hivatalos LunariumCoin tárcák delegálási funkcióját használja.",
   stkNone: "A hivatalos stakerek a v5.5 aktiválása után jelennek meg itt.",
   stkNoFee: "A staker nem kér díjat: a teljes jutalom a tiéd.",
 };

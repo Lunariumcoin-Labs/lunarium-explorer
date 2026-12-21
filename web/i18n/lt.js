@@ -130,6 +130,10 @@ export default {
   stkStHelp_idle: "Per paskutines 24 valandas nesukūrė blokų. Esant mažai sumai tai normalu; komanda įspėjama, jei jis sustoja.",
   stkStHelp_maturing: "Delegavimai dar bręsta (apie {h} val.), kol galės stakinti.",
   stkStHelp_empty: "Šiam stakeriui dar nedeleguota monetų.",
+  stkWaitT: "Delegavimas dar neprieinamas",
+  stkWait: "Jis bus atvertas ties bloku {b}, apie {d} (liko blokų: {n}), kai bus aktyvuotas v5.5 atnaujinimas. Iki tol nieko daryti nereikia: palaukite.",
+  stkNoT: "Niekada nesiųskite monetų šiais adresais",
+  stkNo: "Įprastas mokėjimas nėra delegavimas: monetos paliktų jūsų piniginę ir nieko jums neuždirbtų. Norėdami deleguoti, naudokite tik oficialių LunariumCoin piniginių delegavimo funkciją.",
   stkNone: "Oficialūs stakeriai čia atsiras po v5.5 aktyvavimo.",
   stkNoFee: "Stakeris neima mokesčio: visas atlygis jūsų.",
 };

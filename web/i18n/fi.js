@@ -130,6 +130,10 @@ export default {
   stkStHelp_idle: "Ei tuottanut lohkoja viimeisen 24 tunnin aikana. Pienellä delegoinnilla tämä on normaalia; tiimi saa hälytyksen, jos se pysähtyy.",
   stkStHelp_maturing: "Delegoinnit kypsyvät vielä (noin {h} h) ennen kuin voivat stakettaa.",
   stkStHelp_empty: "Tälle stakerille ei ole vielä delegoitu kolikoita.",
+  stkWaitT: "Delegointi ei ole vielä avoinna",
+  stkWait: "Se avautuu lohkossa {b}, noin {d} (lohkoja jäljellä: {n}), kun v5.5-päivitys aktivoituu. Siihen asti sinun ei tarvitse tehdä mitään: odota.",
+  stkNoT: "Älä koskaan lähetä kolikoita näihin osoitteisiin",
+  stkNo: "Tavallinen maksu ei ole delegointi: kolikot poistuisivat lompakostasi eivätkä tuottaisi sinulle mitään. Käytä delegointiin vain virallisten LunariumCoin-lompakoiden delegointitoimintoa.",
   stkNone: "Viralliset stakerit näkyvät täällä v5.5:n aktivoinnin jälkeen.",
   stkNoFee: "Staker ei peri maksua: koko palkkio on sinun.",
 };

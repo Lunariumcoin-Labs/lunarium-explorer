@@ -130,6 +130,10 @@ export default {
   stkStHelp_idle: "Har inte skapat block de senaste 24 timmarna. Med lite delegerat är det normalt; teamet larmas om den stannar.",
   stkStHelp_maturing: "Delegeringarna mognar fortfarande (cirka {h} h) innan de kan staka.",
   stkStHelp_empty: "Inga mynt är delegerade till den här stakern än.",
+  stkWaitT: "Delegering är inte öppen ännu",
+  stkWait: "Den öppnar vid block {b}, omkring {d} ({n} block kvar), när uppgraderingen v5.5 aktiveras. Till dess behöver du inte göra något: vänta.",
+  stkNoT: "Skicka aldrig mynt till dessa adresser",
+  stkNo: "En vanlig betalning är ingen delegering: mynten skulle lämna din plånbok och inte ge dig något. För att delegera ska du bara använda delegeringsfunktionen i de officiella LunariumCoin-plånböckerna.",
   stkNone: "Officiella stakers visas här efter att v5.5 aktiverats.",
   stkNoFee: "Stakern tar ingen avgift: hela belöningen är din.",
 };

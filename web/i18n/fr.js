@@ -130,6 +130,10 @@ export default {
   stkStHelp_idle: "N’a produit aucun bloc ces dernières 24 heures. Avec peu de délégué c’est normal ; l’équipe est alertée s’il s’arrête.",
   stkStHelp_maturing: "Les délégations mûrissent encore (environ {h} h) avant de pouvoir staker.",
   stkStHelp_empty: "Aucune pièce n’est encore déléguée à ce staker.",
+  stkWaitT: "La délégation n'est pas encore ouverte",
+  stkWait: "Elle ouvre au bloc {b}, vers le {d} (encore {n} blocs), à l'activation de la mise à jour v5.5. D'ici là, il n'y a rien à faire : patientez.",
+  stkNoT: "N'envoyez jamais de pièces à ces adresses",
+  stkNo: "Un paiement normal n'est pas une délégation : les pièces quitteraient votre portefeuille et ne vous rapporteraient rien. Pour déléguer, utilisez uniquement l'option de délégation des portefeuilles officiels LunariumCoin.",
   stkNone: "Les stakers officiels apparaissent ici après l’activation de la v5.5.",
   stkNoFee: "Le staker ne prend aucun frais : toute la récompense est à vous.",
 };
