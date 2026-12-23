@@ -628,13 +628,15 @@ async function pageRichlist() {
 }
 
 async function pageNetwork() {
-  const [p, s] = await Promise.all([api("peers"), api("stats")]);
+  let [p, s] = await Promise.all([api("peers"), api("stats")]);
   document.title = `${t("network")} — LunariumCoin Explorer`;
+  let pane = "peers";
+  const draw = (enter) => {
   const vers = {};
   p.list.forEach((x) => { const v = (x.subver || "?").replace(/^\/|\/$/g, ""); vers[v] = (vers[v] || 0) + 1; });
   const vlist = Object.entries(vers).sort((a, b) => b[1] - a[1]);
   const maxV = Math.max(1, ...vlist.map((v) => v[1]));
-  app.innerHTML = `<div class="page-enter">
+  app.innerHTML = `<div class="${enter}">
     ${title(icons.globe, t("network"), t("networkSub"))}
     <div class="stats">
       <div class="stat"><div class="label">${icons.link}${t("sConnections")}</div><div class="value">${nf(Math.max(s.connections ?? 0, p.list.length), 0)}</div>${(s.connections ?? 0) > p.list.length ? `<div class="sub">${t("netConnSub", { v: nf(p.list.length, 0), h: nf(s.connections - p.list.length, 0) })}</div>` : ""}</div>
@@ -651,15 +653,35 @@ async function pageNetwork() {
       ${p.list.map((x) => `<tr><td class="hash">${esc(x.ip)}</td><td class="hide-sm">${flag(x.country_code)} ${esc(x.country_code ? regionName(x.country_code) : x.country || "—")}</td><td>${esc((x.subver || "").replace(/^\/|\/$/g, ""))}</td><td class="num hide-sm">${x.version}</td><td class="num">${x.synced_blocks > 0 ? nf(x.synced_blocks, 0) : x.startingheight > 0 ? nf(x.startingheight, 0) : "—"}</td><td class="num hide-sm">${x.pingtime ? nf(x.pingtime * 1000, 0) + " ms" : "—"}</td></tr>`).join("")}
       </tbody></table></div></div>
       <div data-pane="seeds" hidden>${seedsHtml(p.list, s.height)}</div></section></div>`;
-  app.querySelectorAll("[data-pane-btn]").forEach((b) => b.addEventListener("click", () => {
-    app.querySelectorAll("[data-pane-btn]").forEach((x) => x.classList.toggle("on", x === b));
-    app.querySelectorAll("[data-pane]").forEach((x) => { x.hidden = x.dataset.pane !== b.dataset.paneBtn; });
-  }));
+  const show = () => {
+    app.querySelectorAll("[data-pane-btn]").forEach((x) => x.classList.toggle("on", x.dataset.paneBtn === pane));
+    app.querySelectorAll("[data-pane]").forEach((x) => { x.hidden = x.dataset.pane !== pane; });
+  };
+  app.querySelectorAll("[data-pane-btn]").forEach((b) => b.addEventListener("click", () => { pane = b.dataset.paneBtn; show(); }));
+  show();
+  };
+  draw("page-enter");
+  const live = async () => {
+    try { [p, s] = await Promise.all([api("peers"), api("stats")]); } catch { return; }
+    // Do not redraw under a text selection (someone copying the seed lines by hand).
+    // Nor after the visitor has moved to another page while the data was loading.
+    if (liveHandler !== live || String(getSelection() || "")) return;
+    draw("");
+  };
+  liveHandler = live;
 }
 
-// Seeds: current-version (4.x) nodes at the network tip, ready for the .conf file and the wallet console.
+// Oldest release offered as a seed: older nodes are disconnected at the v5.5 upgrade.
+const SEED_MIN_VERSION = [5, 5];
+const isSeedVersion = (subver) => {
+  const m = /Core:(\d+)\.(\d+)/.exec(subver || "");
+  return !!m && (+m[1] > SEED_MIN_VERSION[0] || (+m[1] === SEED_MIN_VERSION[0] && +m[2] >= SEED_MIN_VERSION[1]));
+};
+
+// Seeds: up-to-date nodes (v5.5 or newer) at the network tip, ready for the .conf file and the wallet console.
+// Only nodes our server dialled (their port is open), IPv4 first because many home connections have no IPv6.
 function seedsHtml(list, tip) {
-  const good = list.filter((x) => /Core:4\./.test(x.subver || "") && ((x.synced_blocks > 0 && x.synced_blocks >= tip - 100) || (!(x.synced_blocks > 0) && x.startingheight >= tip - 1440)));
+  const good = list.filter((x) => isSeedVersion(x.subver) && !x.inbound && ((x.synced_blocks > 0 && x.synced_blocks >= tip - 100) || (!(x.synced_blocks > 0) && x.startingheight >= tip - 1440))).sort((a, b) => a.ip.includes(":") - b.ip.includes(":"));
   const hostPort = (x) => (x.ip.includes(":") ? `[${x.ip}]` : x.ip) + ":13990";
   const conf = good.map((x) => `addnode=${hostPort(x)}`).join("\n");
   const onetry = good.map((x) => `addnode ${hostPort(x)} onetry`).join("\n");
